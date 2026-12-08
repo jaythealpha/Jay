@@ -45,6 +45,27 @@ check('polling a finished job twice stores one copy and returns the same URL', a
 for (let i = 0; i < 6; i++) last = await call(ar, { method: 'POST', headers: ip('4.4.4.4'), body: { op: 'model3d', url: 'https://s.public.blob.vercel-storage.com/ar/i-aaaaaaaaaa.png' } });
 check('6th 3D generation of the day → 429', last.c === 429);
 
+// ---- image events: owner key keeps one id; delete; sealed PIN; cleanup cron ----
+const s1 = await call(ar, { method: 'POST', headers: ip('9.9.9.1'), body: { op: 'save', cfg: { k: 'image', t: 'A', im: 'https://s.public.blob.vercel-storage.com/ar/c-pred1.png' } } });
+const s2 = await call(ar, { method: 'POST', headers: ip('9.9.9.1'), body: { op: 'save', id: s1.body.id, key: s1.body.key, cfg: { k: 'image', t: 'B', im: 'https://s.public.blob.vercel-storage.com/ar/c-pred1.png' } } });
+const g1 = await call(ar, { method: 'GET', query: { e: s1.body.id } });
+check('update with owner key keeps the id and serves the new config', s2.body.id === s1.body.id && g1.body.t === 'B' && !('_o' in g1.body));
+check('only the newest version is kept', [...blobs.keys()].filter((k) => k.startsWith('ev/' + s1.body.id + '/')).length === 1);
+r = await call(ar, { method: 'POST', headers: ip('9.9.9.1'), body: { op: 'save', id: s1.body.id, key: 'wrong', cfg: { t: 'X' } } });
+check('update with a wrong key → 403', r.c === 403);
+r = await call(ar, { method: 'POST', headers: ip('9.9.9.1'), body: { op: 'evdel', id: s1.body.id, key: s1.body.key } });
+const g2 = await call(ar, { method: 'GET', query: { e: s1.body.id } });
+check('owner delete removes config and its images', r.body.ok && g2.c === 404 && !blobs.has('ar/c-pred1.png'));
+const sl = await call(ar, { method: 'POST', headers: ip('9.9.9.2'), body: { op: 'pin.seal', pin: '2580', t: 'Cafe' } });
+check('PIN sealed with server secret (no plain hash)', /^s:[0-9a-f]{20}$/.test(sl.body.pn));
+const ck = async (pin) => (await call(ar, { method: 'POST', headers: ip('9.9.9.3'), body: { op: 'pin.check', pn: sl.body.pn, pin, t: 'Cafe' } }));
+check('right PIN ok, wrong PIN not', (await ck('2580')).body.ok === true && (await ck('1111')).body.ok === false);
+for (let i = 0; i < 4; i++) last = await ck('000' + i);
+check('6th PIN check in 10 minutes → 429', last.c === 429);
+blobs.set('ar/i-oldoldoldo.png', 'x');
+r = await call(ar, { method: 'GET', query: { cron: 'clean' } });
+check('cleanup refuses callers that are not the cron', r.c === 403);
+
 // ---- action: password guesses are limited ----
 const { default: act } = await import('../../api/action.js');
 const c = await call(act, { method: 'POST', body: { op: 'create', def: { t: 's', rules: [{ if: [{ k: 'pass', p: '1234' }], do: [{ a: 'show', title: 'ok' }] }, { if: [], do: [{ a: 'show', title: 'no' }] }] } } });

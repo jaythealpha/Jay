@@ -54,7 +54,7 @@ index.html          qr-studio.html의 복사본. 수정 후 항상 `cp qr-studio
 event.html          고객용 AR 런타임(단일 파일). QR 추적·장면·결과 시트·보상.
 api/ar-asset.js     이미지 AR 서버 함수(Blob 업로드·배경 제거·3D·짧은 링크·퍼널 이벤트·통계·삭제).
 api/art-qr.js       AI 아트 QR(Replicate) — AR과 무관.
-vendor/             jsQR.js, qrcode.js, model-viewer.min.js(3.5.0, 지연 로딩), face-api, mindar-image.prod.js(미사용·2단계 후보)
+vendor/             jsQR.js(카메라 켤 때 지연 로딩), model-viewer.min.js(3.5.0, 지연 로딩), face-api, mindar-image.prod.js(이미지 타깃 AR, 지연 로딩)
 assets/poster/      포스터 예시 이미지(+ t/ 썸네일)
 tools/tests/        헤드리스 브라우저 테스트(§9)
 docs/research/      기술 조사 보고서
@@ -81,7 +81,7 @@ docs/research/      기술 조사 보고서
 | `c` | 강조색 hex(# 없이) | `l` `lt` | 연결 링크 · 버튼 문구 |
 | `h` | 해시태그(포토) | `lang` | 강제 언어 |
 | `f` `e` `es` `ss` `fs` `ft` `d` | 포토: 프레임 · 스티커 세트 · 사용자 스티커 · 스티커 크기 · 얼굴 스티커 · 글꼴 · 날짜 표시 | `rm` | 포토 보상 조건: none · capture · share |
-| `rx` `rd` `ru` | 보상 이름 · 코드 · 유효기간 | `pn` | 직원 PIN 해시 FNV-1a(`pin+"|"+t`) |
+| `rx` `rd` `ru` | 보상 이름 · 코드 · 유효기간 | `pn` | 직원 PIN. `s:<HMAC 20자>`면 서버 봉인(`pin.seal`/`pin.check`, 10분 5회), 아니면 오프라인 FNV-1a(`pin+"|"+t`) |
 | `pr` | 행운 뽑기 등급 `[[이름,%],…]` (레거시 `p`,`wx`) | `lx` | 꽝 문구 |
 | `sd` `ed` | 이벤트 기간 YYYY-MM-DD | `ct` `ic` `pk` | 쿠폰 카드 테마 · 아이콘 · 파티클 |
 | `sc` `si` `ms` | 움직이는 포스터: 연출 · 강도(1–3) · 캐릭터 이모지 | `pg` | 포스터 기하 `[qrCx/W, qrCy/H, qrSymbolW/W, H/W]` |
@@ -98,16 +98,19 @@ docs/research/      기술 조사 보고서
 | 호출 | 결과 | 비고 |
 |---|---|---|
 | `GET ?status=1` | `{blob, ai, kv}` | 빌더가 기능 활성화 판단 |
-| `POST {op:"upload", data:"data:image/...;base64,…"}` | `{url}` | ≤4MB, Blob `ar/i-<rand>.(png\|jpg\|webp)` |
-| `POST {op:"cutout", url}` → `GET ?id=&kind=cutout` | `{id}` → `{status, url}` | 결과는 Blob `ar/c-*.png`로 복사(Replicate 결과는 1시간 뒤 삭제되므로 즉시 복사) |
-| `POST {op:"model3d", url}` → `GET ?id=&kind=model3d` | `{id}` → `{status, url}` | Blob `ar/m-*.glb`. KV 있으면 IP당 하루 `AR_3D_DAILY_LIMIT`(기본 5) |
-| `POST {op:"save", cfg}` / `GET ?e=<id>` | `{id}` / cfg | Blob `ev/<id>.json` |
+| `POST {op:"upload", data:"data:image/...;base64,…"}` | `{url}` | ≤3MB, Blob `ar/i-<rand>.(png\|jpg\|webp)`. 매일 크론(`?cron=clean`)이 48시간 지난 원본 삭제 |
+| `POST {op:"cutout", url}` → `GET ?id=&kind=cutout` | `{id}` → `{status, url}` | 결과는 Blob `ar/c-<작업ID>.png`로 한 번만 복사(다시 조회하면 같은 파일) |
+| `POST {op:"model3d", url}` → `GET ?id=&kind=model3d` | `{id}` → `{status, url}` | Blob `ar/m-<작업ID>.glb`. IP당 하루 `AR_3D_DAILY_LIMIT`(기본 5) |
+| `POST {op:"save", cfg[, id, key]}` / `GET ?e=<id>` | `{id, key}` / cfg | Blob `ev/<id>/v-<시각>.json`(최신만 유지, 옛 `ev/<id>.json`도 읽음). 첫 저장이 주인 키를 주고, 키를 넣으면 같은 ID를 갱신 — 링크·통계 유지. 빌더는 `localStorage.ev_mine`에 보관 |
+| `POST {op:"evdel", id, key}` | `{ok}` | 주인이 이벤트와 그 이미지(`ar/[icm]-*`)를 삭제 |
+| `POST {op:"pin.seal", pin, t}` / `{op:"pin.check", pn, pin, t}` | `{pn}` / `{ok}` | 서버 비밀값(`PIN_SECRET`, 없으면 Blob 토큰에서 파생) HMAC. Blob 불필요 |
 | `POST {op:"delete", url}` | `{ok}` | `ar/i-*` 원본만 허용 |
 | `POST {op:"ev", id, n, k, ia, os}` | 204 | 퍼널 비콘. `sendBeacon`(text/plain). KV 있으면 `evs:<id>:<n>`, `evs:<id>:<n>:<KST날짜>`(40일) |
 | `GET ?stats=<id>` | `{kv, total, days}` | 최근 14일 |
 
+- 쓰기 요청은 다른 사이트 Origin이면 403, IP별 일일 한도는 `api/_guard.js`(아래 §9).
 - URL 검증: cutout/model3d/delete는 **우리 Blob 호스트(`*.public.blob.vercel-storage.com`)** URL만 받는다(오픈 프록시 방지).
-- 환경변수: `BLOB_READ_WRITE_TOKEN`, `REPLICATE_API_TOKEN`, (선택) `KV_REST_API_URL`/`KV_REST_API_TOKEN` 또는 `UPSTASH_REDIS_REST_*`, `AR_CUTOUT_MODEL`, `AR_CUTOUT_FIELD`, `AR_3D_MODEL`, `AR_3D_INPUT`(JSON 템플릿, `{url}` 치환), `AR_3D_DAILY_LIMIT`.
+- 환경변수: `BLOB_READ_WRITE_TOKEN`, `REPLICATE_API_TOKEN`, (선택) `KV_REST_API_URL`/`KV_REST_API_TOKEN` 또는 `UPSTASH_REDIS_REST_*`, `AR_CUTOUT_MODEL`, `AR_CUTOUT_FIELD`, `AR_3D_MODEL`, `AR_3D_INPUT`(JSON 템플릿, `{url}` 치환), `AR_3D_DAILY_LIMIT`, `AR_CUTOUT_DAILY_LIMIT`, `AR_UPLOAD_DAILY_LIMIT`, `AR_SAVE_DAILY_LIMIT`, `PIN_SECRET`(권장), `CRON_SECRET`(선택), `ALLOWED_ORIGINS`(커스텀 도메인 외 추가 허용 호스트).
 - Blob REST(SDK 없이 fetch): `PUT https://blob.vercel-storage.com/?pathname=…` 헤더 `authorization: Bearer`, `x-api-version: 9`, `x-content-type`, `x-add-random-suffix`; 목록 `GET /?prefix=`; 삭제 `POST /delete {urls:[…]}`.
 - `package.json`이 루트에 없다(정적 사이트 + 의존성 없는 함수). 루트에 추가하지 말 것 — 빌드 방식이 바뀐다.
 
@@ -191,7 +194,9 @@ docs/research/      기술 조사 보고서
 npm install --prefix tools/tests          # playwright-core (최초 1회)
 node tools/tests/ar-entry.test.mjs        # 인앱 탈출·카메라 실패·보상 분리·비콘
 node tools/tests/ar-image.test.mjs        # 이미지 AR 빌더→고객 흐름(서버 모킹)
-node tools/tests/api-guard.test.mjs       # API 남용 방지: IP별 일일 한도, 다른 사이트 Origin 차단, 결과 재사용, Pro 키 fail-closed
+node tools/tests/api-guard.test.mjs       # API 남용 방지·이벤트 갱신/삭제·PIN 봉인·크론 보호·Pro 키 fail-closed
+node tools/tests/gallery-scan.test.mjs    # 갤러리 프리셋 전부 jsQR 디코드(규칙 4)
+npm test --prefix tools/tests             # 전체(CI: .github/workflows/qr-studio-tests.yml, push마다 실행)
 ```
 - API 한도는 `api/_guard.js`(밑줄 파일은 엔드포인트로 배포되지 않음). KV가 있으면 공유 카운터, 없으면 서버 인스턴스별 임시 카운터. 기본값: 업로드 30·저장 60·배경 지우기 20·3D 5(하루, IP당), 액션 생성 20·보관함 60(하루), 비밀번호 시도 10(시간). 환경변수 `AR_*_DAILY_LIMIT`, `AQ_*_LIMIT`으로 조정.
 - AI 아트 QR은 KV가 없으면 503(`no_kv`)으로 막는다(사용량을 셀 수 없으므로).

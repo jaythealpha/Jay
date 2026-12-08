@@ -18,7 +18,8 @@
 | `api/*.js` | Vercel 서버리스 함수(ESM `export default handler`, npm 의존성 없음, `fetch`만 사용). |
 | `vendor/` | 서드파티 JS를 직접 동봉(CDN 금지 — 일부 환경에서 차단됨). |
 | `assets/fonts/` | Pretendard 서브셋(자체 호스팅, OFL). 글꼴 CDN 금지. |
-| `tools/tests/` | 헤드리스 브라우저 테스트(`npm install --prefix tools/tests` 후 `node tools/tests/<name>.test.mjs`). |
+| `api/_guard.js` | API 공용: KV(`kv`/`kvOn`), IP별 한도(`hit`), 외부 Origin 차단. 밑줄 파일은 엔드포인트로 배포되지 않는다. |
+| `tools/tests/` | 헤드리스 브라우저·API 테스트(`npm install --prefix tools/tests` 후 `npm test --prefix tools/tests`). push마다 GitHub Actions(`.github/workflows/qr-studio-tests.yml`)가 실행. |
 
 ## 반드시 지킬 규칙
 1. **루트에 `package.json`/빌드 설정을 추가하지 않는다.** Vercel이 정적 사이트 + 의존성 없는 함수로 배포 중이다.

@@ -33,6 +33,13 @@ check('visitor cannot add (rule not theirs)', deny.c === 403);
 const list = await call({ op: 'vault.list', id: c.id, dev: DEV2, ctx: { pass: '0000' }, ri: 2 });
 check('visitor lists shared vault', list.items && list.items.length === 1 && list.items[0].text === '첫 기록');
 
+const vl = await call({ op: 'vault.list', id: c.id, key: c.key, dev: DEV1, ctx: {}, ri: 2 });
+check('owner sees item handles, visitors do not', vl.items[0].p && !list.items[0].p);
+check('visitor cannot delete', (await call({ op: 'vault.del', id: c.id, dev: DEV2, p: vl.items[0].p })).c === 403);
+await call({ op: 'vault.add', id: c.id, key: c.key, dev: DEV1, ctx: {}, ri: 0, text: '두 번째' });
+const vd = await call({ op: 'vault.del', id: c.id, key: c.key, dev: DEV1, p: vl.items[0].p });
+const vl2 = await call({ op: 'vault.list', id: c.id, dev: DEV2, ctx: { pass: '0000' }, ri: 2 });
+check('owner deletes one entry', vd.ok === true && vl2.items.length === 1 && vl2.items[0].text === '두 번째');
 const up = await call({ op: 'update', id: c.id, key: c.key, def: { ...def, t: '새 이름', rules: def.rules.map((r, i) => i === 1 ? { if: [{ k: 'pass', h: stored ? JSON.parse(String(stored[1])).rules[1].if[0].h : '' }], do: r.do } : r) } });
 check('owner update keeps password hash without plain text', up.ok === true);
 s = await call({ op: 'scan', id: c.id, dev: DEV2, ctx: { pass: '1234' } });

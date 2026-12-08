@@ -16,17 +16,9 @@
 //          Upstash KV (optional)  aq:<id>:n (scan counter)  aq:<id>:o (claimed by first-only)
 // Env: BLOB_READ_WRITE_TOKEN (required), KV_REST_API_URL/TOKEN or UPSTASH_REDIS_REST_URL/TOKEN (counters).
 import crypto from "crypto";
-import { hit, foreignOrigin, envInt } from "./_guard.js";
+import { hit, foreignOrigin, envInt, kv, kvOn as hasKV } from "./_guard.js";
 
 const BLOB_API = "https://blob.vercel-storage.com";
-const KV_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "";
-const KV_TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "";
-const hasKV = () => !!(KV_URL && KV_TOK);
-async function kv(path) {
-  if (!hasKV()) return null;
-  try { const r = await fetch(KV_URL + "/" + path, { headers: { Authorization: "Bearer " + KV_TOK } }); const d = await r.json(); return d && "result" in d ? d.result : null; }
-  catch (e) { return null; }
-}
 const H = () => ({ authorization: "Bearer " + process.env.BLOB_READ_WRITE_TOKEN, "x-api-version": "9" });
 async function blobPut(pathname, body, type) {
   const r = await fetch(BLOB_API + "/?" + new URLSearchParams({ pathname }), { method: "PUT", body,
@@ -163,7 +155,7 @@ export default async function handler(req, res) {
     const b = body(req); const id = String(b.id || "");
     if (foreignOrigin(req)) { res.status(403).json({ error: "origin" }); return; }
     // per-IP limits on everything that writes to storage, and on password guesses
-    const LIM = { create: ["aq-create", envInt("AQ_CREATE_DAILY_LIMIT", 20), 86400], update: ["aq-update", 200, 86400], onoff: ["aq-update", 200, 86400], "vault.add": ["aq-vault", envInt("AQ_VAULT_DAILY_LIMIT", 60), 86400] };
+    const LIM = { create: ["aq-create", envInt("AQ_CREATE_DAILY_LIMIT", 20), 86400], update: ["aq-update", 200, 86400], onoff: ["aq-update", 200, 86400], "vault.add": ["aq-vault", envInt("AQ_VAULT_DAILY_LIMIT", 60), 86400], "vault.del": ["aq-update", 200, 86400] };
     if (LIM[b.op]) { const [bk, mx, w] = LIM[b.op]; if (!(await hit(req, bk, mx, w)).ok) { res.status(429).json({ error: "limit" }); return; } }
     if (b.ctx && b.ctx.pass && !(await hit(req, "aq-pass:" + id, envInt("AQ_PASS_HOURLY_LIMIT", 10), 3600)).ok) { res.status(429).json({ error: "too_many_tries" }); return; }
 
@@ -197,6 +189,15 @@ export default async function handler(req, res) {
       const r = await evaluate(id, def, who, dev, ctx, { commit: !b.preview });
       res.status(200).json({ ...head, off: def.on === false, ...r }); return;
     }
+    if (b.op === "vault.del") {   // owner removes one shared-vault entry (and its photo)
+      if (!isOwner) { res.status(403).json({ error: "owner_only" }); return; }
+      const name = String(b.p || ""); if (!/^[\w-]+\.json$/.test(name)) { res.status(400).json({ error: "bad_item" }); return; }
+      const hit1 = (await blobList("aq/" + id + "/v/" + name, 1))[0];
+      if (!hit1) { res.status(404).json({ error: "not_found" }); return; }
+      let img = null; try { img = (await (await fetch(hit1.url)).json()).img || null; } catch (e) {}
+      const urls = [hit1.url]; if (img && String(img).indexOf("/aq/" + id + "/v/") > 0) urls.push(img);
+      await blobDel(urls); res.status(200).json({ ok: true }); return;
+    }
     if (b.op === "vault.add" || b.op === "vault.list") {
       // re-check that the rule this device was given really allows the shared vault
       const r = await evaluate(id, def, who, dev, ctx, { commit: false });
@@ -208,7 +209,7 @@ export default async function handler(req, res) {
       if (b.op === "vault.list") {
         const items = (await blobList("aq/" + id + "/v/", 200)).sort((x, y) => (x.path < y.path ? 1 : -1)).slice(0, 60);
         const out = await Promise.all(items.map(async (it) => {
-          if (it.path.endsWith(".json")) { try { const j = await (await fetch(it.url)).json(); return { text: String(j.text || ""), at: j.at, img: j.img || undefined }; } catch (e) { return null; } }
+          if (it.path.endsWith(".json")) { try { const j = await (await fetch(it.url)).json(); return { text: String(j.text || ""), at: j.at, img: j.img || undefined, p: isOwner ? it.path.split("/").pop() : undefined }; } catch (e) { return null; } }
           return null;
         }));
         res.status(200).json({ items: out.filter(Boolean) }); return;

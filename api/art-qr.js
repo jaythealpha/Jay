@@ -1,4 +1,4 @@
-import { hit, foreignOrigin, envInt, clientIp } from "./_guard.js";
+import { hit, foreignOrigin, envInt, clientIp, kv, kvOn } from "./_guard.js";
 // AI art-QR generation proxy (Vercel Serverless Function).
 // Keeps REPLICATE_API_TOKEN server-side; the browser never sees it.
 //
@@ -23,16 +23,6 @@ const RE = "https://api.replicate.com/v1";
 //   AI_FREE_LIMIT        (default 3)  — free AI-art generations per IP
 //   AI_LIMIT_WINDOW_SEC  (default 0)  — 0 = lifetime; else the counter resets after N seconds
 //   AI_ALLOW_WITHOUT_KV  (testing only) "1" = allow without KV, limited per server instance
-const KV_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "";
-const KV_TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "";
-async function kv(path) {
-  if (!KV_URL || !KV_TOK) return null;
-  try {
-    const r = await fetch(KV_URL + "/" + path, { headers: { Authorization: "Bearer " + KV_TOK } });
-    const d = await r.json();
-    return (d && "result" in d) ? d.result : null;
-  } catch (e) { return null; }
-}
 export default async function handler(req, res) {
   const token = process.env.REPLICATE_API_TOKEN;
   if (!token) { res.status(503).json({ error: "no_token" }); return; }
@@ -64,7 +54,7 @@ export default async function handler(req, res) {
     //    MoR purchase webhook. 2) Otherwise a visitor gets AI_FREE_LIMIT free generations per IP.
     if (foreignOrigin(req)) { res.status(403).json({ error: "origin" }); return; }
     const creditCode = String(b.creditCode || b.credit_code || "").trim().toUpperCase().slice(0, 64);
-    if (!(KV_URL && KV_TOK)) {
+    if (!kvOn()) {
       if (process.env.AI_ALLOW_WITHOUT_KV !== "1") {
         res.status(503).json({ error: "no_kv", detail: "AI 사용량을 셀 저장소(KV)가 연결되지 않아 AI 생성을 잠시 막아 두었습니다." }); return;
       }

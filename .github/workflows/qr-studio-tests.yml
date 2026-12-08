@@ -1,0 +1,43 @@
+name: QR Studio tests
+
+# Aesthetic QR Studio: headless browser + API tests in tools/tests (see AGENTS.md).
+on:
+  push:
+    branches:
+      - claude/website-analysis-implementation-8rolis
+  pull_request:
+    paths:
+      - 'qr-studio.html'
+      - 'event.html'
+      - 'action.html'
+      - 'api/**'
+      - 'tools/tests/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CHROME_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci --prefix tools/tests
+      - name: API tests
+        run: |
+          node tools/tests/api-guard.test.mjs
+          node tools/tests/action-api.test.mjs
+      - name: Browser tests
+        run: |
+          node tools/tests/ar-entry.test.mjs
+          node tools/tests/ar-image.test.mjs
+          node tools/tests/action-ui.test.mjs
+          node tools/tests/gallery-scan.test.mjs
+      - name: index.html is a copy of qr-studio.html
+        run: cmp qr-studio.html index.html

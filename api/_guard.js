@@ -1,4 +1,5 @@
-// Shared abuse guard for the API functions (files starting with "_" are not deployed as endpoints).
+// Shared helpers for the API functions (files starting with "_" are not deployed as endpoints).
+//   kv(path), kvOn() — Upstash/KV REST
 //
 //   hit(req, bucket, max, windowSec) → {ok, n, max}
 //     Counts one request for this client IP in `bucket`. With Upstash/KV it is a real shared counter
@@ -7,12 +8,14 @@
 //   kvOn() → whether a KV store is configured.
 //   foreignOrigin(req) → true when a browser sent an Origin from another site (blocks other pages
 //     from spending our quota through visitors' browsers; requests without Origin are allowed).
-const KV_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "";
-const KV_TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "";
-export const kvOn = () => !!(KV_URL && KV_TOK);
-async function kv(path) {
+// Upstash Redis REST (Vercel KV exposes KV_REST_API_*; Upstash's own integration UPSTASH_REDIS_REST_*).
+const kvUrl = () => process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "";
+const kvTok = () => process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "";
+export const kvOn = () => !!(kvUrl() && kvTok());
+//   kv("incr/<key>") → result, or null when KV is not configured or unreachable
+export async function kv(path) {
   if (!kvOn()) return null;
-  try { const r = await fetch(KV_URL + "/" + path, { headers: { Authorization: "Bearer " + KV_TOK } }); const d = await r.json(); return d && "result" in d ? d.result : null; }
+  try { const r = await fetch(kvUrl() + "/" + path, { headers: { Authorization: "Bearer " + kvTok() } }); const d = await r.json(); return d && "result" in d ? d.result : null; }
   catch (e) { return null; }
 }
 export function clientIp(req) {

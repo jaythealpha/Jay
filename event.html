@@ -28,6 +28,12 @@
   /* camera */
   #cam{position:relative;background:#000}
   #stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  /* "without camera": the result card centred on the landing backdrop instead of an empty black stage */
+  #cam.nocam{background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--acc) 35%,transparent),transparent 60%),var(--bg)}
+  #cam.nocam #stage{overflow-y:auto;padding:20px 12px}
+  #cam.nocam #view{display:none}
+  #cam.nocam .bar{background:transparent}
+  #cam.nocam #panel{position:static;width:100%;max-width:440px;margin:auto}
   #view{max-width:100%;max-height:100%;width:auto;height:auto;display:block}
   video{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
   .bar{display:flex;align-items:center;justify-content:space-around;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:#000}
@@ -81,6 +87,7 @@
   <div class="fallback" id="fb"></div>
   <div class="inapp" id="inapp" style="display:none"></div>
   <div class="fine" id="lFine"></div>
+  <a class="fine" id="lReport" href="#" style="display:block;color:inherit">…</a>
 </section>
 
 <section class="screen" id="cam">
@@ -132,25 +139,25 @@ var ALL={
      rwCapture:"사진을 찍으면 선물을 드려요",rwShare:"사진을 공유하면 선물을 드려요",showStaff:"이 화면을 직원에게 보여주세요",until:"유효기간",
      win:"당첨!",lose:"아쉬워요",drawing:"두근두근…",already:"이미 참여한 이벤트예요 — 처음 결과를 보여 드려요",
      camErr:"카메라를 켤 수 없어요. 브라우저 설정에서 카메라 권한을 허용하거나 ‘카메라 없이 보기’를 눌러 주세요.",
-     fine:"사진과 영상은 이 휴대폰 안에서만 처리되고 어디에도 전송되지 않아요.",shareText:"",infoTitle:"안내",notYet:"이벤트는 {d}부터 시작해요",ended:"종료된 이벤트예요 ({d}까지)",pinBtn:"직원 확인 (사용 처리)",pinAsk:"직원 확인 PIN을 입력하세요",pinWrong:"PIN이 맞지 않아요",used:"사용 완료",mine:"내 혜택 보기",closer:"더 가까이 — QR이 화면의 1/3 이상 차도록 비춰 주세요"},
+     fine:"사진과 영상은 이 휴대폰 안에서만 처리되고 어디에도 전송되지 않아요.",shareText:"",infoTitle:"안내",notYet:"이벤트는 {d}부터 시작해요",ended:"종료된 이벤트예요 ({d}까지)",pinBtn:"직원 확인 (사용 처리)",pinAsk:"직원 확인 PIN을 입력하세요",pinBusy:"직원 PIN을 너무 여러 번 틀렸어요. 10분 뒤에 다시 해 주세요",pinNet:"연결이 불안정해 PIN을 확인하지 못했어요. 다시 시도해 주세요",report:"문제 있는 이벤트 신고",pinWrong:"PIN이 맞지 않아요",used:"사용 완료",mine:"내 혜택 보기",closer:"더 가까이 — QR이 화면의 1/3 이상 차도록 비춰 주세요"},
  en:{inappT:"The camera may not work inside in-app browsers such as KakaoTalk or Instagram.",inappBtn:"Open in your browser",inappIos:"Tap the <b>⋯ menu → “Open in Safari”</b> at the top (or bottom) right.",copy:"Copy link",copied:"Link copied — paste it into Safari",camSlow:"The camera isn't responding.",rewardNoCam:"Get the reward without camera",retry:"Try again",notFound:"We couldn't find this event. The link may have changed or the event has ended.",place:"Place in my space (AR)",shoot:"Take a photo",scan:"Open camera & scan the poster",noCam:"View without camera",open:"Learn more",saveP:"Save photo",share:"Share",again:"Retake",
      hintPhoto:"Look at the screen and tap the shutter",hintScan:"Point at the QR code on the poster",found:"Found it!",
      rwCapture:"Take a photo and get a gift",rwShare:"Share your photo and get a gift",showStaff:"Show this screen to the staff",until:"Valid until",
      win:"You won!",lose:"Not this time",drawing:"Drawing…",already:"You've already played — here is your first result",
      camErr:"Can't open the camera. Allow camera access in your browser settings, or tap “View without camera”.",
-     fine:"Photos and video stay on this phone and are never uploaded.",shareText:"",infoTitle:"Info",notYet:"This event starts on {d}",ended:"This event has ended ({d})",pinBtn:"Staff: mark as used",pinAsk:"Staff PIN",pinWrong:"Wrong PIN",used:"Used",mine:"My reward",closer:"Move closer — let the QR fill about a third of the screen"},
+     fine:"Photos and video stay on this phone and are never uploaded.",shareText:"",infoTitle:"Info",notYet:"This event starts on {d}",ended:"This event has ended ({d})",pinBtn:"Staff: mark as used",pinAsk:"Staff PIN",pinBusy:"Too many wrong PINs. Please try again in 10 minutes",pinNet:"Could not check the PIN (connection). Please try again",report:"Report this event",pinWrong:"Wrong PIN",used:"Used",mine:"My reward",closer:"Move closer — let the QR fill about a third of the screen"},
  ja:{inappT:"カカオトークやInstagramなどアプリ内のブラウザでは、カメラがうまく動かないことがあります。",inappBtn:"標準ブラウザで開く",inappIos:"右上（または右下）の<b>⋯メニュー →「Safariで開く」</b>を押してください。",copy:"リンクをコピー",copied:"リンクをコピーしました — Safariのアドレス欄に貼り付けてください",camSlow:"カメラが応答しません。",rewardNoCam:"カメラなしで特典を受け取る",retry:"もう一度試す",notFound:"イベントが見つかりません。リンクが変更されたか、終了したイベントの可能性があります。",place:"自分の空間に置く（AR）",shoot:"写真を撮る",scan:"カメラでポスターを映す",noCam:"カメラなしで見る",open:"詳しく見る",saveP:"写真を保存",share:"シェア",again:"撮り直す",
      hintPhoto:"画面を見てシャッターを押してください",hintScan:"ポスターのQRコードを画面中央に映してください",found:"見つけました！",
      rwCapture:"写真を撮るとプレゼント",rwShare:"写真をシェアするとプレゼント",showStaff:"この画面をスタッフに見せてください",until:"有効期限",
      win:"当たり！",lose:"残念…",drawing:"ドキドキ…",already:"参加済みのイベントです — 最初の結果を表示します",
      camErr:"カメラを起動できません。ブラウザ設定でカメラを許可するか「カメラなしで見る」を押してください。",
-     fine:"写真・映像はこのスマホ内だけで処理され、送信されません。",shareText:"",infoTitle:"ご案内",notYet:"イベントは{d}から始まります",ended:"終了したイベントです（{d}まで）",pinBtn:"スタッフ確認（使用済みにする）",pinAsk:"スタッフ確認用PINを入力",pinWrong:"PINが違います",used:"使用済み",mine:"特典を見る",closer:"もう少し近づけて、QRが画面の1/3以上になるように映してください"},
+     fine:"写真・映像はこのスマホ内だけで処理され、送信されません。",shareText:"",infoTitle:"ご案内",notYet:"イベントは{d}から始まります",ended:"終了したイベントです（{d}まで）",pinBtn:"スタッフ確認（使用済みにする）",pinAsk:"スタッフ確認用PINを入力",pinBusy:"PINの誤りが多すぎます。10分後にもう一度お試しください",pinNet:"接続が不安定でPINを確認できませんでした。もう一度お試しください",report:"問題のあるイベントを報告",pinWrong:"PINが違います",used:"使用済み",mine:"特典を見る",closer:"もう少し近づけて、QRが画面の1/3以上になるように映してください"},
  zh:{inappT:"在 KakaoTalk、Instagram 等应用内浏览器中，相机可能无法正常使用。",inappBtn:"用默认浏览器打开",inappIos:"请点击右上角（或右下角）的 <b>⋯ 菜单 →“在 Safari 中打开”</b>。",copy:"复制链接",copied:"链接已复制——请粘贴到 Safari 地址栏",camSlow:"相机没有响应。",rewardNoCam:"不用相机领取福利",retry:"重试",notFound:"找不到该活动。链接可能已更改或活动已结束。",place:"放到我的空间 (AR)",shoot:"拍照",scan:"打开相机扫描海报",noCam:"不用相机查看",open:"了解详情",saveP:"保存照片",share:"分享",again:"重拍",
      hintPhoto:"看着屏幕按下快门",hintScan:"请将海报上的二维码对准画面中央",found:"找到了！",
      rwCapture:"拍照即可领取礼物",rwShare:"分享照片即可领取礼物",showStaff:"请向店员出示此画面",until:"有效期至",
      win:"中奖啦！",lose:"差一点",drawing:"抽奖中…",already:"你已参加过此活动——显示首次结果",
      camErr:"无法打开相机。请在浏览器设置中允许相机权限，或点击“不用相机查看”。",
-     fine:"照片和视频只在这部手机上处理，不会上传。",shareText:"",infoTitle:"信息",notYet:"活动将于 {d} 开始",ended:"活动已结束（截至 {d}）",pinBtn:"店员确认（标记为已使用）",pinAsk:"请输入店员确认 PIN",pinWrong:"PIN 不正确",used:"已使用",mine:"查看我的福利",closer:"再靠近些——让二维码占屏幕三分之一以上"}
+     fine:"照片和视频只在这部手机上处理，不会上传。",shareText:"",infoTitle:"信息",notYet:"活动将于 {d} 开始",ended:"活动已结束（截至 {d}）",pinBtn:"店员确认（标记为已使用）",pinAsk:"请输入店员确认 PIN",pinBusy:"PIN 错误次数过多，请 10 分钟后再试",pinNet:"网络不稳定，无法验证 PIN，请重试",report:"举报此活动",pinWrong:"PIN 不正确",used:"已使用",mine:"查看我的福利",closer:"再靠近些——让二维码占屏幕三分之一以上"}
 };
 if(!ALL[L]) L="en";
 var T=ALL[L];
@@ -186,7 +193,8 @@ var isPhoto=KIND==="photo", isPage=KIND==="info";
 $("go").textContent=isPhoto?T.shoot:T.scan;
 $("noCam").textContent=T.noCam; $("noCam").style.display=(isPhoto||isPage)?"none":"block";
 if(isPage){ $("go").style.display="none"; $("lLink").style.display="none"; }
-txt("lFine",T.fine);
+txt("lFine",T.fine); txt("lReport",T.report);
+$("lReport").addEventListener("click",function(){ this.href="mailto:jay@jaythealpha.com?subject="+encodeURIComponent("[Report] AR event "+(EVID||""))+"&body="+encodeURIComponent(location.href+"\n\n"); });
 if(isPhoto && C.rm && C.rm!=="none"){ $("lTeaser").style.display="block"; $("lTeaser").textContent=C.rm==="share"?T.rwShare:T.rwCapture; }
 if(C.l){ var a=$("lLink"); a.href=safeUrl(C.l); a.textContent=C.lt||T.open; a.style.display="block"; }
 // optional event period (YYYY-MM-DD, organiser's dates)
@@ -590,8 +598,15 @@ function luckyResult(){ var prev=store("_lucky"); if(prev){ try{ var o=JSON.pars
 // staff redemption: PIN check (hashed in the link) marks the reward as used on this phone
 function usedAt(){ return store("_used"); }
 window.__closeSheet=function(btn){ var sh=btn.closest(".sheet"); if($("panel").contains(sh)){ $("panel").style.display="none"; $("reopen").style.display="block"; } else sh.style.display="none"; };
-window.__redeem=function(){ if(!C.pn) return; var pin=prompt(T.pinAsk); if(pin==null) return;
-  if(hsh(String(pin).trim()+"|"+(C.t||""))!==C.pn){ alert(T.pinWrong); return; }
+window.__redeem=function(){ if(!C.pn) return; var pin=prompt(T.pinAsk); if(pin==null) return; pin=String(pin).trim();
+  if(String(C.pn).indexOf("s:")===0){   // sealed PIN: only the server can check it (rate limited)
+    fetch("/api/ar-asset",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({op:"pin.check",pn:C.pn,pin:pin,t:C.t||"",id:EVID})})
+      .then(function(r){ return r.json().then(function(d){ d._st=r.status; return d; }); })
+      .then(function(d){ if(d._st===429){ alert(T.pinBusy); return; } if(d._st!==200){ alert(T.pinNet); return; } if(!d.ok){ alert(T.pinWrong); return; } markUsed(); })
+      .catch(function(){ alert(T.pinNet); }); return; }
+  if(hsh(pin+"|"+(C.t||""))!==C.pn){ alert(T.pinWrong); return; }
+  markUsed(); };
+function markUsed(){
   store("_used",new Date().toLocaleString()); track("redeem"); if(navigator.vibrate) navigator.vibrate([40,30,40]);
   document.querySelectorAll(".sheet[data-rw]").forEach(function(el){ el.outerHTML=rewardSheet(el.getAttribute("data-rw")); }); };
 function redeemBlock(){ var u=usedAt();
@@ -645,11 +660,11 @@ if(!DEMO){ track("land");
     var tried=null; try{ tried=sessionStorage.getItem("esc_tried"); }catch(e){}
     if(INAPP==="kakao" && !tried){ try{ sessionStorage.setItem("esc_tried","1"); }catch(e){} setTimeout(function(){ window.__escape(); },350); } } }
 // ---------- flow ----------
-$("go").addEventListener("click",async function(){ $("err").style.display="none"; show("cam"); if(!(await startCam())) return; sizeCanvas();
+$("go").addEventListener("click",async function(){ $("err").style.display="none"; $("cam").classList.remove("nocam"); show("cam"); if(!(await startCam())) return; sizeCanvas();
   $("cHint").textContent=isPhoto?T.hintPhoto:T.hintScan; $("snap").style.display=isPhoto?"block":"none"; $("flip").style.visibility="visible";
   if(isPhoto){ initFace(); raf=requestAnimationFrame(loopPhoto); } else { revealed=false; Q=null; vis=0; lostAt=0; sheetShown=false; parts.length=0; rockets.length=0; $("reopen").style.display="none"; scanStart=0; $("panel").innerHTML=""; $("panel").style.display="none"; $("cHint").textContent=T.hintScan; raf=requestAnimationFrame(loopScan); } });
-$("noCam").addEventListener("click",function(){ track("nocam"); var again=false; if(MV.on) mvLoad(); if(KIND==="lucky"){ var r=luckyResult(); resultWin=r.win; prize=r; again=r.again; } sheetShown=true; show("cam"); $("stage").style.background=getComputedStyle(document.body).backgroundColor; cv.width=cv.height=1; $("cHint").textContent=""; $("snap").style.display="none"; $("flip").style.visibility="hidden"; showPanel(again); });
-$("back").addEventListener("click",function(){ stopCam(); show("land"); });
+$("noCam").addEventListener("click",function(){ track("nocam"); var again=false; if(MV.on) mvLoad(); if(KIND==="lucky"){ var r=luckyResult(); resultWin=r.win; prize=r; again=r.again; } sheetShown=true; show("cam"); $("cam").classList.add("nocam"); cv.width=cv.height=1; $("cHint").textContent=""; $("snap").style.display="none"; $("flip").style.visibility="hidden"; showPanel(again); });
+$("back").addEventListener("click",function(){ stopCam(); $("cam").classList.remove("nocam"); show("land"); });
 $("flip").addEventListener("click",async function(){ facing=facing==="user"?"environment":"user"; await startCam(); sizeCanvas(); if(isPhoto) raf=requestAnimationFrame(loopPhoto); else raf=requestAnimationFrame(loopScan); });
 window.addEventListener("resize",function(){ if(stream) sizeCanvas(); });
 var lastBlob=null;
