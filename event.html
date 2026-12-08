@@ -41,7 +41,11 @@
   .row{display:flex;gap:10px;width:100%;max-width:420px}
   .row .btn{flex:1;font-size:15px;padding:14px 10px}
   .sheet{width:100%;max-width:420px;background:var(--card);color:var(--txt);border-radius:20px;padding:20px 18px;margin-top:14px;text-align:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
-  .sheet .big{font-size:40px;line-height:1}
+  .sheet .big{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;margin:0 auto 6px;background:#F4F3EF;color:#1B1D22;font-size:32px;line-height:1}
+  .sheet .big.emo{background:transparent;font-size:44px}
+  .ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-5px}
+  .big .ico{width:30px;height:30px;vertical-align:0}
+
   .sheet h2{margin:8px 0 4px;font-size:22px;word-break:keep-all}
   .sheet p{margin:4px 0;color:var(--mut);font-size:14px;word-break:keep-all}
   .code{display:inline-block;margin:10px 0 4px;padding:10px 16px;border:2px dashed var(--acc);border-radius:12px;font-size:20px;font-weight:800;letter-spacing:.08em;color:var(--txt)}
@@ -117,33 +121,37 @@ var nav=(navigator.language||"ko").toLowerCase();
 var QL=(new URLSearchParams(location.search)).get("lang");
 var L=C.lang||QL||(nav.indexOf("ko")===0?"ko":nav.indexOf("ja")===0?"ja":nav.indexOf("zh")===0?"zh":"en");
 var ALL={
- ko:{inappT:"카카오톡·인스타그램 같은 앱 안의 브라우저에서는 카메라가 잘 안 될 수 있어요.",inappBtn:"🌐 기본 브라우저로 열기",inappIos:"오른쪽 위(또는 아래) <b>⋯ 메뉴 → ‘Safari로 열기’</b>를 눌러 주세요.",copy:"🔗 링크 복사",copied:"링크를 복사했어요 — Safari 주소창에 붙여넣어 주세요",camSlow:"카메라가 응답하지 않아요.",rewardNoCam:"🎁 카메라 없이 혜택 받기",retry:"다시 시도",notFound:"이벤트를 찾을 수 없어요. 링크가 바뀌었거나 종료된 이벤트일 수 있어요.",place:"🪄 내 공간에 놓기 (AR)",shoot:"📸 사진 찍기",scan:"📷 카메라 켜고 포스터 비추기",noCam:"카메라 없이 보기",open:"자세히 보기",saveP:"사진 저장",share:"공유하기",again:"다시 찍기",
+ ko:{inappT:"카카오톡·인스타그램 같은 앱 안의 브라우저에서는 카메라가 잘 안 될 수 있어요.",inappBtn:"기본 브라우저로 열기",inappIos:"오른쪽 위(또는 아래) <b>⋯ 메뉴 → ‘Safari로 열기’</b>를 눌러 주세요.",copy:"링크 복사",copied:"링크를 복사했어요 — Safari 주소창에 붙여넣어 주세요",camSlow:"카메라가 응답하지 않아요.",rewardNoCam:"카메라 없이 혜택 받기",retry:"다시 시도",notFound:"이벤트를 찾을 수 없어요. 링크가 바뀌었거나 종료된 이벤트일 수 있어요.",place:"내 공간에 놓기 (AR)",shoot:"사진 찍기",scan:"카메라 켜고 포스터 비추기",noCam:"카메라 없이 보기",open:"자세히 보기",saveP:"사진 저장",share:"공유하기",again:"다시 찍기",
      hintPhoto:"화면을 보고 셔터를 누르세요",hintScan:"포스터의 QR 코드를 화면 가운데에 비춰 주세요",found:"찾았어요!",
-     rwCapture:"사진을 찍으면 선물을 드려요 🎁",rwShare:"사진을 공유하면 선물을 드려요 🎁",showStaff:"이 화면을 직원에게 보여주세요",until:"유효기간",
+     rwCapture:"사진을 찍으면 선물을 드려요",rwShare:"사진을 공유하면 선물을 드려요",showStaff:"이 화면을 직원에게 보여주세요",until:"유효기간",
      win:"당첨!",lose:"아쉬워요",drawing:"두근두근…",already:"이미 참여한 이벤트예요 — 처음 결과를 보여 드려요",
      camErr:"카메라를 켤 수 없어요. 브라우저 설정에서 카메라 권한을 허용하거나 ‘카메라 없이 보기’를 눌러 주세요.",
-     fine:"사진과 영상은 이 휴대폰 안에서만 처리되고 어디에도 전송되지 않아요.",shareText:"",infoTitle:"안내",notYet:"이벤트는 {d}부터 시작해요",ended:"종료된 이벤트예요 ({d}까지)",pinBtn:"직원 확인 (사용 처리)",pinAsk:"직원 확인 PIN을 입력하세요",pinWrong:"PIN이 맞지 않아요",used:"사용 완료",mine:"🎁 내 혜택 보기",closer:"더 가까이 — QR이 화면의 1/3 이상 차도록 비춰 주세요"},
- en:{inappT:"The camera may not work inside in-app browsers such as KakaoTalk or Instagram.",inappBtn:"🌐 Open in your browser",inappIos:"Tap the <b>⋯ menu → “Open in Safari”</b> at the top (or bottom) right.",copy:"🔗 Copy link",copied:"Link copied — paste it into Safari",camSlow:"The camera isn't responding.",rewardNoCam:"🎁 Get the reward without camera",retry:"Try again",notFound:"We couldn't find this event. The link may have changed or the event has ended.",place:"🪄 Place in my space (AR)",shoot:"📸 Take a photo",scan:"📷 Open camera & scan the poster",noCam:"View without camera",open:"Learn more",saveP:"Save photo",share:"Share",again:"Retake",
+     fine:"사진과 영상은 이 휴대폰 안에서만 처리되고 어디에도 전송되지 않아요.",shareText:"",infoTitle:"안내",notYet:"이벤트는 {d}부터 시작해요",ended:"종료된 이벤트예요 ({d}까지)",pinBtn:"직원 확인 (사용 처리)",pinAsk:"직원 확인 PIN을 입력하세요",pinWrong:"PIN이 맞지 않아요",used:"사용 완료",mine:"내 혜택 보기",closer:"더 가까이 — QR이 화면의 1/3 이상 차도록 비춰 주세요"},
+ en:{inappT:"The camera may not work inside in-app browsers such as KakaoTalk or Instagram.",inappBtn:"Open in your browser",inappIos:"Tap the <b>⋯ menu → “Open in Safari”</b> at the top (or bottom) right.",copy:"Copy link",copied:"Link copied — paste it into Safari",camSlow:"The camera isn't responding.",rewardNoCam:"Get the reward without camera",retry:"Try again",notFound:"We couldn't find this event. The link may have changed or the event has ended.",place:"Place in my space (AR)",shoot:"Take a photo",scan:"Open camera & scan the poster",noCam:"View without camera",open:"Learn more",saveP:"Save photo",share:"Share",again:"Retake",
      hintPhoto:"Look at the screen and tap the shutter",hintScan:"Point at the QR code on the poster",found:"Found it!",
-     rwCapture:"Take a photo and get a gift 🎁",rwShare:"Share your photo and get a gift 🎁",showStaff:"Show this screen to the staff",until:"Valid until",
+     rwCapture:"Take a photo and get a gift",rwShare:"Share your photo and get a gift",showStaff:"Show this screen to the staff",until:"Valid until",
      win:"You won!",lose:"Not this time",drawing:"Drawing…",already:"You've already played — here is your first result",
      camErr:"Can't open the camera. Allow camera access in your browser settings, or tap “View without camera”.",
-     fine:"Photos and video stay on this phone and are never uploaded.",shareText:"",infoTitle:"Info",notYet:"This event starts on {d}",ended:"This event has ended ({d})",pinBtn:"Staff: mark as used",pinAsk:"Staff PIN",pinWrong:"Wrong PIN",used:"Used",mine:"🎁 My reward",closer:"Move closer — let the QR fill about a third of the screen"},
- ja:{inappT:"カカオトークやInstagramなどアプリ内のブラウザでは、カメラがうまく動かないことがあります。",inappBtn:"🌐 標準ブラウザで開く",inappIos:"右上（または右下）の<b>⋯メニュー →「Safariで開く」</b>を押してください。",copy:"🔗 リンクをコピー",copied:"リンクをコピーしました — Safariのアドレス欄に貼り付けてください",camSlow:"カメラが応答しません。",rewardNoCam:"🎁 カメラなしで特典を受け取る",retry:"もう一度試す",notFound:"イベントが見つかりません。リンクが変更されたか、終了したイベントの可能性があります。",place:"🪄 自分の空間に置く（AR）",shoot:"📸 写真を撮る",scan:"📷 カメラでポスターを映す",noCam:"カメラなしで見る",open:"詳しく見る",saveP:"写真を保存",share:"シェア",again:"撮り直す",
+     fine:"Photos and video stay on this phone and are never uploaded.",shareText:"",infoTitle:"Info",notYet:"This event starts on {d}",ended:"This event has ended ({d})",pinBtn:"Staff: mark as used",pinAsk:"Staff PIN",pinWrong:"Wrong PIN",used:"Used",mine:"My reward",closer:"Move closer — let the QR fill about a third of the screen"},
+ ja:{inappT:"カカオトークやInstagramなどアプリ内のブラウザでは、カメラがうまく動かないことがあります。",inappBtn:"標準ブラウザで開く",inappIos:"右上（または右下）の<b>⋯メニュー →「Safariで開く」</b>を押してください。",copy:"リンクをコピー",copied:"リンクをコピーしました — Safariのアドレス欄に貼り付けてください",camSlow:"カメラが応答しません。",rewardNoCam:"カメラなしで特典を受け取る",retry:"もう一度試す",notFound:"イベントが見つかりません。リンクが変更されたか、終了したイベントの可能性があります。",place:"自分の空間に置く（AR）",shoot:"写真を撮る",scan:"カメラでポスターを映す",noCam:"カメラなしで見る",open:"詳しく見る",saveP:"写真を保存",share:"シェア",again:"撮り直す",
      hintPhoto:"画面を見てシャッターを押してください",hintScan:"ポスターのQRコードを画面中央に映してください",found:"見つけました！",
-     rwCapture:"写真を撮るとプレゼント 🎁",rwShare:"写真をシェアするとプレゼント 🎁",showStaff:"この画面をスタッフに見せてください",until:"有効期限",
+     rwCapture:"写真を撮るとプレゼント",rwShare:"写真をシェアするとプレゼント",showStaff:"この画面をスタッフに見せてください",until:"有効期限",
      win:"当たり！",lose:"残念…",drawing:"ドキドキ…",already:"参加済みのイベントです — 最初の結果を表示します",
      camErr:"カメラを起動できません。ブラウザ設定でカメラを許可するか「カメラなしで見る」を押してください。",
-     fine:"写真・映像はこのスマホ内だけで処理され、送信されません。",shareText:"",infoTitle:"ご案内",notYet:"イベントは{d}から始まります",ended:"終了したイベントです（{d}まで）",pinBtn:"スタッフ確認（使用済みにする）",pinAsk:"スタッフ確認用PINを入力",pinWrong:"PINが違います",used:"使用済み",mine:"🎁 特典を見る",closer:"もう少し近づけて、QRが画面の1/3以上になるように映してください"},
- zh:{inappT:"在 KakaoTalk、Instagram 等应用内浏览器中，相机可能无法正常使用。",inappBtn:"🌐 用默认浏览器打开",inappIos:"请点击右上角（或右下角）的 <b>⋯ 菜单 →“在 Safari 中打开”</b>。",copy:"🔗 复制链接",copied:"链接已复制——请粘贴到 Safari 地址栏",camSlow:"相机没有响应。",rewardNoCam:"🎁 不用相机领取福利",retry:"重试",notFound:"找不到该活动。链接可能已更改或活动已结束。",place:"🪄 放到我的空间 (AR)",shoot:"📸 拍照",scan:"📷 打开相机扫描海报",noCam:"不用相机查看",open:"了解详情",saveP:"保存照片",share:"分享",again:"重拍",
+     fine:"写真・映像はこのスマホ内だけで処理され、送信されません。",shareText:"",infoTitle:"ご案内",notYet:"イベントは{d}から始まります",ended:"終了したイベントです（{d}まで）",pinBtn:"スタッフ確認（使用済みにする）",pinAsk:"スタッフ確認用PINを入力",pinWrong:"PINが違います",used:"使用済み",mine:"特典を見る",closer:"もう少し近づけて、QRが画面の1/3以上になるように映してください"},
+ zh:{inappT:"在 KakaoTalk、Instagram 等应用内浏览器中，相机可能无法正常使用。",inappBtn:"用默认浏览器打开",inappIos:"请点击右上角（或右下角）的 <b>⋯ 菜单 →“在 Safari 中打开”</b>。",copy:"复制链接",copied:"链接已复制——请粘贴到 Safari 地址栏",camSlow:"相机没有响应。",rewardNoCam:"不用相机领取福利",retry:"重试",notFound:"找不到该活动。链接可能已更改或活动已结束。",place:"放到我的空间 (AR)",shoot:"拍照",scan:"打开相机扫描海报",noCam:"不用相机查看",open:"了解详情",saveP:"保存照片",share:"分享",again:"重拍",
      hintPhoto:"看着屏幕按下快门",hintScan:"请将海报上的二维码对准画面中央",found:"找到了！",
-     rwCapture:"拍照即可领取礼物 🎁",rwShare:"分享照片即可领取礼物 🎁",showStaff:"请向店员出示此画面",until:"有效期至",
+     rwCapture:"拍照即可领取礼物",rwShare:"分享照片即可领取礼物",showStaff:"请向店员出示此画面",until:"有效期至",
      win:"中奖啦！",lose:"差一点",drawing:"抽奖中…",already:"你已参加过此活动——显示首次结果",
      camErr:"无法打开相机。请在浏览器设置中允许相机权限，或点击“不用相机查看”。",
-     fine:"照片和视频只在这部手机上处理，不会上传。",shareText:"",infoTitle:"信息",notYet:"活动将于 {d} 开始",ended:"活动已结束（截至 {d}）",pinBtn:"店员确认（标记为已使用）",pinAsk:"请输入店员确认 PIN",pinWrong:"PIN 不正确",used:"已使用",mine:"🎁 查看我的福利",closer:"再靠近些——让二维码占屏幕三分之一以上"}
+     fine:"照片和视频只在这部手机上处理，不会上传。",shareText:"",infoTitle:"信息",notYet:"活动将于 {d} 开始",ended:"活动已结束（截至 {d}）",pinBtn:"店员确认（标记为已使用）",pinAsk:"请输入店员确认 PIN",pinWrong:"PIN 不正确",used:"已使用",mine:"查看我的福利",closer:"再靠近些——让二维码占屏幕三分之一以上"}
 };
 if(!ALL[L]) L="en";
 var T=ALL[L];
+var ICO={"gift": "<rect x=\"4\" y=\"9\" width=\"16\" height=\"4\" rx=\"1\"/><path d=\"M5.5 13v7h13v-7M12 9v11\"/><path d=\"M12 9c-1.5-3.5-5-4-5-1.5S10 9 12 9zm0 0c1.5-3.5 5-4 5-1.5S14 9 12 9z\"/>", "sparkle": "<path d=\"M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z\"/><path d=\"M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z\"/>", "dice": "<rect x=\"4.5\" y=\"4.5\" width=\"15\" height=\"15\" rx=\"3\"/><circle cx=\"9\" cy=\"9\" r=\"1\"/><circle cx=\"15\" cy=\"15\" r=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 11v5\"/><circle cx=\"12\" cy=\"8\" r=\".6\"/>", "check": "<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16l4.5 4.5\"/>", "alert": "<path d=\"M12 4l9 16H3z\"/><path d=\"M12 10v4\"/><circle cx=\"12\" cy=\"17\" r=\".6\"/>", "pause": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M10 9v6M14 9v6\"/>", "lock": "<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"/>", "unlock": "<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.5V8a4 4 0 0 1 7.6-1.7\"/>", "pin": "<path d=\"M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.3\"/>", "box": "<path d=\"M4 8l8-4 8 4v8l-8 4-8-4z\"/><path d=\"M4 8l8 4 8-4M12 12v8\"/>", "grid": "<rect x=\"3.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"1.5\"/>", "phoneoff": "<rect x=\"7\" y=\"3\" width=\"10\" height=\"18\" rx=\"2\"/><path d=\"M11 17.5h2M4 4l16 16\"/>", "wifi": "<path d=\"M4.5 9.5a11 11 0 0 1 15 0M7.5 12.8a6.5 6.5 0 0 1 9 0M10.5 16a2 2 0 0 1 3 0\"/><circle cx=\"12\" cy=\"19\" r=\".6\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"3.5\"/><path d=\"M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5\"/>", "calendar": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/>", "key": "<circle cx=\"8\" cy=\"15\" r=\"3.5\"/><path d=\"M10.5 12.5L19 4M16 7l2 2M14 9l1.5 1.5\"/>", "eye": "<path d=\"M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/>", "camera": "<path d=\"M4 8.5A1.5 1.5 0 0 1 5.5 7h2.3l1.5-2h5.4l1.5 2h2.3A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z\"/><circle cx=\"12\" cy=\"13\" r=\"3.3\"/>", "image": "<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"2\"/><circle cx=\"9\" cy=\"9.5\" r=\"1.7\"/><path d=\"M20.5 15.5l-5-5L5 19.5\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z\"/>", "cube": "<path d=\"M12 3l8 4.5v9L12 21l-8-4.5v-9z\"/><path d=\"M4 7.5l8 4.5 8-4.5M12 12v9\"/>", "x": "<path d=\"M6 6l12 12M18 6L6 18\"/>"};
+function ico(n,cls){ return '<svg class="ico'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICO[n]||'')+'</svg>'; }
+// organiser-picked emoji (coupon icon) is content and stays; otherwise a line icon
+function bigIc(user,name){ return user?'<div class="big emo">'+esc(user)+'</div>':'<div class="big">'+ico(name)+'</div>'; }
 // ---------- in-app browsers (KakaoTalk etc.) often break getUserMedia → offer the system browser ----------
 var UA=navigator.userAgent||"", IS_IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1), IS_AND=/Android/i.test(UA);
 var INAPP=/KAKAOTALK/i.test(UA)?"kakao":/NAVER\(inapp|; NAVER|NAVER\//.test(UA)?"naver":/Instagram/i.test(UA)?"instagram":/FBAN|FBAV|FB_IAB|FBIOS/.test(UA)?"facebook":/ Line\//i.test(UA)?"line":/BAND\//.test(UA)?"band":/DaumApps|DaumDevice/.test(UA)?"daum":/everytimeApp|; wv\)/.test(UA)&&/KAKAO|NAVER|BAND/.test(UA)?"webview":"";
@@ -581,23 +589,23 @@ window.__redeem=function(){ if(!C.pn) return; var pin=prompt(T.pinAsk); if(pin==
   store("_used",new Date().toLocaleString()); track("redeem"); if(navigator.vibrate) navigator.vibrate([40,30,40]);
   document.querySelectorAll(".sheet[data-rw]").forEach(function(el){ el.outerHTML=rewardSheet(el.getAttribute("data-rw")); }); };
 function redeemBlock(){ var u=usedAt();
-  if(u) return '<div class="used">✅ '+esc(T.used)+' · '+esc(u)+'</div>';
+  if(u) return '<div class="used">'+ico("check")+' '+esc(T.used)+' · '+esc(u)+'</div>';
   return '<p>'+esc(T.showStaff)+'</p><div class="stamp">'+esc(new Date().toLocaleString())+'</div>'+(C.pn?'<button class="btn ghost staff" onclick="__redeem()">'+esc(T.pinBtn)+'</button>':''); }
 function codeBlock(){ return C.rd?'<div class="code'+(usedAt()?' void':'')+'">'+esc(C.rd)+'</div>':''; }
 function linkBtn(){ return C.l?'<a class="btn main" style="display:block;text-decoration:none" target="_blank" rel="noopener" href="'+esc(safeUrl(C.l))+'">'+esc(C.lt||T.open)+'</a>':''; }
 function rewardSheet(kind){ var h='';
-  if(kind==="coupon"||kind==="photo") h='<div class="big">'+esc(C.ic||"🎁")+'</div><h2>'+esc(C.rx||"")+'</h2>'+codeBlock()+(C.ru?'<p>'+esc(T.until)+' · '+esc(C.ru)+'</p>':'')+redeemBlock();
-  else if(kind==="lucky") h='<div class="big">🎉</div><h2>'+esc((prize&&prize.name)||C.wx||T.win)+'</h2>'+codeBlock()+(C.ru?'<p>'+esc(T.until)+' · '+esc(C.ru)+'</p>':'')+redeemBlock();
+  if(kind==="coupon"||kind==="photo") h=bigIc(C.ic,"gift")+'<h2>'+esc(C.rx||"")+'</h2>'+codeBlock()+(C.ru?'<p>'+esc(T.until)+' · '+esc(C.ru)+'</p>':'')+redeemBlock();
+  else if(kind==="lucky") h=bigIc(null,"sparkle")+'<h2>'+esc((prize&&prize.name)||C.wx||T.win)+'</h2>'+codeBlock()+(C.ru?'<p>'+esc(T.until)+' · '+esc(C.ru)+'</p>':'')+redeemBlock();
   return '<div class="sheet" data-rw="'+kind+'"><button class="x" onclick="__closeSheet(this)">✕</button>'+h+linkBtn()+'</div>'; }
 // bottom sheet with the details (also used without a camera)
 function sheetHTML(again){
   if(KIND==="coupon") return rewardSheet("coupon");
   if(KIND==="lucky"){ if(resultWin) return (again?'<div class="sheet-note">'+esc(T.already)+'</div>':'')+rewardSheet("lucky");
-    return '<div class="sheet">'+(again?'<p>'+esc(T.already)+'</p>':'')+'<div class="big">🍀</div><h2>'+esc(C.lx||T.lose)+'</h2>'+linkBtn()+'</div>'; }
-  if(KIND==="info") return '<div class="sheet"><div class="big">'+esc(C.ic||"ℹ️")+'</div><h2>'+esc(C.it||C.t||T.infoTitle)+'</h2>'+String(C.i||"").split("|").filter(Boolean).map(function(l){return '<p>'+esc(l)+'</p>';}).join("")+linkBtn()+'</div>';
+    return '<div class="sheet">'+(again?'<p>'+esc(T.already)+'</p>':'')+bigIc(null,"dice")+'<h2>'+esc(C.lx||T.lose)+'</h2>'+linkBtn()+'</div>'; }
+  if(KIND==="info") return '<div class="sheet">'+bigIc(C.ic,"info")+'<h2>'+esc(C.it||C.t||T.infoTitle)+'</h2>'+String(C.i||"").split("|").filter(Boolean).map(function(l){return '<p>'+esc(l)+'</p>';}).join("")+linkBtn()+'</div>';
   if(KIND==="photo" && C.rm && C.rm!=="none") return rewardSheet("photo");
   if(KIND==="image") return '<div class="sheet">'+(C.gl?'<model-viewer src="'+esc(C.gl)+'" camera-controls auto-rotate ar ar-modes="webxr scene-viewer quick-look" shadow-intensity="1" style="width:100%;height:300px;background:#f4f4f5;border-radius:14px"></model-viewer>':(C.im?'<img src="'+esc(C.im)+'" alt="" style="max-width:100%;max-height:300px;display:block;margin:0 auto">':''))+'<h2>'+esc(C.t||"")+'</h2>'+(C.s?'<p>'+esc(C.s)+'</p>':'')+linkBtn()+'</div>';
-  return '<div class="sheet"><div class="big">🎉</div><h2>'+esc(C.t||"")+'</h2>'+(C.s?'<p>'+esc(C.s)+'</p>':'')+linkBtn()+'</div>'; }
+  return '<div class="sheet">'+bigIc(null,"sparkle")+'<h2>'+esc(C.t||"")+'</h2>'+(C.s?'<p>'+esc(C.s)+'</p>':'')+linkBtn()+'</div>'; }
 function showPanel(again){ var p=$("panel"); track("sheet");
   if(KIND==="image" && stream){ var hb=(MV.on?'<button class="btn main" style="max-width:320px;margin:0 0 8px" onclick="__placeAR()">'+esc(T.place)+'</button>':'')+(C.l?'<a class="btn ghost" style="display:block;text-decoration:none;max-width:320px;margin:0;background:rgba(0,0,0,.5)" target="_blank" rel="noopener" href="'+esc(safeUrl(C.l))+'">'+esc(C.lt||T.open)+'</a>':'');
     if(hb){ p.innerHTML='<div class="sheetwrap">'+hb+'</div>'; p.style.display="flex"; } return; }
