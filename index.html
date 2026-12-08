@@ -36,11 +36,6 @@
 "offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},
 "featureList":["디자인 QR 코드","로고/픽토그램 중앙 배치","애니메이션 QR(WebM)","24종 콘텐츠 유형","고해상도 내보내기","다국어(한/영/일/중)"]}
 </script>
-<!-- Ollama-style type system: Nunito (SF Pro Rounded substitute for display) + JetBrains Mono (code).
-     Body falls back to the OS default sans (system-ui) exactly as the reference design intends. -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   /* ============================================================================
      Ollama-style design system — paper-white canvas, pure black/gray ink,
@@ -86,7 +81,7 @@
     /* type */
     --font-display:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans","PingFang SC","Noto Sans KR","Noto Sans JP","Noto Sans SC",sans-serif;
     --font-body:var(--font-display);
-    --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+    --font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
     /* hero art hook disabled in the flat design (kept for compatibility) */
     --hero-bg:none;
     --hero-opacity:0;
@@ -1840,7 +1835,7 @@
     <div class="foot-by"><span data-i18n="foot.by">만든 사람</span> <a href="https://jaythealpha.com" target="_blank" rel="noopener" translate="no">jaythealpha</a> · <span data-i18n="foot.collab">문의·협업</span> <a href="mailto:jay@jaythealpha.com" translate="no">jay@jaythealpha.com</a></div>
     <div style="margin-top:10px">Aesthetic QR Studio · <span data-i18n="foot.tag">아름답고 스캔되는 QR을 만드는 스튜디오 · QR 생성·디자인은 브라우저에서 처리 (AI 기능만 서버 전송·저장 안 함)</span></div>
     <div style="margin-top:6px" data-i18n="foot.tm">QR Code는 DENSO WAVE의 등록상표입니다 · 인코더: qrcode-generator (MIT, © Kazuhiko Arase)</div>
-    <div style="margin-top:6px;opacity:.7">© 2026 Aesthetic QR Studio · <span data-i18n="foot.build">빌드</span> <b id="verTag">2026.12.08-a</b></div>
+    <div style="margin-top:6px">© 2026 Aesthetic QR Studio · <span data-i18n="foot.build">빌드</span> <b id="verTag">2026.12.08-b</b></div>
   </footer>
 </div>
 
@@ -6022,7 +6017,8 @@ function aiFail(d){
     return;
   }
   var msg;
-  if(d && d.error==="no_token") msg=tx("서버에 <b>REPLICATE_API_TOKEN</b>이 없습니다 — Vercel → Settings → Environment Variables에 등록 후 <b>재배포</b>하세요.","The server has no <b>REPLICATE_API_TOKEN</b> — add it in Vercel → Settings → Environment Variables and <b>redeploy</b>.","サーバーに<b>REPLICATE_API_TOKEN</b>がありません — Vercel → Settings → Environment Variablesに登録して<b>再デプロイ</b>してください。","服务器缺少 <b>REPLICATE_API_TOKEN</b> — 请在 Vercel → Settings → Environment Variables 中添加并<b>重新部署</b>。");
+  if(d && (d.error==="no_kv"||d.error==="kv_down")) msg=t("ai.noKv");
+  else if(d && d.error==="no_token") msg=tx("서버에 <b>REPLICATE_API_TOKEN</b>이 없습니다 — Vercel → Settings → Environment Variables에 등록 후 <b>재배포</b>하세요.","The server has no <b>REPLICATE_API_TOKEN</b> — add it in Vercel → Settings → Environment Variables and <b>redeploy</b>.","サーバーに<b>REPLICATE_API_TOKEN</b>がありません — Vercel → Settings → Environment Variablesに登録して<b>再デプロイ</b>してください。","服务器缺少 <b>REPLICATE_API_TOKEN</b> — 请在 Vercel → Settings → Environment Variables 中添加并<b>重新部署</b>。");
   else if(d && d.error==="network") msg=tx("네트워크 오류 — 배포된 사이트(https)에서만 작동합니다. 잠시 후 다시 시도하세요.","Network error — this works only on the deployed (https) site. Please try again shortly.","ネットワークエラー — 公開サイト（https）でのみ動作します。少し待って再試行してください。","网络错误 — 仅在已部署的网站（https）上可用。请稍后重试。");
   else if(d && d.error==="timeout") msg=tx("시간 초과(2분) — 다시 시도해 주세요.","Timed out (2 min) — please try again.","タイムアウト（2分）— もう一度お試しください。","超时（2 分钟）— 请重试。");
   else if(d && (d.error==="model_not_found"||d.error==="no_version")) msg=(d.detail||tx("모델을 찾을 수 없습니다.","Model not found.","モデルが見つかりません。","找不到模型。"));
@@ -8402,6 +8398,8 @@ var I18N = {
   "quick.need":{ko:"링크를 붙여넣어 주세요",en:"Paste a link first",ja:"リンクを貼り付けてください",zh:"请先粘贴链接"},
   "ct.more":{ko:"더보기",en:"More",ja:"もっと見る",zh:"更多"},
   "ct.less":{ko:"접기",en:"Less",ja:"閉じる",zh:"收起"},
+  "ev.im.limit":{ko:"오늘 이미지 처리 횟수를 모두 사용했어요. 내일 다시 시도해 주세요",en:"You've reached today's image limit. Please try again tomorrow",ja:"本日の画像処理回数を使い切りました。明日もう一度お試しください",zh:"今天的图片处理次数已用完，请明天再试"},
+  "ai.noKv":{ko:"AI 사용량을 기록할 저장소가 아직 연결되지 않아 AI 생성을 잠시 멈췄어요. 일반 QR 디자인은 그대로 쓸 수 있어요",en:"AI generation is paused until a usage store is connected. Regular QR design still works",ja:"利用回数を記録するストレージが未接続のため、AI生成を一時停止しています。通常のQRデザインはそのまま使えます",zh:"尚未连接用于记录用量的存储，AI 生成已暂停。普通二维码设计仍可使用"},
   "foot.contact":{ko:"문의",en:"Contact",zh:"联系",ja:"お問い合わせ"},
   "foot.motion":{ko:"모션 QR 실험실",en:"Motion QR Lab",zh:"动态二维码实验室",ja:"モーションQRラボ"},
   "foot.tag":{ko:"아름답고 스캔되는 QR을 만드는 스튜디오 · QR 생성·디자인은 브라우저에서 처리 (AI 기능만 서버 전송·저장 안 함)",en:"A studio for beautiful, scannable QR codes · QR building & design run in your browser (only AI features send to a server, and aren't stored)",zh:"打造美观且可扫描二维码的工作室 · 二维码生成与设计在浏览器中处理（仅 AI 功能会发送到服务器，且不存储）",ja:"美しくスキャン可能なQRを作るスタジオ · QR生成・デザインはブラウザで処理（AI機能のみサーバー送信・保存なし）"},
@@ -8945,6 +8943,10 @@ function applyLang(lang){
   document.querySelectorAll("[data-i18n-tip]").forEach(function(el){ var v=t(el.getAttribute("data-i18n-tip")); if(v!=null) el.setAttribute("data-tip",v); });
   document.querySelectorAll("[data-i18n-cta]").forEach(function(el){ var v=t(el.getAttribute("data-i18n-cta")); if(v!=null){ el.textContent=v; el.setAttribute("data-cta",v); } });
   try{ var dt=t("doc.title"); if(dt) document.title=dt; }catch(e){}
+  // switches without their own label get the text of the row they sit in as an accessible name
+  document.querySelectorAll(".toggle input").forEach(function(inp){ if(inp.id && document.querySelector('label[for="'+inp.id+'"]')) return;
+    var row=inp.closest(".switch")||inp.closest(".toggle").parentElement, tx2=""; if(row){ var c=row.cloneNode(true); c.querySelectorAll(".toggle").forEach(function(x){ x.remove(); }); tx2=c.textContent.replace(/\s+/g," ").trim(); }
+    if(tx2) inp.setAttribute("aria-label",tx2.slice(0,80)); });
   document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ var v=t(el.getAttribute("data-i18n-ph")); if(v!=null) el.setAttribute("placeholder",v); });
   try{ if($("galGrid") && ($("galGrid").children.length || curCat==="motion")) buildGallery(); }catch(e){}
   try{ if(typeof POSTER!=="undefined") POSTER.onLang(); }catch(e){}
@@ -8971,7 +8973,7 @@ function applyLang(lang){
 // ================= 명함 (Business Card → vCard QR) =================
 var CARD = (function(){
   var CARDKEY="aqr_cards_v1";
-  var FD="'Nunito','SF Pro Rounded',system-ui,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif";
+  var FD="'Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif";
   var FB="system-ui,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',Pretendard,sans-serif";
   var st={ tpl:"classic", qrTpl:"classic", orient:"land", frontImg:null, backImg:null, bgImg:null, hi:null, entered:false, el:{}, sel:null, box:{}, drag:null };
   function $id(x){ return document.getElementById(x); }
@@ -9654,21 +9656,21 @@ var EVB=(function(){
     var why=IM.mk?"":(!IM.srv||!IM.srv.blob)?"ev.why.blob":!IM.srv.ai?"ev.im.noAi":!IM.local?"ev.im.need":!IM.orig?"ev.im.up":""; $("evWhy3d").textContent=why?"ⓘ "+t(why):""; }
   function prepImage(file){ return new Promise(function(res,rej){ var u=URL.createObjectURL(file), im=new Image();
     im.onload=function(){ var k=Math.min(1,1280/Math.max(im.width,im.height)), c=document.createElement("canvas"); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k);
-      c.getContext("2d").drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); var d=c.toDataURL("image/webp",0.9); if(d.indexOf("data:image/webp")!==0) d=c.toDataURL("image/png"); res(d); };
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); var d=c.toDataURL("image/webp",0.9); if(d.indexOf("data:image/webp")!==0) d=c.toDataURL("image/png"); if(d.length>3.9e6) d=c.toDataURL("image/jpeg",0.88); res(d); };
     im.onerror=rej; im.src=u; }); }
   function doCut(){ if(!IM.srv.ai){ imStat("ev.im.noAi"); return Promise.resolve(); } imStat("ev.im.cut"); var src=IM.orig;
     return api({op:"cutout",url:src}).then(function(r){ return poll(r.id,"cutout",null,90000); })
       .then(function(u){ if(IM.orig!==src) return; IM.cut=u; $("evImThumb").src=u; imStat("ev.im.ok"); update();
         // privacy: the cut-out is what customers see, so the uploaded original is deleted (re-uploaded from memory if needed)
         api({op:"delete",url:src}).then(function(r){ if(r&&r.ok) IM.del=true; }).catch(function(){}); })
-      .catch(function(){ if(IM.orig===src) imStat("ev.im.cutFail"); }); }
+      .catch(function(e){ if(IM.orig===src) imStat(e&&e.error==="limit"?"ev.im.limit":"ev.im.cutFail"); }); }
   function onFile(f){ if(!f) return; IM.orig=IM.cut=IM.gl=""; IM.short=null; IM.del=false; $("ev3dStat").textContent="";
     prepImage(f).then(function(d){ IM.local=d; $("evImThumb").src=d; $("evImThumb").style.display=""; $("evDropT").textContent=t("ev.dropAgain"); update();
       return srvCheck().then(function(sv){ if(!sv.blob){ imStat(""); return; }
         if(!$("evConsent").checked){ imStat("ev.im.needConsent"); return; }
         imStat("ev.im.up"); return api({op:"upload",data:d}).then(function(r){ IM.orig=r.url; update(); upd3d();
           if(!$("evCut").checked){ imStat("ev.im.ok"); return; } return doCut(); }); }); })
-    .catch(function(){ imStat("ev.im.err"); }).then(upd3d); }
+    .catch(function(e){ imStat(e&&e.error==="limit"?"ev.im.limit":"ev.im.err"); }).then(upd3d); }
   function mk3d(){ if(!IM.orig) return; IM.mk=1; upd3d(); var st=$("ev3dStat"); st.textContent=t("ev.3d.run").replace("{s}","0");
     api({op:"model3d",url:imUrl()}).then(function(r){ return poll(r.id,"model3d",function(sec){ st.textContent=t("ev.3d.run").replace("{s}",sec); },900000); })
       .then(function(u){ IM.gl=u; $("evUse3d").checked=true; st.textContent=t("ev.3d.ok"); update(); })

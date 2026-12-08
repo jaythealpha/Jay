@@ -18,10 +18,12 @@
 //   AR_CUTOUT_MODEL        (optional) default "851-labs/background-remover"   (input field AR_CUTOUT_FIELD, default "image")
 //   AR_3D_MODEL            (optional) default "firtoz/trellis"
 //   AR_3D_INPUT            (optional) JSON input template for the 3D model; "{url}" is replaced by the image URL
-//   AR_3D_DAILY_LIMIT      (optional, default 5) 3D generations per IP per day — enforced only when KV is configured
+//   Per-IP daily limits (shared counter with KV, per-instance best effort without):
+//   AR_3D_DAILY_LIMIT (5) · AR_CUTOUT_DAILY_LIMIT (20) · AR_UPLOAD_DAILY_LIMIT (30) · AR_SAVE_DAILY_LIMIT (60)
+import { hit, foreignOrigin, envInt } from "./_guard.js";
 const BLOB_API = "https://blob.vercel-storage.com";
 const RE = "https://api.replicate.com/v1";
-const MAX_UPLOAD = 4 * 1024 * 1024;
+const MAX_UPLOAD = 3 * 1024 * 1024;   // base64 of this stays under Vercel's 4.5MB request limit
 
 const KV_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "";
 const KV_TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "";
@@ -30,7 +32,6 @@ async function kv(path) {
   try { const r = await fetch(KV_URL + "/" + path, { headers: { Authorization: "Bearer " + KV_TOK } }); const d = await r.json(); return d && "result" in d ? d.result : null; }
   catch (e) { return null; }
 }
-function clientIp(req) { return (req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "anon"; }
 
 async function blobPut(pathname, body, contentType, random) {
   const token = process.env.BLOB_READ_WRITE_TOKEN;
@@ -112,10 +113,12 @@ export default async function handler(req, res) {
       if (d.status !== "succeeded") { res.status(200).json({ status: d.status || "unknown", detail: d.error || null }); return; }
       const out = kind === "model3d" ? (findUrl(d.output, ".glb") || findUrl(d.output)) : findUrl(d.output);
       if (!out) { res.status(200).json({ status: "failed", detail: "no_output" }); return; }
+      // one copy per prediction: repeated polls of a finished job return the same file
+      const path = kind === "model3d" ? "ar/m-" + id.toLowerCase() + ".glb" : "ar/c-" + id.toLowerCase() + ".png";
+      const have = await blobFind(path);
+      if (have) { res.status(200).json({ status: "succeeded", url: have }); return; }
       const f = await fetch(out); const buf = Buffer.from(await f.arrayBuffer());
-      const url = kind === "model3d"
-        ? await blobPut("ar/m-" + rid(10) + ".glb", buf, "model/gltf-binary", false)
-        : await blobPut("ar/c-" + rid(10) + ".png", buf, "image/png", false);
+      const url = await blobPut(path, buf, kind === "model3d" ? "model/gltf-binary" : "image/png", false);
       res.status(200).json({ status: "succeeded", url }); return;
     }
     if (req.method !== "POST") { res.status(405).json({ error: "method" }); return; }
@@ -129,6 +132,12 @@ export default async function handler(req, res) {
       res.status(204).end(); return;
     }
     if (!hasBlob) { res.status(503).json({ error: "no_blob" }); return; }
+    if (foreignOrigin(req)) { res.status(403).json({ error: "origin" }); return; }
+    const LIM = { upload: envInt("AR_UPLOAD_DAILY_LIMIT", 30), save: envInt("AR_SAVE_DAILY_LIMIT", 60), cutout: envInt("AR_CUTOUT_DAILY_LIMIT", 20), model3d: envInt("AR_3D_DAILY_LIMIT", 5) };
+    if (LIM[b.op] !== undefined) {
+      const g = await hit(req, "ar-" + b.op, LIM[b.op]);
+      if (!g.ok) { res.status(429).json({ error: "limit", limit: g.max }); return; }
+    }
     if (b.op === "delete") {
       const url = String(b.url || "");
       if (!isOurBlob(url) || !/\/ar\/i-[a-z0-9]{10}\.(png|jpg|webp)$/.test(url)) { res.status(400).json({ error: "bad_url" }); return; }
@@ -157,10 +166,6 @@ export default async function handler(req, res) {
         model = process.env.AR_CUTOUT_MODEL || "851-labs/background-remover";
         input = { [process.env.AR_CUTOUT_FIELD || "image"]: url };
       } else {
-        const lim = Math.max(1, parseInt(process.env.AR_3D_DAILY_LIMIT || "5", 10) || 5);
-        const key = "ar3d:" + clientIp(req) + ":" + new Date().toISOString().slice(0, 10);
-        const n = await kv("incr/" + encodeURIComponent(key));
-        if (n !== null) { if (n === 1) await kv("expire/" + encodeURIComponent(key) + "/90000"); if (n > lim) { res.status(429).json({ error: "limit", limit: lim }); return; } }
         model = process.env.AR_3D_MODEL || "firtoz/trellis";
         const tpl = process.env.AR_3D_INPUT ||
           '{"images":["{url}"],"generate_model":true,"generate_color":false,"generate_normal":false,"save_gaussian_ply":false,"texture_size":1024,"mesh_simplify":0.95}';
@@ -174,6 +179,6 @@ export default async function handler(req, res) {
     }
     res.status(400).json({ error: "bad_op" });
   } catch (e) {
-    res.status(500).json({ error: "server", detail: String((e && e.message) || e) });
+    console.error("ar-asset", e); res.status(500).json({ error: "server" });
   }
 }

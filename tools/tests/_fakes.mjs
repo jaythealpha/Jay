@@ -9,6 +9,7 @@ globalThis.fetch = async (url, init = {}) => {
     if (!state.kvOn) return J({ error: 'off' }, 500);
     const [cmd, ...a] = url.slice(16).split('/').map(decodeURIComponent);
     if (cmd === 'incr') { const v = (parseInt(kvs.get(a[0]) || '0', 10) + 1); kvs.set(a[0], String(v)); return J({ result: v }); }
+    if (cmd === 'decr') { const v = (parseInt(kvs.get(a[0]) || '0', 10) - 1); kvs.set(a[0], String(v)); return J({ result: v }); }
     if (cmd === 'get') return J({ result: kvs.has(a[0]) ? kvs.get(a[0]) : null });
     if (cmd === 'set') { if (a[2] === 'NX' && kvs.has(a[0])) return J({ result: null }); kvs.set(a[0], a[1]); return J({ result: 'OK' }); }
     return J({ result: null });

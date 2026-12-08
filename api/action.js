@@ -16,6 +16,7 @@
 //          Upstash KV (optional)  aq:<id>:n (scan counter)  aq:<id>:o (claimed by first-only)
 // Env: BLOB_READ_WRITE_TOKEN (required), KV_REST_API_URL/TOKEN or UPSTASH_REDIS_REST_URL/TOKEN (counters).
 import crypto from "crypto";
+import { hit, foreignOrigin, envInt } from "./_guard.js";
 
 const BLOB_API = "https://blob.vercel-storage.com";
 const KV_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "";
@@ -160,6 +161,11 @@ export default async function handler(req, res) {
     }
     if (req.method !== "POST") { res.status(405).json({ error: "method" }); return; }
     const b = body(req); const id = String(b.id || "");
+    if (foreignOrigin(req)) { res.status(403).json({ error: "origin" }); return; }
+    // per-IP limits on everything that writes to storage, and on password guesses
+    const LIM = { create: ["aq-create", envInt("AQ_CREATE_DAILY_LIMIT", 20), 86400], update: ["aq-update", 200, 86400], onoff: ["aq-update", 200, 86400], "vault.add": ["aq-vault", envInt("AQ_VAULT_DAILY_LIMIT", 60), 86400] };
+    if (LIM[b.op]) { const [bk, mx, w] = LIM[b.op]; if (!(await hit(req, bk, mx, w)).ok) { res.status(429).json({ error: "limit" }); return; } }
+    if (b.ctx && b.ctx.pass && !(await hit(req, "aq-pass:" + id, envInt("AQ_PASS_HOURLY_LIMIT", 10), 3600)).ok) { res.status(429).json({ error: "too_many_tries" }); return; }
 
     if (b.op === "create") {
       const def = clean(b.def); const key = crypto.randomBytes(24).toString("base64url");
@@ -221,6 +227,6 @@ export default async function handler(req, res) {
     }
     res.status(400).json({ error: "bad_op" });
   } catch (e) {
-    res.status(500).json({ error: "server", detail: String((e && e.message) || e) });
+    console.error("action", e); res.status(500).json({ error: "server" });
   }
 }

@@ -191,7 +191,10 @@ docs/research/      기술 조사 보고서
 npm install --prefix tools/tests          # playwright-core (최초 1회)
 node tools/tests/ar-entry.test.mjs        # 인앱 탈출·카메라 실패·보상 분리·비콘
 node tools/tests/ar-image.test.mjs        # 이미지 AR 빌더→고객 흐름(서버 모킹)
+node tools/tests/api-guard.test.mjs       # API 남용 방지: IP별 일일 한도, 다른 사이트 Origin 차단, 결과 재사용, Pro 키 fail-closed
 ```
+- API 한도는 `api/_guard.js`(밑줄 파일은 엔드포인트로 배포되지 않음). KV가 있으면 공유 카운터, 없으면 서버 인스턴스별 임시 카운터. 기본값: 업로드 30·저장 60·배경 지우기 20·3D 5(하루, IP당), 액션 생성 20·보관함 60(하루), 비밀번호 시도 10(시간). 환경변수 `AR_*_DAILY_LIMIT`, `AQ_*_LIMIT`으로 조정.
+- AI 아트 QR은 KV가 없으면 503(`no_kv`)으로 막는다(사용량을 셀 수 없으므로).
 - 테스트는 저장소 루트를 자체 정적 서버(8099)로 띄우고 `/api/ar-asset`을 `context.route()`로 모킹한다. Chromium 경로는 `CHROME_PATH` 또는 Playwright 캐시에서 찾는다.
 - 카메라 시뮬레이션: `addInitScript`로 `navigator.mediaDevices.getUserMedia`를 reject/영원히 대기로 교체. 실제 영상 테스트는 Chromium `--use-fake-device-for-media-stream --use-file-for-fake-video-capture=<y4m>`.
 - 장면 확인: `event.html?demo=1&lang=ko#c=<base64url>` 스크린샷.

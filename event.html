@@ -22,7 +22,7 @@
   .tag{display:inline-block;margin-top:6px;font-weight:700;color:var(--acc)}
   .teaser{margin:22px auto 0;max-width:340px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.5}
   .btn{appearance:none;border:0;border-radius:999px;padding:16px 22px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit}
-  .btn.main{background:var(--acc);color:#fff;width:100%;max-width:340px;margin-top:26px;box-shadow:0 10px 30px color-mix(in srgb,var(--acc) 45%,transparent)}
+  .btn.main{background:var(--acc);color:var(--onacc,#fff);width:100%;max-width:340px;margin-top:26px;box-shadow:0 10px 30px color-mix(in srgb,var(--acc) 45%,transparent)}
   .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);width:100%;max-width:340px;margin-top:10px;font-size:15px;padding:13px 18px}
   .fine{font-size:12px;opacity:.55;margin-top:18px;max-width:340px;line-height:1.5}
   /* camera */
@@ -100,7 +100,6 @@
   <div id="reward"></div>
 </section>
 
-<script src="vendor/jsQR.js"></script>
 <script>
 // ---------- config: packed into the URL hash (#c=base64url(JSON)) by Aesthetic QR Studio, or saved on
 // the server and referenced by a short id (?e=…) — image-AR events always use the short form ----------
@@ -117,6 +116,13 @@ var MISSING=!C && String(raw||"").indexOf("e:")===0;
 if(!C) C={k:MISSING?"info":"photo",t:MISSING?"":"Photo Booth",b:"",h:"",c:"ff4d8d",f:"polaroid",e:"party"};
 var KIND=C.k||"photo", ACC="#"+String(C.c||"ff4d8d").replace(/[^0-9a-f]/gi,"").slice(0,6);
 document.documentElement.style.setProperty("--acc",ACC);
+// text on the accent colour: white or ink, whichever reads better (WCAG contrast)
+(function(){ var h=ACC.slice(1); if(h.length===3) h=h.replace(/./g,"$&$&"); if(h.length!==6) return;
+  var L=[0,2,4].map(function(i){ var v=parseInt(h.substr(i,2),16)/255; return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4); });
+  var lum=0.2126*L[0]+0.7152*L[1]+0.0722*L[2], cw=1.05/(lum+0.05), ci=(lum+0.05)/0.0597;
+  document.documentElement.style.setProperty("--onacc",cw>=ci?"#fff":"#14161c"); })();
+// QR decoder (257KB) is only needed once the camera runs → load it then, not on the first screen
+function needJsQR(){ if(window.jsQR||document.getElementById("jsqrJs")) return; var sc=document.createElement("script"); sc.id="jsqrJs"; sc.src="vendor/jsQR.js"; sc.async=true; document.head.appendChild(sc); }
 var nav=(navigator.language||"ko").toLowerCase();
 var QL=(new URLSearchParams(location.search)).get("lang");
 var L=C.lang||QL||(nav.indexOf("ko")===0?"ko":nav.indexOf("ja")===0?"ja":nav.indexOf("zh")===0?"zh":"en");
@@ -195,7 +201,7 @@ function show(id){ ["land","cam","res"].forEach(function(s){ $(s).classList.togg
 // and some give a stream that never delivers frames — so race it against a timeout and check frames.
 function withTimeout(p,ms){ return new Promise(function(res,rej){ var done=false, t=setTimeout(function(){ if(!done){ done=true; rej(new Error("timeout")); } },ms);
   p.then(function(v){ if(done){ if(v&&v.getTracks) v.getTracks().forEach(function(x){x.stop();}); return; } done=true; clearTimeout(t); res(v); },function(e){ if(!done){ done=true; clearTimeout(t); rej(e); } }); }); }
-async function startCam(){
+async function startCam(){ needJsQR();
   stopCam(); track("cam_start");
   try{
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) throw new Error("nogum");
