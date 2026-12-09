@@ -1501,7 +1501,7 @@
             <div class="fld"><div class="lbl" data-i18n="ev.lbl.im">이미지 (캐릭터·제품·로고)</div>
               <label class="ev-drop" id="evDrop"><input type="file" id="evImFile" accept="image/png,image/jpeg,image/webp" />
                 <img id="evImThumb" alt="" style="display:none" />
-                <span class="ev-drop-tx"><b id="evDropT" data-i18n="ev.drop">📷 이미지 올리기</b><small data-i18n="ev.dropSub">클릭하거나 파일을 끌어다 놓으세요 · PNG·JPG·WEBP</small></span></label>
+                <span class="ev-drop-tx"><b id="evDropT" data-i18n="ev.drop">이미지 올리기</b><small data-i18n="ev.dropSub">클릭하거나 파일을 끌어다 놓으세요 · PNG·JPG·WEBP</small></span></label>
               <div class="hint" id="evImStat"></div></div>
             <div class="switch sm" style="margin:0 0 4px"><div class="lbl" data-i18n="ev.lbl.cut" style="margin:0">배경 지우기 (자동)</div><label class="toggle"><input type="checkbox" id="evCut" checked /><span></span></label></div>
             <label class="fld"><div class="lbl" data-i18n="ev.lbl.ia">움직임</div>
@@ -1547,22 +1547,22 @@
         <div class="ar-badge" id="arBadge"></div>
       </div>
       <div class="seg" id="arModeSeg" style="max-width:460px;margin:0 auto 12px">
-        <button data-armode="qr" class="on" data-i18n="ar.mode.qr">🔲 QR 마커</button>
-        <button data-armode="face" data-i18n="ar.mode.face">🙂 얼굴 스티커</button>
-        <button data-armode="marker" data-i18n="ar.mode.marker">🖼️ 이미지 마커</button>
+        <button data-armode="qr" class="on" data-i18n="ar.mode.qr">QR 마커</button>
+        <button data-armode="face" data-i18n="ar.mode.face">얼굴 스티커</button>
+        <button data-armode="marker" data-i18n="ar.mode.marker">이미지 마커</button>
       </div>
       <div class="ar-controls">
-        <button class="btn" id="arStart" data-i18n="btn.arStart">📷 카메라 시작</button>
+        <button class="btn" id="arStart" data-i18n="btn.arStart">카메라 시작</button>
         <button class="btn sec" id="arFlip" disabled data-i18n="btn.arFlip">전환</button>
         <label class="fld" id="arObjWrap" style="flex:1;min-width:150px;margin:0">
           <div class="lbl" data-i18n="lbl.arObj" style="margin-bottom:5px">AR 오브젝트</div>
           <select id="arObj">
-            <option value="cube" data-i18n="opt.arCube">🧊 3D 큐브 + 정보 카드</option>
-            <option value="card" data-i18n="opt.arCard">🪧 정보 카드만</option>
-            <option value="portal" data-i18n="opt.arPortal">🌀 네온 포탈</option>
+            <option value="cube" data-i18n="opt.arCube">3D 큐브 + 정보 카드</option>
+            <option value="card" data-i18n="opt.arCard">정보 카드만</option>
+            <option value="portal" data-i18n="opt.arPortal">네온 포탈</option>
           </select>
         </label>
-        <button class="btn" id="arShot" disabled data-i18n="btn.arShot">📸 사진 저장</button>
+        <button class="btn" id="arShot" disabled data-i18n="btn.arShot">사진 저장</button>
         <button class="btn sec" id="arStop" disabled data-i18n="btn.arStop">정지</button>
       </div>
       <div id="arMarkerUpload" style="display:none">
@@ -1571,7 +1571,7 @@
           <img id="demoMarkerPreview" src="assets/anim-1.webp" style="width:100%;max-width:180px;border-radius:10px;display:block;margin:0 auto 10px" />
           <button class="btn" id="markerDemoBtn" style="width:100%;max-width:280px" data-i18n="btn.markerDemo">🎬 데모로 바로 체험하기 (대기 없음)</button>
           <div class="hint" style="margin-top:6px" data-i18n="hint.markerDemo">위 이미지를 다른 기기 화면에 띄우고 이 카메라로 비춰보세요</div>
-          <button class="btn sec" id="arShareMarkerBtn" style="width:100%;max-width:280px;margin-top:8px" data-i18n="btn.arShareMarker">🔗 이 데모로 스캔용 QR 만들기</button>
+          <button class="btn sec" id="arShareMarkerBtn" style="width:100%;max-width:280px;margin-top:8px" data-i18n="btn.arShareMarker">이 데모로 스캔용 QR 만들기</button>
         </div>
         <div style="height:1px;background:var(--line);margin:14px 0"></div>
         <label class="fld" style="display:flex;gap:10px;align-items:center">
@@ -1607,7 +1607,7 @@
           <div class="lbl"><span data-i18n="lbl.stickerScale">스티커 크기</span> <b id="stickerScaleOut">100%</b></div>
           <input type="range" id="stickerScale" min="40" max="220" step="1" value="100" />
         </label>
-        <button class="btn sec" id="arShareFaceBtn" style="width:100%;display:none" data-i18n="btn.arShareFace">🔗 이 스티커로 스캔용 QR 만들기</button>
+        <button class="btn sec" id="arShareFaceBtn" style="width:100%;display:none" data-i18n="btn.arShareFace">이 스티커로 스캔용 QR 만들기</button>
         <div class="hint" id="hintFaceMode" data-i18n="hint.faceMode">얼굴을 인식해 선택한 스티커가 실시간으로 따라다닙니다. 처음 켤 때 인식 모델을 한 번 내려받아요(이후엔 오프라인 동작). 영상은 기기 밖으로 전송되지 않습니다.</div>
       </div>
       <div class="hint" id="arHintQr" data-i18n-html="hint.arQr" style="text-align:center;margin-top:10px">스튜디오에서 만든 QR을 <b>다른 화면/인쇄물</b>에 띄워 두고 이 카메라로 비추면 그 위에 AR이 나타납니다. 실시간 인식은 <b>jsQR</b>(브라우저 내 디코딩)로 동작합니다.</div>
@@ -8028,7 +8028,7 @@ var I18N = {
   "cta.menu":{ko:"MENU ▸ 스캔",en:"MENU ▸ Scan",zh:"菜单 ▸ 扫码",ja:"MENU ▸ スキャン"},
   "cta.event":{ko:"이벤트 참여 ▸",en:"Join the event ▸",zh:"参加活动 ▸",ja:"イベント参加 ▸"},
   "ar.msgStart":{ko:"‘카메라 시작’을 눌러 QR을 비춰 보세요",en:"Tap 'Start camera' and point it at a QR",zh:"点击“启动摄像头”并对准二维码",ja:"「カメラ開始」を押してQRを映してください"},
-  "btn.arShot":{ko:"📸 사진 저장",en:"📸 Save photo",zh:"📸 保存照片",ja:"📸 写真を保存"},
+  "btn.arShot":{ko:"사진 저장",en:"Save photo",zh:"保存照片",ja:"写真を保存"},
   "btn.arStop":{ko:"정지",en:"Stop",zh:"停止",ja:"停止"},
   "hint.arQr":{ko:"스튜디오에서 만든 QR을 <b>다른 화면/인쇄물</b>에 띄워 두고 이 카메라로 비추면 그 위에 AR이 나타납니다. 실시간 인식은 <b>jsQR</b>(브라우저 내 디코딩)로 동작합니다.",en:"Show a QR you made in the Studio on <b>another screen or a printout</b> and point this camera at it — AR appears on top. Live detection runs on <b>jsQR</b> (decoded in your browser).",zh:"把在工作室制作的二维码显示在<b>另一块屏幕或打印件</b>上，用此摄像头对准，AR 就会叠加在上面。实时识别基于 <b>jsQR</b>（在浏览器内解码）。",ja:"スタジオで作ったQRを<b>別の画面や印刷物</b>に表示してこのカメラで映すと、その上にARが現れます。リアルタイム認識は<b>jsQR</b>（ブラウザ内でデコード）で動作します。"},
   "ph.evTitle":{ko:"제품 출시 행사",en:"Product launch event",zh:"产品发布会",ja:"製品発表イベント"},
@@ -8073,10 +8073,10 @@ var I18N = {
   "argd.title":{ko:"AR, 이렇게 써요",en:"How to use AR",ja:"ARの使い方",zh:"AR 使用方法"},
   "argd.tab.try":{ko:"30초 체험",en:"Try it in 30 seconds",ja:"30秒で体験",zh:"30 秒体验"},
   "argd.tab.make":{ko:"고객용 AR QR 만들기",en:"Make an AR QR for customers",ja:"お客様向けAR QRを作る",zh:"制作顾客用 AR 二维码"},
-  "argd.try.steps":{ko:"<ol><li><b>휴대폰 기본 카메라</b>로 이 QR을 찍고, 뜨는 링크를 여세요.</li><li>열린 페이지에서 <b>‘📷 카메라 시작’</b>을 누르고 카메라 권한을 허용하세요.</li><li>휴대폰을 <b>다시 이 QR에 비추면</b> QR 위에 3D 큐브와 정보 카드가 나타나요.</li></ol>",en:"<ol><li>Scan this QR with your <b>phone's camera app</b> and open the link.</li><li>On the page that opens, tap <b>“📷 Start camera”</b> and allow camera access.</li><li><b>Point the phone back at this QR</b> — a 3D cube and an info card appear on top of it.</li></ol>",ja:"<ol><li><b>スマホの標準カメラ</b>でこのQRを読み取り、表示されたリンクを開きます。</li><li>開いたページで<b>「📷 カメラ開始」</b>を押し、カメラを許可します。</li><li>スマホを<b>もう一度このQRに向ける</b>と、QRの上に3Dキューブと情報カードが現れます。</li></ol>",zh:"<ol><li>用<b>手机自带相机</b>扫描这个二维码，打开弹出的链接。</li><li>在打开的页面点击<b>“📷 启动相机”</b>，并允许使用相机。</li><li>把手机<b>再次对准这个二维码</b>，二维码上方就会出现 3D 立方体和信息卡片。</li></ol>"},
+  "argd.try.steps":{ko:"<ol><li><b>휴대폰 기본 카메라</b>로 이 QR을 찍고, 뜨는 링크를 여세요.</li><li>열린 페이지에서 <b>‘카메라 시작’</b>을 누르고 카메라 권한을 허용하세요.</li><li>휴대폰을 <b>다시 이 QR에 비추면</b> QR 위에 3D 큐브와 정보 카드가 나타나요.</li></ol>",en:"<ol><li>Scan this QR with your <b>phone's camera app</b> and open the link.</li><li>On the page that opens, tap <b>“📷 Start camera”</b> and allow camera access.</li><li><b>Point the phone back at this QR</b> — a 3D cube and an info card appear on top of it.</li></ol>",ja:"<ol><li><b>スマホの標準カメラ</b>でこのQRを読み取り、表示されたリンクを開きます。</li><li>開いたページで<b>「📷 カメラ開始」</b>を押し、カメラを許可します。</li><li>スマホを<b>もう一度このQRに向ける</b>と、QRの上に3Dキューブと情報カードが現れます。</li></ol>",zh:"<ol><li>用<b>手机自带相机</b>扫描这个二维码，打开弹出的链接。</li><li>在打开的页面点击<b>“📷 启动相机”</b>，并允许使用相机。</li><li>把手机<b>再次对准这个二维码</b>，二维码上方就会出现 3D 立方体和信息卡片。</li></ol>"},
   "argd.try.mobile":{ko:"지금 휴대폰으로 보고 있다면: 이 QR을 PC·태블릿 같은 다른 화면에 띄우거나 인쇄한 뒤, 아래 ‘카메라 시작’을 누르고 비추세요.",en:"On a phone right now? Show this QR on another screen (PC, tablet) or print it, then tap “Start camera” below and point at it.",ja:"いまスマホで見ている場合：このQRをPCやタブレットなど別の画面に表示するか印刷し、下の「カメラ開始」を押して映してください。",zh:"如果正在用手机浏览：请把这个二维码显示在电脑、平板等其他屏幕上或打印出来，然后点击下方“启动相机”对准它。"},
   "argd.make.steps":{ko:"<ol><li>아래 화면에서 <b>AR 종류</b>를 고르세요 — QR 위 3D·정보 카드 / 얼굴 스티커 / 이미지 마커.</li><li><b>‘AR QR 만들기’</b>를 누르면 AR 링크가 담긴 QR이 스튜디오에 열려요. 색·로고를 꾸미고 저장하세요.</li><li>매장·포스터·명함에 인쇄해 붙이세요. 고객은 <b>앱 설치 없이</b> 기본 카메라로 찍고 → 링크를 열고 → ‘카메라 시작’ 한 번이면 AR을 봅니다.</li></ol>",en:"<ol><li>Pick the <b>AR type</b> below — 3D + info card on the QR / face sticker / image marker.</li><li>Tap <b>“Make AR QR”</b>: a QR carrying the AR link opens in the Studio. Style it and download.</li><li>Print it on your store sign, poster or card. Customers need <b>no app</b>: scan with the camera → open the link → tap “Start camera” once to see the AR.</li></ol>",ja:"<ol><li>下の画面で<b>ARの種類</b>を選びます — QR上の3D・情報カード／顔スタンプ／画像マーカー。</li><li><b>「AR QRを作る」</b>を押すと、ARリンク入りのQRがスタジオで開きます。色やロゴを整えて保存してください。</li><li>店舗・ポスター・名刺に印刷して貼りましょう。お客様は<b>アプリ不要</b>：標準カメラで読み取り → リンクを開く → 「カメラ開始」を1回押すだけでARが見られます。</li></ol>",zh:"<ol><li>在下方选择<b>AR 类型</b> — 二维码上的 3D 与信息卡片 / 人脸贴纸 / 图片标记。</li><li>点击<b>“制作 AR 二维码”</b>，含有 AR 链接的二维码会在工作室中打开。设计好颜色和标志后下载。</li><li>印在门店、海报或名片上。顾客<b>无需安装应用</b>：用相机扫码 → 打开链接 → 点一次“启动相机”即可看到 AR。</li></ol>"},
-  "argd.make.btn":{ko:"✨ 지금 선택한 AR로 QR 만들기",en:"✨ Make an AR QR with this effect",ja:"✨ 選んだARでQRを作る",zh:"✨ 用当前 AR 效果制作二维码"},
+  "argd.make.btn":{ko:"지금 선택한 AR로 QR 만들기",en:"Make an AR QR with this effect",ja:"選んだARでQRを作る",zh:"用当前 AR 效果制作二维码"},
   "argd.note":{ko:"※ 카메라 앱 화면에서 바로 AR이 뜨지는 않아요. 링크를 열면 웹페이지에서 실행되는 방식이며, iPhone(Safari)·Android(Chrome) 모두 앱 설치 없이 동작합니다.",en:"Note: AR doesn't appear inside the camera app itself — the link opens a web page that runs it. Works on iPhone (Safari) and Android (Chrome) with no app install.",ja:"※ カメラアプリの画面に直接ARは出ません。リンクを開くとWebページ上で動作します。iPhone（Safari）・Android（Chrome）ともにアプリ不要です。",zh:"※ AR 不会直接出现在相机应用里，而是打开链接后在网页中运行。iPhone（Safari）和 Android（Chrome）都无需安装应用。"},
   "argd.tips":{ko:"<b>잘 안 보이면?</b> 밝은 곳에서 · QR이 화면의 1/3 이상 차도록 가까이 · 반사와 흔들림 줄이기 · 카메라 권한 ‘허용’ 확인",en:"<b>Nothing showing?</b> Use good light · move close so the QR fills a third of the screen · avoid glare and shake · make sure camera access is allowed",ja:"<b>うまく出ないときは？</b> 明るい場所で · QRが画面の1/3以上になるまで近づける · 反射や手ぶれを減らす · カメラの許可を確認",zh:"<b>看不到效果？</b> 在明亮处使用 · 靠近到二维码占屏幕三分之一以上 · 避免反光和抖动 · 确认已允许使用相机"},
   "toast.arPickDemo":{ko:"이미지 마커는 ‘데모’ 이미지일 때만 공유 QR을 만들 수 있어요.",en:"Shareable QRs work with the demo image marker only.",ja:"共有用QRはデモ画像マーカーのときのみ作成できます。",zh:"仅演示图片标记可生成分享二维码。"},
@@ -8282,10 +8282,10 @@ var I18N = {
   "ev.3d.limit":{ko:"오늘 3D 생성 횟수를 모두 사용했어요",en:"You've used today's 3D generations",ja:"本日の3D生成回数を使い切りました",zh:"今天的3D生成次数已用完"},
   "ev.qrLocal":{ko:"이미지 저장소가 연결되면 QR이 만들어져요",en:"The QR appears once image storage is connected",ja:"画像ストレージが接続されるとQRが作成されます",zh:"连接图片存储后将生成二维码"},
   "ev.qrWait":{ko:"이미지를 올리면 QR이 만들어져요",en:"The QR appears once you upload an image",ja:"画像をアップロードするとQRが作成されます",zh:"上传图片后将生成二维码"},
-  "ev.drop":{ko:"📷 이미지 올리기",en:"📷 Upload an image",ja:"📷 画像をアップロード",zh:"📷 上传图片"},
-  "ev.dropAgain":{ko:"🔄 다른 이미지로 바꾸기",en:"🔄 Change image",ja:"🔄 別の画像に変更",zh:"🔄 更换图片"},
+  "ev.drop":{ko:"이미지 올리기",en:"Upload an image",ja:"画像をアップロード",zh:"上传图片"},
+  "ev.dropAgain":{ko:"다른 이미지로 바꾸기",en:"Change image",ja:"別の画像に変更",zh:"更换图片"},
   "ev.dropSub":{ko:"클릭하거나 파일을 끌어다 놓으세요 · PNG·JPG·WEBP",en:"Click or drag a file here · PNG, JPG, WEBP",ja:"クリックまたはファイルをドラッグ · PNG・JPG・WEBP",zh:"点击或拖入文件 · PNG、JPG、WEBP"},
-  "ev.warn.blob":{ko:"⚠️ <b>지금은 미리보기만 가능해요.</b> 서버에 이미지 저장소(Vercel Blob)가 아직 연결되지 않아 고객용 QR·배경 지우기·3D 모델을 만들 수 없어요. 사이트 관리자가 Vercel에서 Blob을 연결하면 바로 사용할 수 있어요.",en:"⚠️ <b>Preview only for now.</b> Image storage (Vercel Blob) isn't connected on the server yet, so the customer QR, background removal and 3D model aren't available. They work as soon as the site admin connects Blob in Vercel.",ja:"⚠️ <b>現在はプレビューのみです。</b>サーバーに画像ストレージ（Vercel Blob）がまだ接続されていないため、お客様用QR・背景削除・3Dモデルは作成できません。サイト管理者がVercelでBlobを接続するとすぐに使えます。",zh:"⚠️ <b>目前仅可预览。</b>服务器尚未连接图片存储（Vercel Blob），因此无法生成顾客用二维码、去除背景和3D模型。网站管理员在 Vercel 连接 Blob 后即可使用。"},
+  "ev.warn.blob":{ko:"<b>지금은 미리보기만 가능해요.</b> 서버에 이미지 저장소(Vercel Blob)가 아직 연결되지 않아 고객용 QR·배경 지우기·3D 모델을 만들 수 없어요. 사이트 관리자가 Vercel에서 Blob을 연결하면 바로 사용할 수 있어요.",en:"<b>Preview only for now.</b> Image storage (Vercel Blob) isn't connected on the server yet, so the customer QR, background removal and 3D model aren't available. They work as soon as the site admin connects Blob in Vercel.",ja:"<b>現在はプレビューのみです。</b>サーバーに画像ストレージ（Vercel Blob）がまだ接続されていないため、お客様用QR・背景削除・3Dモデルは作成できません。サイト管理者がVercelでBlobを接続するとすぐに使えます。",zh:"<b>目前仅可预览。</b>服务器尚未连接图片存储（Vercel Blob），因此无法生成顾客用二维码、去除背景和3D模型。网站管理员在 Vercel 连接 Blob 后即可使用。"},
   "ev.alert.blob":{ko:"이미지 저장소(Vercel Blob)가 아직 연결되지 않아 고객용 QR을 만들 수 없어요. 연결된 뒤 다시 시도해 주세요. (미리보기는 지금도 확인할 수 있어요)",en:"Image storage (Vercel Blob) isn't connected yet, so a customer QR can't be made. Please try again once it's connected. (The preview works now.)",ja:"画像ストレージ（Vercel Blob）がまだ接続されていないため、お客様用QRを作成できません。接続後にもう一度お試しください。（プレビューは今も確認できます）",zh:"图片存储（Vercel Blob）尚未连接，无法生成顾客用二维码。连接后请重试。（现在仍可预览）"},
   "ev.im.wait":{ko:"이미지를 처리하는 중이에요. 잠시 후 다시 눌러 주세요",en:"Still processing the image — try again in a moment",ja:"画像を処理中です。少し待ってからもう一度押してください",zh:"图片处理中，请稍后再试"},
   "ev.why.blob":{ko:"이미지 저장소가 연결되면 사용할 수 있어요",en:"Available once image storage is connected",ja:"画像ストレージの接続後に使えます",zh:"连接图片存储后可用"},
@@ -8809,7 +8809,7 @@ var I18N = {
   "btn.aiClear":{ko:'AI 아트 제거',en:'Remove AI art',zh:'移除 AI 艺术',ja:'AIアートを削除'},
   "btn.logoUpload":{ko:'＋ 로고 이미지 업로드 (PNG·JPG·SVG)',en:'＋ Upload logo image (PNG/JPG/SVG)',zh:'＋ 上传 Logo 图片 (PNG/JPG/SVG)',ja:'＋ ロゴ画像をアップロード (PNG/JPG/SVG)'},
   "btn.logoClear":{ko:'로고 제거',en:'Remove logo',zh:'移除 Logo',ja:'ロゴを削除'},
-  "btn.arStart":{ko:'📷 카메라 시작',en:'📷 Start camera',zh:'📷 启动相机',ja:'📷 カメラ開始'},
+  "btn.arStart":{ko:'카메라 시작',en:'Start camera',zh:'启动相机',ja:'カメラ開始'},
   "btn.arFlip":{ko:'전환',en:'Flip',zh:'切换',ja:'切替'},
   "hint.artVis":{ko:'높을수록 그림이 더 드러나고, 낮을수록 스캔이 더 안정적입니다.',en:'Higher shows the picture more; lower makes scanning more reliable.',zh:'越高图案越明显，越低扫描越稳定。',ja:'高いほど絵が目立ち、低いほどスキャンが安定します。'},
   "hint.artDensity":{ko:'오른쪽일수록 모듈이 작고 촘촘해져 그림이 더 선명합니다(스캔엔 더 큰 화면/인쇄 권장).',en:'Further right = smaller, denser modules and a sharper picture (use a larger screen/print for scanning).',zh:'越往右模块越小越密、图案越清晰（扫描建议更大屏幕/打印）。',ja:'右にいくほどモジュールが小さく密になり絵が鮮明に（スキャンには大きめの画面/印刷を推奨）。'},
@@ -8868,9 +8868,9 @@ var I18N = {
   "sty.autumn":{ko:'가을 숲',en:'Autumn forest',zh:'秋日森林',ja:'秋の森'},
   "sty.winter":{ko:'겨울 마을',en:'Winter village',zh:'冬日村庄',ja:'冬の村'},
   "sty.fantasy":{ko:'판타지',en:'Fantasy',zh:'奇幻',ja:'ファンタジー'},
-  "opt.arCube":{ko:'🧊 3D 큐브 + 정보 카드',en:'🧊 3D cube + info card',zh:'🧊 3D 立方体 + 信息卡',ja:'🧊 3Dキューブ + 情報カード'},
-  "opt.arCard":{ko:'🪧 정보 카드만',en:'🪧 Info card only',zh:'🪧 仅信息卡',ja:'🪧 情報カードのみ'},
-  "opt.arPortal":{ko:'🌀 네온 포탈',en:'🌀 Neon portal',zh:'🌀 霓虹传送门',ja:'🌀 ネオンポータル'},
+  "opt.arCube":{ko:'3D 큐브 + 정보 카드',en:'3D cube + info card',zh:'3D 立方体 + 信息卡',ja:'3Dキューブ + 情報カード'},
+  "opt.arCard":{ko:'정보 카드만',en:'Info card only',zh:'仅信息卡',ja:'情報カードのみ'},
+  "opt.arPortal":{ko:'네온 포탈',en:'Neon portal',zh:'霓虹传送门',ja:'ネオンポータル'},
   "dyn.ver":{ko:'버전',en:'Version',zh:'版本',ja:'バージョン'},
   "dyn.overflow":{ko:'⚠ 데이터 길이 초과',en:'⚠ Data too long',zh:'⚠ 数据过长',ja:'⚠ データ長超過'},
   "dyn.scanGood":{ko:'스캔 양호',en:'Good to scan',zh:'扫描良好',ja:'スキャン良好'},
@@ -8953,8 +8953,8 @@ var I18N = {
   "lbl.evStart":{ko:'시작',en:'Start',zh:'开始',ja:'開始'},
   "lbl.evEnd":{ko:'종료',en:'End',zh:'结束',ja:'終了'},
   "hint.ev":{ko:'스캔하면 캘린더에 이 일정을 추가할 수 있습니다(iCalendar 표준).',en:'Scanning lets you add this event to the calendar (iCalendar standard).',zh:'扫描后可将此日程加入日历（iCalendar 标准）。',ja:'スキャンでこの予定をカレンダーに追加できます（iCalendar標準）。'},
-  "ar.mode.qr":{ko:'🔲 QR 마커',en:'🔲 QR marker',zh:'🔲 二维码标记',ja:'🔲 QRマーカー'},
-  "ar.mode.face":{ko:'🙂 얼굴 스티커',en:'🙂 Face sticker',zh:'🙂 面部贴纸',ja:'🙂 顔スタンプ'},
+  "ar.mode.qr":{ko:'QR 마커',en:'QR marker',zh:'二维码标记',ja:'QRマーカー'},
+  "ar.mode.face":{ko:'얼굴 스티커',en:'Face sticker',zh:'面部贴纸',ja:'顔スタンプ'},
   "lbl.stickerPick":{ko:'스티커 고르기',en:'Pick a sticker',zh:'选择贴纸',ja:'スタンプを選ぶ'},
   "btn.stickerUpload":{ko:'＋ 내 이미지로 스티커 만들기',en:'＋ Make a sticker from my image',zh:'＋ 用我的图片制作贴纸',ja:'＋ 自分の画像でスタンプ作成'},
   "btn.stickerOk":{ko:'✓ 내 스티커 적용됨 — 변경하려면 클릭',en:'✓ Custom sticker applied — click to change',zh:'✓ 已应用自定义贴纸 — 点击更换',ja:'✓ カスタムスタンプ適用済み — 変更するにはクリック'},
@@ -8974,7 +8974,7 @@ var I18N = {
   "ar.camPerm":{ko:'카메라 권한 요청 중… (팝업이 뜨면 ‘허용’)',en:'Requesting camera permission… (tap “Allow” if prompted)',zh:'正在请求摄像头权限…（弹窗请点“允许”）',ja:'カメラ権限をリクエスト中…（ポップアップが出たら「許可」）'},
   "ar.faceHint":{ko:'‘카메라 시작’을 눌러 얼굴 스티커를 비춰 보세요',en:'Tap “Start camera” to try face stickers',zh:'点击「启动相机」体验面部贴纸',ja:'「カメラ開始」を押して顔スタンプを試してください'},
   "toast.stickerFail":{ko:'이미지를 불러오지 못했어요',en:'Couldn\'t load the image',zh:'无法加载图片',ja:'画像を読み込めませんでした'},
-  "ar.mode.marker":{ko:'🖼️ 이미지 마커',en:'🖼️ Image marker',zh:'🖼️ 图像标记',ja:'🖼️ 画像マーカー'},
+  "ar.mode.marker":{ko:'이미지 마커',en:'Image marker',zh:'图像标记',ja:'画像マーカー'},
   "btn.markerUpload":{ko:'＋ 마커로 쓸 이미지 업로드 (로고·포스터·사진 등)',en:'＋ Upload an image to use as a marker (logo, poster, photo…)',zh:'＋ 上传作为标记的图片（Logo·海报·照片等）',ja:'＋ マーカーにする画像をアップロード（ロゴ・ポスター・写真など）'},
   "btn.markerClear":{ko:'마커 제거',en:'Remove marker',zh:'移除标记',ja:'マーカーを削除'},
   "btn.markerCompiling":{ko:'마커 분석 중…',en:'Analyzing marker…',zh:'正在分析标记…',ja:'マーカー解析中…'},
@@ -8995,8 +8995,8 @@ var I18N = {
   "toast.markerDemoOk":{ko:'데모 마커 준비 완료 — 카메라를 시작하세요',en:'Demo marker ready — start the camera',zh:'演示标记已就绪 — 请启动相机',ja:'デモマーカー準備完了 — カメラを開始してください'},
   "hint.faceSteps":{ko:'<b>사용 방법</b><br>① 아래에서 스티커(이모지)를 고르세요 — 기본은 😎<br>② ‘카메라 시작’ 클릭 후 카메라 권한을 허용하세요<br>③ 얼굴을 화면 중앙에 비추면 스티커가 자동으로 따라다닙니다',en:'<b>How to use</b><br>① Pick a sticker (emoji) below — 😎 by default<br>② Tap “Start camera” and allow camera access<br>③ Show your face in the center of the frame and the sticker follows automatically',zh:'<b>使用方法</b><br>① 在下方选择贴纸（表情符号）— 默认为 😎<br>② 点击“启动相机”并允许摄像头权限<br>③ 将脸对准画面中央，贴纸会自动跟随',ja:'<b>使い方</b><br>① 下でスタンプ（絵文字）を選択 — デフォルトは😎<br>② 「カメラ開始」をクリックしカメラ許可を承認<br>③ 顔を画面中央に映すとスタンプが自動で追従します'},
   "ar.markerSetupFail":{ko:'마커 인식 엔진을 시작하지 못했어요. 브라우저가 최신 버전인지 확인하고, 페이지를 새로고침한 뒤 다시 시도해보세요.',en:'Couldn\'t start the marker recognition engine. Make sure your browser is up to date, then refresh the page and try again.',zh:'无法启动标记识别引擎。请确认浏览器为最新版本，刷新页面后重试。',ja:'マーカー認識エンジンを起動できませんでした。ブラウザが最新か確認し、ページを再読み込みして再試行してください。'},
-  "btn.arShareMarker":{ko:'🔗 이 데모로 스캔용 QR 만들기',en:'🔗 Make a scan-to-try QR for this demo',zh:'🔗 为此演示生成扫描体验二维码',ja:'🔗 このデモのスキャン用QRを作成'},
-  "btn.arShareFace":{ko:'🔗 이 스티커로 스캔용 QR 만들기',en:'🔗 Make a scan-to-try QR for this sticker',zh:'🔗 为此贴纸生成扫描体验二维码',ja:'🔗 このスタンプのスキャン用QRを作成'},
+  "btn.arShareMarker":{ko:'이 데모로 스캔용 QR 만들기',en:'Make a scan-to-try QR for this demo',zh:'为此演示生成扫描体验二维码',ja:'このデモのスキャン用QRを作成'},
+  "btn.arShareFace":{ko:'이 스티커로 스캔용 QR 만들기',en:'Make a scan-to-try QR for this sticker',zh:'为此贴纸生成扫描体验二维码',ja:'このスタンプのスキャン用QRを作成'},
   "toast.arShareOk":{ko:'QR이 생성됐어요 — 저장 후 다른 기기 카메라로 스캔해보세요',en:'QR created — save it and scan with another device\'s camera',zh:'二维码已生成 — 保存后用另一台设备的相机扫描试试',ja:'QRを作成しました — 保存して別の端末のカメラでスキャンしてみてください'},
   "toast.arShareCustomWarn":{ko:'직접 업로드한 마커·스티커는 아직 QR 공유가 안 돼요 — 데모 마커나 기본 이모지 스티커로 시도해보세요',en:'Custom uploaded markers/stickers can\'t be shared via QR yet — try the demo marker or a built-in emoji sticker',zh:'自定义上传的标记/贴纸暂不支持二维码分享 — 请使用演示标记或内置表情贴纸',ja:'自分でアップロードしたマーカー・スタンプはまだQR共有できません — デモマーカーか内蔵の絵文字スタンプでお試しください'},
   "seg.fstyle.circle":{ko:'서클아트',en:'Circle art',zh:'环形艺术',ja:'サークルアート'},
