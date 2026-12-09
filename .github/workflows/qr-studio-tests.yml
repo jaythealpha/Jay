@@ -38,6 +38,7 @@ jobs:
           node tools/tests/ar-entry.test.mjs
           node tools/tests/ar-image.test.mjs
           node tools/tests/action-ui.test.mjs
+          node tools/tests/box.test.mjs
           node tools/tests/gallery-scan.test.mjs
       - name: index.html is a copy of qr-studio.html
         run: cmp qr-studio.html index.html

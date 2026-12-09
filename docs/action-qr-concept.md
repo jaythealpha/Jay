@@ -125,7 +125,7 @@ QR은 무작위·추측 불가능한 ID를 갖고, 인쇄한 뒤에도 동작을
 | 서버 | `api/action.js` | create / update / get / onoff / scan(규칙 평가) / vault.add / vault.list, `GET ?status`, `GET ?stats`. 정의는 Blob `aq/<id>/d-<time>.json`(저장마다 새 파일 + 이전 삭제 → CDN 캐시 문제 없음). 비밀번호·주인 키는 SHA-256 해시만 저장. 카운터(`count`, `once`)는 KV 없으면 해당 규칙을 건너뛰고 `nokv` 표시 |
 | 라우트 | `vercel.json` | `/a/:id` → `/action.html?i=:id` (QR에는 `/a/<id>`만) |
 | 런타임 | `action.html` | 스캔 → 서버 평가 → 행동 실행. 주인 바(방문자 화면 보기 / 편집하기), 비밀번호·위치 입력, 꺼짐·없음·오류 상태. 행동 10종: show, link, vault.add / vault.show(이 폰 IndexedDB 또는 공유 Blob), countdown, focus.start / focus.end(서약형 타이머, Wake Lock, 완료 횟수), wifi(복사), contact(.vcf), calendar(.ics + Google). 4개 언어 |
-| 빌더 | `qr-studio.html` "액션 QR" 탭 (`AQB` 모듈, `#view-action`) | 템플릿 8종(추억 상자·선물/타임캡슐·분실물 태그·디지털 디톡스·선착순 쿠폰·비밀 메시지·Wi-Fi+일정·직접 만들기), 규칙 카드 편집(조건 9종·행동 10종, 순서 이동), 저장 → QR·링크, 주인/방문자 미리보기 iframe, 켜기/끄기, 관리 링크 복사, 스캔 수(KV), 내 액션 QR 목록(`aq_mine`), `#action=<id>`로 바로 편집 |
+| 빌더 | `qr-studio.html` "액션 QR" 탭 (`AQB` 모듈, `#view-action`) | 템플릿 9종(추억 상자·정리 박스·선물/타임캡슐·분실물 태그·디지털 디톡스·선착순 쿠폰·비밀 메시지·Wi-Fi+일정·직접 만들기), 규칙 카드 편집(조건 9종·행동 10종, 순서 이동), 저장 → QR·링크, 주인/방문자 미리보기 iframe, 켜기/끄기, 관리 링크 복사, 스캔 수(KV), 내 액션 QR 목록(`aq_mine`), `#action=<id>`로 바로 편집 |
 | 테스트 | `tools/tests/action-api.test.mjs`, `action-ui.test.mjs` (+ `_fakes.mjs`) | API 25항목(해시 저장, 주인/방문자, 비밀번호, 보관함 권한, 끄기, 선착순·1회용, 타임캡슐, 위치, KV 없음), UI 19항목(빌더→저장→주인 기록→방문자 열람→비밀번호→끄기→카운트다운→집중→선착순→편집 링크, 390px) |
 
 **클라이언트 저장 키**: `aq_dev`(무작위 기기 ID), `aqk_<id>`(주인 키), `aq_mine`(내 QR 목록), `aq_seen_<id>`(첫 스캔), `aq_focus`·`aq_focus_n`(집중 상태·완료 수), IndexedDB `aq/vault`(이 폰 보관함).
@@ -135,6 +135,21 @@ QR은 무작위·추측 불가능한 ID를 갖고, 인쇄한 뒤에도 동작을
 - 주인 키를 잃으면(관리 링크도 없으면) 편집 불가 → P3 계정 로그인으로 해결. 지금은 관리 링크 보관 안내.
 - 공유 보관함 항목 삭제·신고 UI 없음(P2). 남용 방지 rate limit은 KV 연결 후 추가.
 - 이미지 업로드는 `api/ar-asset.js`의 `upload`를 재사용(공개 저장 동의 확인 창).
+
+## 5-1. 정리 QR (2026-12-09)
+
+생활 정리용 템플릿 묶음. 박스·서랍에 라벨을 붙이고, 짐을 넣을 때 찍어 사진과 물건 이름을 남긴 뒤 나중에 검색한다.
+
+| 구성 | 내용 |
+|---|---|
+| 정의 | 템플릿 `tpl:"box"`, `box:{no, loc}`(번호 12자·위치 60자, `clean()`이 보존). 규칙: 주인 → `vault.show`(공유, 전체) + `vault.add`(공유) / 그 외 → `vault.show`. 가족은 내용만 보고, 주인만 추가·삭제 |
+| 런타임 | `action.html`: 제목 아래 번호 배지·위치, 내용 개수, 물건 추가 후 같은 화면의 목록을 즉시 갱신, 물건 이름 입력 안내 |
+| 검색 색인 | 공유 보관함 항목을 추가·삭제할 때 `aq/<id>/x-<time>.json`(항목 `{p,text,img,at}`, 최대 200)을 갱신. 없으면 첫 조회 때 보관함에서 만들어 저장 |
+| API | `POST {op:"boxes", items:[{id,key}]}`(최대 60, IP당 하루 300회) → 주인 키가 맞는 박스의 `{t,c,box,on,n,items:[{text,img,at}]}`. 지워진 박스는 `{gone:true}` |
+| 빌더 | "내 정리 박스" 패널: 물건·박스 이름·위치 검색(일치 부분 강조), 열기/편집, 여러 개 한 번에 만들기(최대 12개, 번호 자동 이어짐), 라벨 인쇄(선택한 박스, A4 한 장에 8개, 40mm QR + 번호·이름·위치, `window.print`로 PDF 저장도 가능). `aq_mine` 항목에 `tpl` 저장 |
+| 테스트 | `tools/tests/box.test.mjs`: 템플릿 저장 → 주인 추가 → 즉시 갱신 → 방문자 열람 → 여러 개 만들기 → 검색(물건·위치) → 라벨 QR 3개 모두 jsQR 디코드 |
+
+다음 후보: 가전 이력 카드(보증·필터 교체), 손님 Wi-Fi·집 안내, 대여 기록(빌려간 사람·반납), 교체 주기(경과일 표시).
 
 ## 6. 로드맵
 

@@ -410,6 +410,25 @@
   .aq-tpls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:1100px;margin:0 auto 18px}
   .aq-tpls button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;font-family:inherit;transition:.15s}
   .aq-tpls button:hover,.aq-tpls button.on{border-color:var(--txt)} .aq-tpls b{font-size:24px} .aq-tpls span{font-weight:700;font-size:14px} .aq-tpls small{font-size:12px;color:var(--mut);line-height:1.45}
+  .aq-boxes{max-width:1100px;margin:0 auto 18px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+  .aq-bx-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px} .aq-bx-h>b{display:flex;align-items:center;gap:6px;font-size:15px}
+  .aq-bx-act{display:flex;gap:8px;flex-wrap:wrap} .aq-bx-act .btn{padding:8px 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .aq-bx-q{display:flex;align-items:center;gap:8px;margin:12px 0 6px;padding:0 12px;border:1px solid var(--line);border-radius:var(--rs);background:var(--bg)} .aq-bx-q input{flex:1;min-width:0;border:0;background:transparent;padding:11px 0;font:inherit;color:var(--txt);outline:none}
+  .aq-bx-new{display:grid;grid-template-columns:90px 1fr 110px 2fr auto;gap:8px;align-items:end;margin:10px 0} .aq-bx-new label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)} .aq-bx-new input{padding:9px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;color:var(--txt);background:var(--card);min-width:0}
+  .aq-bx-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+  .aq-bx{display:grid;grid-template-columns:auto 56px 1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px}
+  .aq-bx img,.aq-bx .ph{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--bg);display:grid;place-items:center;color:var(--mut)}
+  .aq-bx .m{min-width:0} .aq-bx .m b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .aq-bx .m small{display:block;font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .aq-bx .no{font-size:11px;font-weight:700;letter-spacing:.04em;padding:1px 7px;border-radius:999px;border:1px solid var(--txt);margin-right:6px}
+  .aq-bx .hit{font-size:12px;color:var(--txt);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .aq-bx mark{background:var(--hl);color:inherit;border-radius:3px}
+  .aq-bx .b{display:flex;flex-direction:column;gap:4px} .aq-bx .b button,.aq-bx .b a{font:inherit;font-size:12px;padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;text-decoration:none;text-align:center}
+  @media (max-width:640px){ .aq-bx-list{grid-template-columns:1fr} .aq-bx-new{grid-template-columns:1fr 1fr;align-items:start} .aq-bx-new .w,.aq-bx-new .btn{grid-column:1/-1} .aq-bx-new label:nth-child(2){order:2;grid-column:1/-1} .aq-bx-new label:nth-child(3){order:1} .aq-bx-new .w{order:3} .aq-bx-new .btn{order:4} }
+  #labelSheet{display:none}
+  @media print{ body.print-labels>*:not(#labelSheet){display:none!important} body.print-labels{background:#fff!important} body.print-labels #labelSheet{display:block}
+    @page{size:A4;margin:10mm} .lbl-page{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:66mm;gap:4mm;page-break-after:always}
+    .lbl-card{border:0.3mm dashed #999;border-radius:3mm;padding:5mm;display:grid;grid-template-columns:40mm 1fr;gap:4mm;align-items:center;color:#111;font-family:Pretendard,system-ui,sans-serif;break-inside:avoid}
+    .lbl-card img{width:40mm;height:40mm} .lbl-card .no{font-size:26pt;font-weight:800;letter-spacing:.02em;line-height:1} .lbl-card .t{font-size:12pt;font-weight:700;margin-top:2mm;word-break:keep-all}
+    .lbl-card .l{font-size:9.5pt;color:#444;margin-top:1.5mm;word-break:keep-all} .lbl-card .s{font-size:8pt;color:#666;margin-top:3mm} }
   .aq-mine{max-width:1100px;margin:0 auto 14px} .aq-mine .lbl{font-size:12px;color:var(--mut);margin-bottom:6px}
   .aq-chips{display:flex;flex-wrap:wrap;gap:8px} .aq-chips button{border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer} .aq-chips button.on{border-color:var(--txt);font-weight:700}
   .aq-phone{position:relative} .aq-phone iframe{width:100%;height:100%;border:0;background:#f6f6f4}
@@ -662,7 +681,7 @@
   </header>
 
   <!-- ============ GALLERY ============ -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></symbol><symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6h14M5 10h14M5 14h10M5 18h7"/></symbol><symbol id="i-wifi" viewBox="0 0 24 24"><path d="M4.5 9.5a11 11 0 0 1 15 0M7.5 12.8a6.5 6.5 0 0 1 9 0M10.5 16a2 2 0 0 1 3 0"/><circle cx="12" cy="19" r=".6"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 4h3l1.5 4-2 1.2a10 10 0 0 0 5.8 5.8L16 13l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z"/></symbol><symbol id="i-message" viewBox="0 0 24 24"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-9l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 5z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4 7l8 6 8-6"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="12" height="11" rx="2"/><path d="M15.5 10.5l5-3v9l-5-3"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="13" rx="2"/><path d="M3.5 9.5h17"/><circle cx="16.5" cy="14" r="1"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.3l1.5-2h5.4l1.5 2h2.3A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.3"/></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5V14a2 2 0 0 0 0-4z"/><path d="M14 6.5v2M14 11v2M14 15.5v2"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M8 5v14M16 5v14M3.5 9.5H8M3.5 14.5H8M16 9.5h4.5M16 14.5h4.5"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="9.5" r="1.7"/><path d="M20.5 15.5l-5-5L5 19.5"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="4" rx="1"/><path d="M5.5 13v7h13v-7M12 9v11"/><path d="M12 9c-1.5-3.5-5-4-5-1.5S10 9 12 9zm0 0c1.5-3.5 5-4 5-1.5S14 9 12 9z"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.5 6.5a1.4 1.4 0 0 1-2 0z"/><circle cx="8" cy="8" r="1.3"/></symbol><symbol id="i-phoneoff" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2M4 4l16 16"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4.5h11l-2 3.5 2 3.5H5"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 19V10M12 19V5M19 19v-6"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></symbol><symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6h14M5 10h14M5 14h10M5 18h7"/></symbol><symbol id="i-wifi" viewBox="0 0 24 24"><path d="M4.5 9.5a11 11 0 0 1 15 0M7.5 12.8a6.5 6.5 0 0 1 9 0M10.5 16a2 2 0 0 1 3 0"/><circle cx="12" cy="19" r=".6"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 4h3l1.5 4-2 1.2a10 10 0 0 0 5.8 5.8L16 13l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z"/></symbol><symbol id="i-message" viewBox="0 0 24 24"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-9l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 5z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4 7l8 6 8-6"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="12" height="11" rx="2"/><path d="M15.5 10.5l5-3v9l-5-3"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="13" rx="2"/><path d="M3.5 9.5h17"/><circle cx="16.5" cy="14" r="1"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.3l1.5-2h5.4l1.5 2h2.3A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.3"/></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5V14a2 2 0 0 0 0-4z"/><path d="M14 6.5v2M14 11v2M14 15.5v2"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M8 5v14M16 5v14M3.5 9.5H8M3.5 14.5H8M16 9.5h4.5M16 14.5h4.5"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="9.5" r="1.7"/><path d="M20.5 15.5l-5-5L5 19.5"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></symbol><symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="4" rx="1"/><path d="M5.5 13v7h13v-7M12 9v11"/><path d="M12 9c-1.5-3.5-5-4-5-1.5S10 9 12 9zm0 0c1.5-3.5 5-4 5-1.5S14 9 12 9z"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.5 6.5a1.4 1.4 0 0 1-2 0z"/><circle cx="8" cy="8" r="1.3"/></symbol><symbol id="i-phoneoff" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2M4 4l16 16"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4.5h11l-2 3.5 2 3.5H5"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 19V10M12 19V5M19 19v-6"/></symbol></defs></svg>
   <section class="view active" id="view-gallery">
     <div class="hero">
       <h2 data-i18n-html="hero.h">평범한 QR을 <span class="g">브랜드가 되는 아트</span>로</h2>
@@ -1608,6 +1627,20 @@
     </div>
     <div class="ev-warn" id="aqSrv" style="display:none;max-width:1100px;margin:0 auto 12px"></div>
     <div class="aq-mine" id="aqMine" style="display:none"><div class="lbl" data-i18n="aq.mine">내 액션 QR</div><div class="aq-chips" id="aqMineList"></div></div>
+    <div class="aq-boxes" id="aqBoxes" style="display:none">
+      <div class="aq-bx-h"><b><svg class="ic2" aria-hidden="true"><use href="#i-archive"/></svg> <span data-i18n="aq.bx.title">내 정리 박스</span></b>
+        <div class="aq-bx-act"><button type="button" class="btn sec" id="aqBxMake"><span data-i18n="aq.bx.make">박스 여러 개 만들기</span></button><button type="button" class="btn sec" id="aqBxPrint"><svg class="ic2" aria-hidden="true"><use href="#i-printer"/></svg> <span id="aqBxPrintT" data-i18n="aq.bx.print">라벨 인쇄</span></button></div></div>
+      <label class="aq-bx-q"><svg class="ic2" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="aqBxQ" data-i18n-ph="aq.bx.search" placeholder="물건·박스 이름으로 찾기" aria-label="Search" /></label>
+      <div class="aq-bx-new" id="aqBxNew" style="display:none">
+        <label><span data-i18n="aq.bx.count">개수</span><input type="number" id="aqBxN" min="1" max="12" value="6" /></label>
+        <label><span data-i18n="aq.bx.namePre">이름</span><input type="text" id="aqBxName" maxlength="20" /></label>
+        <label><span data-i18n="aq.bx.noPre">번호 앞글자</span><input type="text" id="aqBxNo" maxlength="6" value="B-" /></label>
+        <label class="w"><span data-i18n="aq.box.loc">보관 위치</span><input type="text" id="aqBxLoc" maxlength="60" data-i18n-ph="aq.box.locPh" /></label>
+        <button type="button" class="btn" id="aqBxGo" data-i18n="aq.bx.create">만들기</button>
+      </div>
+      <div class="hint" id="aqBxMsg" data-i18n="aq.bx.hint"></div>
+      <div class="aq-bx-list" id="aqBxList"></div>
+    </div>
     <div class="aq-tpls" id="aqTpls"></div>
     <div class="studio" id="aqBuilder" style="display:none">
       <div class="stage">
@@ -1624,7 +1657,7 @@
         </div>
         <div class="aq-manage" id="aqManage" style="display:none">
           <div class="switch sm"><div class="lbl" data-i18n="aq.on" style="margin:0">QR 켜기 (끄면 방문자에게 아무것도 안 보여요)</div><label class="toggle"><input type="checkbox" id="aqOn" checked /><span></span></label></div>
-          <button class="btn sec" id="aqKeyCopy" type="button" style="width:100%;margin-top:10px">🔑 <span data-i18n="aq.keyCopy">관리 링크 복사</span></button>
+          <button class="btn sec" id="aqKeyCopy" type="button" style="width:100%;margin-top:10px"><svg class="ic2" aria-hidden="true"><use href="#i-lock"/></svg> <span data-i18n="aq.keyCopy">관리 링크 복사</span></button>
           <div class="hint" data-i18n="aq.keyHint">관리 링크를 연 휴대폰은 주인이 돼요. 다른 폰이나 새 폰에서 관리하려면 이 링크를 안전한 곳에 보관하세요.</div>
           <div class="hint" id="aqStats"></div>
         </div>
@@ -1634,6 +1667,7 @@
           <summary><span data-i18n="aq.grp.basic">기본 정보</span></summary>
           <div class="body">
             <label class="fld"><div class="lbl" data-i18n="aq.lbl.t">이름 (찍은 화면 맨 위)</div><input type="text" id="aqT" maxlength="60" /></label>
+            <div class="row2" id="aqBoxF" style="display:none"><label class="fld"><div class="lbl" data-i18n="aq.box.no">박스 번호</div><input type="text" id="aqBoxNo" maxlength="12" /></label><label class="fld"><div class="lbl" data-i18n="aq.box.loc">보관 위치</div><input type="text" id="aqBoxLoc" maxlength="60" data-i18n-ph="aq.box.locPh" /></label></div>
             <label class="fld"><div class="lbl" data-i18n="ev.lbl.color">강조 색</div><input type="color" id="aqC" value="#ff4d8d" /></label>
           </div>
         </details>
@@ -1838,7 +1872,7 @@
     <div class="foot-by"><span data-i18n="foot.by">만든 사람</span> <a href="https://jaythealpha.com" target="_blank" rel="noopener" translate="no">jaythealpha</a> · <span data-i18n="foot.collab">문의·협업</span> <a href="mailto:jay@jaythealpha.com" translate="no">jay@jaythealpha.com</a></div>
     <div style="margin-top:10px">Aesthetic QR Studio · <span data-i18n="foot.tag">아름답고 스캔되는 QR을 만드는 스튜디오 · QR 생성·디자인은 브라우저에서 처리 (AI 기능만 서버 전송·저장 안 함)</span></div>
     <div style="margin-top:6px" data-i18n="foot.tm">QR Code는 DENSO WAVE의 등록상표입니다 · 인코더: qrcode-generator (MIT, © Kazuhiko Arase)</div>
-    <div style="margin-top:6px">© 2026 Aesthetic QR Studio · <span data-i18n="foot.build">빌드</span> <b id="verTag">2026.12.08-c</b></div>
+    <div style="margin-top:6px">© 2026 Aesthetic QR Studio · <span data-i18n="foot.build">빌드</span> <b id="verTag">2026.12.09-a</b></div>
   </footer>
 </div>
 
@@ -8413,6 +8447,30 @@ var I18N = {
   "ev.hint.luckyFair":{ko:"행운 뽑기는 휴대폰(브라우저)당 1번이에요. 시크릿 창이나 다른 브라우저로 다시 뽑을 수 있으니, 비싼 경품은 직원 확인 PIN과 함께 쓰고 당첨 화면의 시간을 확인하세요.",en:"Lucky draw is once per phone browser. A private window or another browser can draw again, so for valuable prizes use the staff PIN and check the time on the win screen.",ja:"抽選はスマホ（ブラウザ）ごとに1回です。シークレットウィンドウや別ブラウザで再抽選できるため、高価な景品はスタッフPINと併用し、当選画面の時刻を確認してください。",zh:"幸运抽奖每部手机（浏览器）一次。无痕窗口或其他浏览器可再次抽奖，贵重奖品请配合店员 PIN 并核对中奖画面的时间。"},
   "ev.a.prize":{ko:"상품 이름",en:"Prize name",ja:"景品名",zh:"奖品名称"},
   "ev.a.prob":{ko:"당첨 확률",en:"Win chance",ja:"当選確率",zh:"中奖概率"},
+  "aq.box.no":{ko:"박스 번호",en:"Box number",ja:"ボックス番号",zh:"箱子编号"},
+  "aq.box.loc":{ko:"보관 위치",en:"Where it's kept",ja:"保管場所",zh:"存放位置"},
+  "aq.box.locPh":{ko:"예: 베란다 창고 2번 선반",en:"e.g. Balcony storage, shelf 2",ja:"例：ベランダ収納 2段目",zh:"例如：阳台储物间 2 号架"},
+  "aq.bx.title":{ko:"내 정리 박스",en:"My storage boxes",ja:"マイ収納ボックス",zh:"我的收纳箱"},
+  "aq.bx.search":{ko:"물건·박스 이름으로 찾기",en:"Search items or boxes",ja:"物・ボックス名で検索",zh:"按物品或箱子名称搜索"},
+  "aq.bx.make":{ko:"박스 여러 개 만들기",en:"Create several boxes",ja:"まとめて作成",zh:"批量创建箱子"},
+  "aq.bx.print":{ko:"라벨 인쇄",en:"Print labels",ja:"ラベル印刷",zh:"打印标签"},
+  "aq.bx.printSel":{ko:"선택한 {n}개 라벨 인쇄",en:"Print {n} labels",ja:"選択した{n}件を印刷",zh:"打印所选 {n} 个标签"},
+  "aq.bx.pick":{ko:"라벨 인쇄에 포함",en:"Include in label print",ja:"ラベル印刷に含める",zh:"包含在标签打印中"},
+  "aq.bx.empty":{ko:"아직 정리 박스가 없어요",en:"No storage boxes yet",ja:"まだ収納ボックスがありません",zh:"还没有收纳箱"},
+  "aq.bx.none":{ko:"찾는 물건이 든 박스가 없어요",en:"No box contains that",ja:"該当する物が入った箱はありません",zh:"没有箱子包含该物品"},
+  "aq.bx.items":{ko:"물건 {n}개",en:"{n} items",ja:"{n}件",zh:"{n} 件物品"},
+  "aq.bx.view":{ko:"열기",en:"Open",ja:"開く",zh:"打开"},
+  "aq.bx.edit":{ko:"편집",en:"Edit",ja:"編集",zh:"编辑"},
+  "aq.bx.count":{ko:"개수",en:"How many",ja:"個数",zh:"数量"},
+  "aq.bx.namePre":{ko:"이름",en:"Name",ja:"名前",zh:"名称"},
+  "aq.bx.noPre":{ko:"번호 앞글자",en:"Number prefix",ja:"番号の頭文字",zh:"编号前缀"},
+  "aq.bx.create":{ko:"만들기",en:"Create",ja:"作成",zh:"创建"},
+  "aq.bx.creating":{ko:"만드는 중… {i}/{n}",en:"Creating… {i}/{n}",ja:"作成中… {i}/{n}",zh:"正在创建… {i}/{n}"},
+  "aq.bx.made":{ko:"{n}개를 만들었어요. 라벨을 인쇄해 박스에 붙이세요",en:"Created {n}. Print the labels and stick them on",ja:"{n}件作成しました。ラベルを印刷して箱に貼ってください",zh:"已创建 {n} 个。请打印标签贴在箱子上"},
+  "aq.bx.limit":{ko:"오늘 만들 수 있는 개수를 넘었어요. 내일 다시 해 주세요",en:"Today's limit is reached. Please try again tomorrow",ja:"本日の上限に達しました。明日もう一度お試しください",zh:"已达到今日上限，请明天再试"},
+  "aq.bx.scan":{ko:"찍으면 안에 든 물건이 보여요",en:"Scan to see what's inside",ja:"スキャンすると中身が見えます",zh:"扫码查看箱内物品"},
+  "aq.bx.loading":{ko:"불러오는 중…",en:"Loading…",ja:"読み込み中…",zh:"加载中…"},
+  "aq.bx.hint":{ko:"라벨을 박스에 붙이고, 짐을 넣을 때 찍어서 사진과 물건 이름을 남기세요. 나중에 여기서 검색하면 어느 박스에 있는지 바로 알 수 있어요.",en:"Stick the label on, then scan while packing to add photos and item names. Search here later to find which box it's in.",ja:"ラベルを箱に貼り、詰めるときにスキャンして写真と物の名前を残しましょう。あとでここで検索すれば、どの箱にあるかすぐ分かります。",zh:"把标签贴在箱子上，装箱时扫码留下照片和物品名称。之后在这里搜索，就能马上知道在哪个箱子里。"},
   "foot.contact":{ko:"문의",en:"Contact",zh:"联系",ja:"お問い合わせ"},
   "foot.motion":{ko:"모션 QR 실험실",en:"Motion QR Lab",zh:"动态二维码实验室",ja:"モーションQRラボ"},
   "foot.tag":{ko:"아름답고 스캔되는 QR을 만드는 스튜디오 · QR 생성·디자인은 브라우저에서 처리 (AI 기능만 서버 전송·저장 안 함)",en:"A studio for beautiful, scannable QR codes · QR building & design run in your browser (only AI features send to a server, and aren't stored)",zh:"打造美观且可扫描二维码的工作室 · 二维码生成与设计在浏览器中处理（仅 AI 功能会发送到服务器，且不存储）",ja:"美しくスキャン可能なQRを作るスタジオ · QR生成・デザインはブラウザで処理（AI機能のみサーバー送信・保存なし）"},
@@ -9813,7 +9871,7 @@ var AQB=(function(){
   function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){ return null; } }
   function esc(x){ return escapeXml(String(x==null?"":x)); }
   function mine(){ try{ return JSON.parse(ls("aq_mine")||"[]"); }catch(e){ return []; } }
-  function saveMine(list){ ls("aq_mine",JSON.stringify(list.slice(0,50))); }
+  function saveMine(list){ ls("aq_mine",JSON.stringify(list.slice(0,80))); }
   function api(body){ return fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){ return r.json().then(function(d){ d._st=r.status; return d; }); }); }
   function isoIn(days,h){ var d=new Date(); d.setDate(d.getDate()+days); d.setHours(h||0,0,0,0); return d.toISOString(); }
   function toLocal(iso){ if(!iso) return ""; var d=new Date(iso); if(isNaN(d)) return ""; var p=function(n){ return (n<10?"0":"")+n; }; return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes()); }
@@ -9823,6 +9881,8 @@ var AQB=(function(){
      def:function(){ return {t:L4(["우리 가족 추억 상자","Our memory box","わが家の思い出ボックス","我们的回忆盒"]),c:"ff4d8d",rules:[
        {if:[{k:"who",v:"owner"}],do:[{a:"vault.add",scope:"shared",title:L4(["오늘의 한 장 남기기","Add today's photo","今日の一枚を残す","留下今天的一张照片"])}]},
        {if:[],do:[{a:"vault.show",scope:"shared",mode:"all",title:L4(["우리의 기록","Our memories","私たちの記録","我们的记录"])}]}]}; }},
+    {k:"box",i:"archive",n:["정리 박스","Storage box","収納ボックス","收纳箱"],d:["박스에 붙이고 찍으면 안에 든 물건 사진·목록을 바로 봐요. 내 박스 검색과 라벨 인쇄도 돼요","Stick it on a box: scan to see what's inside. Search all boxes and print labels","箱に貼ってスキャンすると中身の写真と一覧を確認。全ボックス検索とラベル印刷も","贴在箱子上，扫码即可查看箱内物品。还能搜索所有箱子并打印标签"],
+     def:function(){ var k=BX.mineBoxes().length+1; return boxDef(L4(["박스","Box","ボックス","箱子"])+" "+k,"B-"+(k<10?"0":"")+k,""); }},
     {k:"gift",i:"gift",n:["선물 상자 · 타임캡슐","Gift box · time capsule","ギフトボックス・タイムカプセル","礼物盒 · 时间胶囊"],d:["정해진 날짜 전엔 카운트다운, 그날이 되면 메시지가 열려요","Countdown until the day, then the message opens","指定日まではカウントダウン、当日にメッセージが開く","指定日期前倒计时，当天打开留言"],
      def:function(){ var day=isoIn(7,0); return {t:L4(["너에게 보내는 선물","A gift for you","あなたへの贈り物","送给你的礼物"]),c:"f59e0b",rules:[
        {if:[{k:"time",from:day}],do:[{a:"show",title:L4(["생일 축하해! 🎂","Happy birthday! 🎂","誕生日おめでとう！🎂","生日快乐！🎂"]),body:L4(["여기에 마음을 담은 메시지를 적어 주세요.","Write your heartfelt message here.","ここに心を込めたメッセージを書いてください。","在这里写下你的心意。"])}]},
@@ -9849,6 +9909,11 @@ var AQB=(function(){
     {k:"blank",i:"pencil",n:["직접 만들기","Start from scratch","ゼロから作る","从零开始"],d:["빈 규칙에서 시작해요","Start with an empty rule","空のルールから始める","从空规则开始"],
      def:function(){ return {t:"",c:"111111",rules:[{if:[],do:[{a:"show",title:""}]}]}; }}
   ];
+  // storage box: the owner sees what's inside and adds photos + item names; everyone else (family) sees the list
+  function boxDef(name,no,loc){ var inside=L4(["이 박스에 든 것","What's inside","この箱の中身","箱内物品"]);
+    return {t:name,c:"0f766e",tpl:"box",box:{no:no||"",loc:loc||""},rules:[
+      {if:[{k:"who",v:"owner"}],do:[{a:"vault.show",scope:"shared",mode:"all",title:inside},{a:"vault.add",scope:"shared",title:L4(["물건 추가","Add items","物を追加","添加物品"]),body:L4(["사진을 찍고 물건 이름을 적어 두면 나중에 '내 정리 박스'에서 검색할 수 있어요.","Take a photo and write the item names — you can search them later in 'My boxes'.","写真を撮って物の名前を書いておくと、あとで「マイボックス」で検索できます。","拍照并写下物品名称，之后可在“我的收纳箱”中搜索。"])}]},
+      {if:[],do:[{a:"vault.show",scope:"shared",mode:"all",title:inside}]}]}; }
   // ---- condition / action catalog: field specs [key, type, i18n label key, extra] ----
   var CND={ who:[["v","sel","aq.f.who",[["owner","aq.who.owner"],["visitor","aq.who.visitor"]]]], first:[["v","sel","aq.f.first",[[true,"aq.first.yes"],[false,"aq.first.no"]]]],
     once:[], count:[["from","num","aq.f.from"],["to","num","aq.f.to"]], time:[["from","dt","aq.f.tfrom"],["to","dt","aq.f.tto"]],
@@ -9920,23 +9985,66 @@ var AQB=(function(){
   function listMine(){ var l=mine().filter(function(m){ return ls("aqk_"+m.id); }); $("aqMine").style.display=l.length?"":"none";
     $("aqMineList").innerHTML=l.map(function(m){ return '<button type="button" data-open="'+m.id+'" class="'+(m.id===cur.id?'on':'')+'">'+esc(m.t||m.id)+'</button>'; }).join(""); }
   function tpls(){ $("aqTpls").innerHTML=TPL.map(function(x){ return '<button type="button" data-tpl="'+x.k+'"><b><svg class="ic2"><use href="#i-'+x.i+'"/></svg></b><span>'+esc(L4(x.n))+'</span><small>'+esc(L4(x.d))+'</small></button>'; }).join(""); }
-  function openDraft(def,id,key){ draft=def; cur={id:id||"",key:key||""}; $("aqT").value=def.t||""; $("aqC").value="#"+(def.c||"111111"); $("aqBuilder").style.display=""; dirty=false; render(); drawQr(); preview(); manage(); listMine();
+  function openDraft(def,id,key){ draft=def; cur={id:id||"",key:key||""}; $("aqT").value=def.t||"";
+    var isBox=def.tpl==="box"||!!def.box; $("aqBoxF").style.display=isBox?"":"none"; $("aqBoxNo").value=(def.box&&def.box.no)||""; $("aqBoxLoc").value=(def.box&&def.box.loc)||""; $("aqC").value="#"+(def.c||"111111"); $("aqBuilder").style.display=""; dirty=false; render(); drawQr(); preview(); manage(); listMine();
     $("aqSave").textContent=t(cur.id?"aq.update":"aq.save"); }
   function openSaved(id){ var key=ls("aqk_"+id); if(!key){ toast(t("aq.noKey")); return; }
     api({op:"get",id:id,key:key}).then(function(d){ if(!d.def) throw d; var def=d.def; def.rules.forEach(function(r){ r.if.forEach(function(c){ if(c.k==="pass"){ c.p=""; } }); }); openDraft(def,id,key); $("aqBuilder").scrollIntoView({behavior:"smooth",block:"start"}); })
       .catch(function(){ toast(t("ev.st.err")); }); }
   function save(){ if(!srv||!srv.blob){ alert(t("aq.noBlob")); return; }
     draft.t=$("aqT").value.trim(); draft.c=$("aqC").value.replace("#","");
+    if(draft.tpl==="box"||draft.box) draft.box={no:$("aqBoxNo").value.trim(),loc:$("aqBoxLoc").value.trim()};
     var bad=draft.rules.some(function(r){ return r.if.some(function(c){ return c.k==="pass" && !c.p && !c.h; }); }); if(bad){ alert(t("aq.needPass")); return; }
     var b=$("aqSave"); b.disabled=true; var p=cur.id?api({op:"update",id:cur.id,key:cur.key,def:draft}):api({op:"create",def:draft});
     p.then(function(d){ if(d._st!==200) throw d;
-      if(!cur.id){ cur={id:d.id,key:d.key}; ls("aqk_"+d.id,d.key); var l=mine(); l.unshift({id:d.id,t:draft.t}); saveMine(l); try{ history.replaceState(history.state,"","#action="+d.id); }catch(e){} }
-      else { var l2=mine().map(function(m){ return m.id===cur.id?{id:m.id,t:draft.t}:m; }); saveMine(l2); }
+      if(!cur.id){ cur={id:d.id,key:d.key}; ls("aqk_"+d.id,d.key); var l=mine(); l.unshift({id:d.id,t:draft.t,tpl:draft.tpl||""}); saveMine(l); try{ history.replaceState(history.state,"","#action="+d.id); }catch(e){} }
+      else { var l2=mine().map(function(m){ return m.id===cur.id?{id:m.id,t:draft.t,tpl:draft.tpl||m.tpl||""}:m; }); saveMine(l2); }
       return api({op:"get",id:cur.id,key:cur.key}); })
      .then(function(d){ if(d&&d.def){ d.def.rules.forEach(function(r){ r.if.forEach(function(c){ if(c.k==="pass") c.p=""; }); }); draft=d.def; render(); }
-      dirty=false; toast(t("aq.saved")); drawQr(); preview(); manage(); listMine(); $("aqSave").textContent=t("aq.update"); if(typeof track==="function") track("action_qr_save"); })
+      dirty=false; toast(t("aq.saved")); drawQr(); preview(); manage(); listMine(); if(draft.tpl==="box") BX.load(); $("aqSave").textContent=t("aq.update"); if(typeof track==="function") track("action_qr_save"); })
      .catch(function(){ toast(t("ev.st.err")); }).then(function(){ b.disabled=false; }); }
-  function init(){ if(inited) return; inited=true; tpls(); listMine();
+  // ---- "my storage boxes": list, search across item names, batch create, label sheet ----
+  var BX={ data:[], sel:{}, loaded:false,
+    mineBoxes:function(){ return mine().filter(function(m){ return m.tpl==="box" && ls("aqk_"+m.id); }); },
+    load:function(){ var l=BX.mineBoxes(); $("aqBoxes").style.display=l.length?"":"none"; if(!l.length){ BX.data=[]; return; }
+      $("aqBxList").innerHTML='<div class="hint">'+esc(t("aq.bx.loading"))+'</div>';
+      api({op:"boxes",items:l.map(function(m){ return {id:m.id,key:ls("aqk_"+m.id)}; })}).then(function(d){ if(!d.boxes) throw d;
+        var gone=d.boxes.filter(function(b){ return b.gone; }).map(function(b){ return b.id; }); if(gone.length) saveMine(mine().filter(function(m){ return gone.indexOf(m.id)<0; }));
+        var order=l.map(function(m){ return m.id; }); BX.data=d.boxes.filter(function(b){ return !b.gone; }).sort(function(a,b){ return String((a.box&&a.box.no)||a.t).localeCompare(String((b.box&&b.box.no)||b.t),undefined,{numeric:true}) || order.indexOf(a.id)-order.indexOf(b.id); });
+        BX.loaded=true; BX.render(); }).catch(function(e){ $("aqBxList").innerHTML='<div class="hint">'+esc(t(e&&e._st===429?"aq.bx.limit":"ev.st.err"))+'</div>'; }); },
+    render:function(){ var q=$("aqBxQ").value.trim().toLowerCase(), box=$("aqBxList");
+      var hl=function(x){ var s0=String(x||""); if(!q) return esc(s0); var i=s0.toLowerCase().indexOf(q); return i<0?esc(s0):esc(s0.slice(0,i))+'<mark>'+esc(s0.slice(i,i+q.length))+'</mark>'+esc(s0.slice(i+q.length)); };
+      var rows=BX.data.map(function(b){ var meta=[b.t,(b.box&&b.box.no)||"",(b.box&&b.box.loc)||""].join(" ").toLowerCase(), hits=q?b.items.filter(function(it){ return String(it.text||"").toLowerCase().indexOf(q)>=0; }):[];
+        return {b:b,show:!q||meta.indexOf(q)>=0||hits.length>0,hits:hits}; }).filter(function(r){ return r.show; });
+      if(!rows.length){ box.innerHTML='<div class="hint">'+esc(t(BX.data.length?"aq.bx.none":"aq.bx.empty"))+'</div>'; BX.btn(); return; }
+      box.innerHTML=rows.map(function(r){ var b=r.b, img=(b.items.filter(function(it){ return it.img; })[0]||{}).img, hit=r.hits[0];
+        return '<div class="aq-bx"><input type="checkbox" data-bxs="'+b.id+'"'+(BX.sel[b.id]?' checked':'')+' aria-label="'+esc(t("aq.bx.pick")+" "+(b.t||""))+'">'+
+          (img?'<img src="'+esc(img)+'" alt="" loading="lazy">':'<span class="ph"><svg class="ic2" aria-hidden="true"><use href="#i-archive"/></svg></span>')+
+          '<div class="m"><b>'+(b.box&&b.box.no?'<span class="no">'+hl(b.box.no)+'</span>':'')+hl(b.t||b.id)+'</b><small>'+(b.box&&b.box.loc?hl(b.box.loc)+' · ':'')+esc(t("aq.bx.items").replace("{n}",b.n))+'</small>'+
+          (hit?'<div class="hit">'+hl(hit.text)+(r.hits.length>1?' +'+(r.hits.length-1):'')+'</div>':(!q&&b.items.length?'<div class="hit" style="color:var(--mut)">'+esc(b.items.slice(0,4).map(function(it){ return it.text; }).filter(Boolean).join(", "))+'</div>':''))+'</div>'+
+          '<div class="b"><a href="/a/'+b.id+'" target="_blank" rel="noopener">'+esc(t("aq.bx.view"))+'</a><button type="button" data-bxe="'+b.id+'">'+esc(t("aq.bx.edit"))+'</button></div></div>'; }).join(""); BX.btn(); },
+    btn:function(){ var n=Object.keys(BX.sel).filter(function(k){ return BX.sel[k]; }).length; $("aqBxPrintT").textContent=n?t("aq.bx.printSel").replace("{n}",n):t("aq.bx.print"); },
+    make:function(){ var n=Math.max(1,Math.min(12,parseInt($("aqBxN").value,10)||1)), name=$("aqBxName").value.trim()||L4(["박스","Box","ボックス","箱子"]), pre=$("aqBxNo").value.trim(), loc=$("aqBxLoc").value.trim();
+      if(!srv||!srv.blob){ alert(t("aq.noBlob")); return; }
+      var start=1+BX.mineBoxes().length, made=[], go=$("aqBxGo"), msg=$("aqBxMsg"); go.disabled=true;
+      (function next(i){ if(i>=n){ go.disabled=false; msg.textContent=t("aq.bx.made").replace("{n}",made.length); made.forEach(function(id){ BX.sel[id]=true; }); $("aqBxNew").style.display="none"; BX.load(); return; }
+        var k=start+i, no=pre+(k<10?"0":"")+k; msg.textContent=t("aq.bx.creating").replace("{i}",i+1).replace("{n}",n);
+        api({op:"create",def:boxDef(name+" "+k,no,loc)}).then(function(d){ if(d._st!==200) throw d; ls("aqk_"+d.id,d.key); var l=mine(); l.unshift({id:d.id,t:name+" "+k,tpl:"box"}); saveMine(l); made.push(d.id); next(i+1); })
+          .catch(function(e){ go.disabled=false; msg.textContent=t(e&&e._st===429?"aq.bx.limit":"ev.st.err")+(made.length?" · "+t("aq.bx.made").replace("{n}",made.length):""); made.forEach(function(id){ BX.sel[id]=true; }); BX.load(); }); })(0); },
+    print:function(){ var pick=BX.data.filter(function(b){ return BX.sel[b.id]; }); if(!pick.length) pick=BX.data; if(!pick.length) return;
+      var cards=pick.map(function(b){ var u=MAP_SITE+"/a/"+b.id, q=qrcode(0,"M"); q.addData(u); q.make(); var n=q.getModuleCount(), m=2, px=8, c=document.createElement("canvas"); c.width=c.height=(n+m*2)*px; var g=c.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,c.width,c.height); g.fillStyle="#000";
+          for(var r=0;r<n;r++) for(var cc=0;cc<n;cc++) if(q.isDark(r,cc)) g.fillRect((cc+m)*px,(r+m)*px,px,px);
+          return '<div class="lbl-card"><img src="'+c.toDataURL("image/png")+'" alt=""><div><div class="no">'+esc((b.box&&b.box.no)||"")+'</div><div class="t">'+esc(b.t||"")+'</div>'+(b.box&&b.box.loc?'<div class="l">'+esc(b.box.loc)+'</div>':'')+'<div class="s">'+esc(t("aq.bx.scan"))+'</div></div></div>'; });
+      var pages=[]; for(var i=0;i<cards.length;i+=8) pages.push('<div class="lbl-page">'+cards.slice(i,i+8).join("")+'</div>');
+      $("labelSheet").innerHTML=pages.join(""); document.body.classList.add("print-labels");
+      var done=function(){ document.body.classList.remove("print-labels"); window.removeEventListener("afterprint",done); }; window.addEventListener("afterprint",done);
+      setTimeout(function(){ window.print(); setTimeout(done,1500); },60); },
+    wire:function(){ $("aqBxQ").addEventListener("input",BX.render);
+      $("aqBxMake").addEventListener("click",function(){ var f=$("aqBxNew"); f.style.display=f.style.display==="none"?"grid":"none"; if(!$("aqBxName").value) $("aqBxName").value=L4(["박스","Box","ボックス","箱子"]); });
+      $("aqBxGo").addEventListener("click",BX.make); $("aqBxPrint").addEventListener("click",BX.print);
+      $("aqBxList").addEventListener("change",function(e){ var id=e.target.getAttribute("data-bxs"); if(id){ BX.sel[id]=e.target.checked; BX.btn(); } });
+      $("aqBxList").addEventListener("click",function(e){ var b=e.target.closest("[data-bxe]"); if(b){ if(dirty && !confirm(t("aq.discard"))) return; openSaved(b.getAttribute("data-bxe")); } }); } };
+  function init(){ if(inited) return; inited=true; tpls(); listMine(); BX.wire(); BX.load();
     fetch(API+"?status=1").then(function(r){ return r.json(); }).then(function(d){ srv={blob:!!d.blob,kv:!!d.kv}; }).catch(function(){ srv={blob:false,kv:false}; })
       .then(function(){ var m=!srv.blob?"aq.noBlob":(!srv.kv?"aq.kvNote":""); $("aqSrv").innerHTML=m?esc(t(m)):""; $("aqSrv").style.display=m?"":"none"; if(draft) render(); });
     $("aqTpls").addEventListener("click",function(e){ var b=e.target.closest("[data-tpl]"); if(!b) return; if(dirty && !confirm(t("aq.discard"))) return;
@@ -9953,7 +10061,7 @@ var AQB=(function(){
     $("aqQrPng").addEventListener("click",function(){ if(!link()){ alert(t("aq.notSaved")); return; } download($("aqQr").toDataURL("image/png"),"action-qr-"+cur.id+".png"); });
   }
   return { onView:function(v){ if(v==="action") init(); }, open:function(id){ init(); openSaved(id); },
-    onLang:function(){ if(!inited) return; tpls(); if(draft){ render(); drawQr(); manage(); $("aqSave").textContent=t(cur.id?"aq.update":"aq.save"); } } };
+    onLang:function(){ if(!inited) return; tpls(); if(BX.loaded) BX.render(); if(draft){ render(); drawQr(); manage(); $("aqSave").textContent=t(cur.id?"aq.update":"aq.save"); } } };
 })();
 // ---------- POSTER: user image + text + a freely placed QR card ----------
 // Examples are starting points; everything (image, text, link, QR position/size) is user-set.
@@ -10315,5 +10423,6 @@ if (typeof qrcode === "undefined"){
      enabled in the Vercel project dashboard; otherwise this script 404s harmlessly. -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<div id="labelSheet" aria-hidden="true"></div>
 </body>
 </html>

@@ -63,6 +63,7 @@ function clean(def, prevDef) {
   if (!def || typeof def !== "object") throw new Error("bad_def");
   const s = (v, n) => String(v == null ? "" : v).slice(0, n);
   const out = { v: 1, t: s(def.t, 60), c: s(def.c, 6).replace(/[^0-9a-f]/gi, "") || "111111", tpl: s(def.tpl, 20), on: def.on !== false, rules: [] };
+  if (def.box && typeof def.box === "object") out.box = { no: s(def.box.no, 12), loc: s(def.box.loc, 60) };   // storage box label
   const rules = Array.isArray(def.rules) ? def.rules.slice(0, 12) : [];
   rules.forEach((r, ri) => {
     const ifs = (Array.isArray(r.if) ? r.if : []).slice(0, 6).filter((c) => c && CONDS.includes(c.k)).map((c) => {
@@ -93,6 +94,19 @@ function clean(def, prevDef) {
     if (dos.length) out.rules.push({ if: ifs, do: dos });
   });
   return out;
+}
+// ---- shared-vault index (aq/<id>/x-<time>.json): item texts for "my boxes" search without opening every entry ----
+async function idxLoad(id) {
+  const xs = (await blobList("aq/" + id + "/x-", 20)).sort((a, b) => (a.path < b.path ? 1 : -1));
+  if (xs[0]) { try { const j = await (await fetch(xs[0].url + "?v=" + Date.now(), { cache: "no-store" })).json(); return { items: Array.isArray(j.items) ? j.items : [], old: xs, built: false }; } catch (e) {} }
+  const vs = (await blobList("aq/" + id + "/v/", 200)).filter((x) => x.path.endsWith(".json"));
+  const items = (await Promise.all(vs.map(async (it) => { try { const j = await (await fetch(it.url)).json(); return { p: it.path.split("/").pop(), text: String(j.text || "").slice(0, 200), img: j.img || undefined, at: j.at || 0 }; } catch (e) { return null; } }))).filter(Boolean);
+  return { items, old: xs, built: true };
+}
+async function idxSave(id, items, old) {
+  items.sort((a, b) => (b.at || 0) - (a.at || 0));
+  await blobPut("aq/" + id + "/x-" + ts() + "-" + newId().slice(0, 4) + ".json", JSON.stringify({ items: items.slice(0, 200) }), "application/json");
+  if (old && old.length) await blobDel(old.map((o) => o.url));
 }
 // what a visitor/owner device may see: drop password hashes
 function publicDo(dos) { return dos.map((a) => ({ ...a })); }
@@ -155,7 +169,7 @@ export default async function handler(req, res) {
     const b = body(req); const id = String(b.id || "");
     if (foreignOrigin(req)) { res.status(403).json({ error: "origin" }); return; }
     // per-IP limits on everything that writes to storage, and on password guesses
-    const LIM = { create: ["aq-create", envInt("AQ_CREATE_DAILY_LIMIT", 20), 86400], update: ["aq-update", 200, 86400], onoff: ["aq-update", 200, 86400], "vault.add": ["aq-vault", envInt("AQ_VAULT_DAILY_LIMIT", 60), 86400], "vault.del": ["aq-update", 200, 86400] };
+    const LIM = { create: ["aq-create", envInt("AQ_CREATE_DAILY_LIMIT", 20), 86400], update: ["aq-update", 200, 86400], onoff: ["aq-update", 200, 86400], "vault.add": ["aq-vault", envInt("AQ_VAULT_DAILY_LIMIT", 60), 86400], "vault.del": ["aq-update", 200, 86400], boxes: ["aq-boxes", 300, 86400] };
     if (LIM[b.op]) { const [bk, mx, w] = LIM[b.op]; if (!(await hit(req, bk, mx, w)).ok) { res.status(429).json({ error: "limit" }); return; } }
     if (b.ctx && b.ctx.pass && !(await hit(req, "aq-pass:" + id, envInt("AQ_PASS_HOURLY_LIMIT", 10), 3600)).ok) { res.status(429).json({ error: "too_many_tries" }); return; }
 
@@ -164,6 +178,17 @@ export default async function handler(req, res) {
       let nid = newId(); for (let i = 0; i < 3 && (await blobList("aq/" + nid + "/d-", 1)).length; i++) nid = newId();
       def.owner = sha(key); def.at = Date.now();
       await saveDef(nid, def); res.status(200).json({ id: nid, key }); return;
+    }
+    if (b.op === "boxes") {   // owner's storage boxes with their item texts (for search and label printing)
+      const list = (Array.isArray(b.items) ? b.items : []).slice(0, 60).filter((x) => x && ID_RE.test(String(x.id || "")) && x.key);
+      const out = await Promise.all(list.map(async (x) => {
+        const d = await loadDef(x.id); if (!d) return { id: x.id, gone: true };
+        if (sha(String(x.key)) !== d.owner) return null;
+        const ix = await idxLoad(x.id); if (ix.built && ix.items.length) await idxSave(x.id, ix.items, ix.old);
+        return { id: x.id, t: d.t, c: d.c, tpl: d.tpl, box: d.box || null, on: d.on !== false, n: ix.items.length,
+          items: ix.items.slice(0, 100).map((it) => ({ text: it.text, img: it.img, at: it.at })) };
+      }));
+      res.status(200).json({ boxes: out.filter(Boolean) }); return;
     }
     if (!ID_RE.test(id)) { res.status(400).json({ error: "bad_id" }); return; }
     const def = await loadDef(id);
@@ -182,7 +207,7 @@ export default async function handler(req, res) {
     const dev = String(b.dev || ""); if (!DEV_RE.test(dev)) { res.status(400).json({ error: "bad_device" }); return; }
     const ctx = b.ctx && typeof b.ctx === "object" ? { seen: !!b.ctx.seen, pass: b.ctx.pass ? String(b.ctx.pass).slice(0, 64) : "", lat: b.ctx.lat, lng: b.ctx.lng, acc: b.ctx.acc } : {};
     const who = isOwner ? "owner" : "visitor";
-    const head = { who, t: def.t, c: def.c, kv: hasKV() };
+    const head = { who, t: def.t, c: def.c, kv: hasKV(), tpl: def.tpl || undefined, box: def.box || undefined };
 
     if (b.op === "scan") {
       if (def.on === false && !isOwner) { res.status(200).json({ ...head, off: true }); return; }
@@ -196,7 +221,9 @@ export default async function handler(req, res) {
       if (!hit1) { res.status(404).json({ error: "not_found" }); return; }
       let img = null; try { img = (await (await fetch(hit1.url)).json()).img || null; } catch (e) {}
       const urls = [hit1.url]; if (img && String(img).indexOf("/aq/" + id + "/v/") > 0) urls.push(img);
-      await blobDel(urls); res.status(200).json({ ok: true }); return;
+      await blobDel(urls);
+      try { const ix = await idxLoad(id); await idxSave(id, ix.items.filter((it) => it.p !== name), ix.old); } catch (e) {}
+      res.status(200).json({ ok: true }); return;
     }
     if (b.op === "vault.add" || b.op === "vault.list") {
       // re-check that the rule this device was given really allows the shared vault
@@ -223,7 +250,9 @@ export default async function handler(req, res) {
         img = await blobPut("aq/" + id + "/v/" + ts() + "-" + newId().slice(0, 5) + "." + (m[1] === "jpeg" ? "jpg" : m[1]), buf, "image/" + m[1]);
       }
       if (!text && !img) { res.status(400).json({ error: "empty" }); return; }
-      await blobPut("aq/" + id + "/v/" + ts() + "-" + newId().slice(0, 5) + ".json", JSON.stringify({ text, img, at: Date.now() }), "application/json");
+      const name = ts() + "-" + newId().slice(0, 5) + ".json", at = Date.now();
+      await blobPut("aq/" + id + "/v/" + name, JSON.stringify({ text, img, at }), "application/json");
+      try { const ix = await idxLoad(id); if (!ix.items.some((it) => it.p === name)) ix.items.push({ p: name, text: text.slice(0, 200), img, at }); await idxSave(id, ix.items, ix.old); } catch (e) {}
       res.status(200).json({ ok: true }); return;
     }
     res.status(400).json({ error: "bad_op" });

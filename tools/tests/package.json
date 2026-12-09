@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Headless browser tests for Aesthetic QR Studio. Install once: npm install --prefix tools/tests",
   "scripts": {
-    "test": "node api-guard.test.mjs && node action-api.test.mjs && node ar-entry.test.mjs && node ar-image.test.mjs && node action-ui.test.mjs && node gallery-scan.test.mjs"
+    "test": "node api-guard.test.mjs && node action-api.test.mjs && node ar-entry.test.mjs && node ar-image.test.mjs && node action-ui.test.mjs && node box.test.mjs && node gallery-scan.test.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.48.0"
