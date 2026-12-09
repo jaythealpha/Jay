@@ -2,8 +2,8 @@
 
 > 대상: 이 저장소를 이어서 작업하는 개발자 / 코딩 에이전트(Codex, Claude Code 등).
 > 이 문서만 읽고 같은 방향·같은 규칙으로 다음 단계를 구현할 수 있도록 정리했다.
-> 최종 정리: 2026-11-02 · 빌드 `2026.11.02-a` · 작업 규칙은 루트 `AGENTS.md` 참고.
-> 근거 자료: `docs/research/ar-qr-tech-research-2026-11.md` (기술 조사 보고서).
+> 최종 정리: 2026-12-09 · 빌드 `2026.12.09-b` · 작업 규칙은 루트 `AGENTS.md` 참고.
+> 근거 자료: `docs/research/ar-qr-tech-research-2026-11.md` (기술 조사 보고서), `docs/research/ar-web-updates-2026-12.md` (12월 업데이트 점검 — 11월 보고서의 일부 사실을 정정).
 
 ---
 
@@ -19,7 +19,7 @@
 1. **보상은 AR 성공과 분리한다.** 카메라/AR이 안 되는 폰에서도 쿠폰·추첨·사진 혜택을 받을 수 있어야 한다. AR은 "재미", 보상은 "약속".
 2. **모든 실패에는 다음 길이 있다.** 카메라 거부·멈춤·인앱 브라우저·AR 미지원 → 항상 "기본 브라우저로 열기 / 카메라 없이 보기 / 다시 시도" 중 하나 이상을 보여준다.
 3. **QR이 기준점이다.** 별도 마커·앱 없이, 포스터의 QR 자체를 추적해 그 위에 콘텐츠를 얹는다. (이미지 타깃 추적은 2단계에서 *보조*로 추가)
-4. **무거운 것은 지연 로딩.** 3D 뷰어(model-viewer ~0.9MB)·얼굴 인식 등은 해당 유형일 때만 불러온다.
+4. **무거운 것은 지연 로딩.** 3D 뷰어(model-viewer 4.4.0, ~1.07MB)·얼굴 인식·QR 디코더(jsQR, 내장 인식기가 없을 때만) 등은 필요할 때만 불러온다.
 5. **개인정보 최소화.** 고객 카메라 영상·사진은 기기 밖으로 나가지 않는다. 사장님이 올린 이미지만 서버(Blob)에 공개 저장하며, 업로드 전 동의를 받고 원본은 배경 제거 후 삭제한다.
 6. **4개 언어(ko/en/ja/zh) 동시 지원.** UI 문자열을 하드코딩하지 않는다.
 7. **서버 없이도 기본은 동작.** Blob/KV/AI가 없으면 해당 기능만 비활성화하고 이유를 화면에 표시한다(조용히 실패 금지).
@@ -31,17 +31,23 @@
 | 영역 | 상태 | 위치 |
 |---|---|---|
 | 이벤트 유형 6종: 포토 필터 · 쿠폰 공개 · 행운 뽑기 · 축하 효과 · 움직이는 포스터 · **이미지 AR** | ✅ | `event.html`, 빌더 `qr-studio.html` (EVB 모듈) |
-| QR 코너 추적(jsQR, 원본 해상도 + 중앙 크롭 교대) → 2D 장면 앵커링, QR 사라지면 페이드아웃 | ✅ | `event.html` `scanQR()`, `pose()`, `loopScan()` |
+| QR 코너 추적 → 2D 장면 앵커링, QR 사라지면 페이드아웃. 인식기: **내장 `BarcodeDetector`**(Android Chrome·삼성 인터넷·WebView, `qr_code` 지원 확인 후) → 없거나 실패하면 jsQR(원본 해상도 + 중앙 크롭 교대, 이때만 다운로드) | ✅ 2026-12-09 | `event.html` `BD`, `scanQR()`, `setCorners()`, `pose()`, `loopScan()` |
 | 이미지 AR: 업로드 → 배경 제거 → 4가지 움직임(솟아오르기·둥실·회전·입체 카드) | ✅ | `sceneImage()` |
-| 이미지 → 3D(GLB) → QR 위 회전 + "내 공간에 놓기"(WebXR / Scene Viewer / Quick Look) | ✅ | `MV`, `mvLoad()`, `__placeAR()`; `vendor/model-viewer.min.js` |
-| 짧은 링크 `/event.html?e=<id>` (설정을 Blob에 저장) | ✅ | `api/ar-asset.js` `op:"save"` / `?e=` |
+| 이미지 → 3D(GLB) → QR 위 회전 + "내 공간에 놓기"(WebXR / Scene Viewer / Quick Look). model-viewer **4.4.0**: iOS Chrome·Edge·Firefox·Google 앱에서도 Quick Look, `tone-mapping="aces"`(3.x 색감 유지), AR 시트는 `auto-rotate` 없음(iOS USDZ 방향 문제 회피)·`ar-usdz-max-texture-size="1024"` | ✅ 2026-12-09 | `MV`, `mvLoad()`, `mvSheet()`, `sheetHTML()`; `vendor/model-viewer.min.js` |
+| 짧은 링크 `/event.html?e=<id>` (설정을 Blob에 저장, 주인 키로 같은 ID 갱신·삭제) | ✅ | `api/ar-asset.js` `op:"save"` / `evdel` / `?e=` |
+| 직원 PIN 서버 봉인(HMAC), 남용 방지(IP별 한도·외부 Origin 차단), 원본 48시간 자동 삭제 | ✅ 2026-12-08 | `api/ar-asset.js`, `api/_guard.js` |
 | **1단계(진입 안정화)** — 인앱 브라우저 탈출, 카메라 타임아웃·검은 화면 감지, 실패 대체 경로, 보상 분리, 퍼널 계측, 업로드 동의, 원본 자동 삭제, 참여 통계 패널 | ✅ 2026-11-02 | §5, §6 |
 | 포스터 편집기에서 만든 포스터의 QR 위치(`pg`)로 포스터 전체 영역 계산 | ✅ | `posterRect()` |
 | 2단계 이후 | ⏳ | §8 로드맵 |
 
-**외부 의존 상태 (2026-11-02)**
+**플랫폼 사실 (2026-12 확인, 상세는 12월 점검 문서)**
+- iPhone(iOS 27.2): WebXR 없음, `BarcodeDetector` 기본 꺼짐 → jsQR 경로와 Quick Look이 계속 필요. iOS 27부터 HTML `<model>` 요소(USDZ 권장)가 생겼다 — 도입은 보류.
+- Android Chrome: WebXR hit-test 정식, **평면 감지 Chrome 147(2026-04) 정식**. `BarcodeDetector`는 Chrome·삼성 인터넷·WebView에 있음(Google Play 서비스 필요).
+- 카카오톡·네이버 인앱: 공식 개선 소식 없음 → 인앱 탈출 관문 유지(model-viewer 4.4의 Quick Look 판별에도 포함되지 않는다).
+
+**외부 의존 상태 (2026-11-02, 12월 갱신)**
 - Vercel Blob: ✅ 연결됨 (`BLOB_READ_WRITE_TOKEN`, 스토어 `inkyqrmaker`, icn1, public)
-- Replicate: ✅ (`REPLICATE_API_TOKEN`) — 배경 제거 `851-labs/background-remover`, 3D `firtoz/trellis` (TRELLIS v1, 콜드스타트 시 최대 ~10분)
+- Replicate: ✅ (`REPLICATE_API_TOKEN`) — 배경 제거 `851-labs/background-remover`, 3D `firtoz/trellis` (TRELLIS v1, 약 $0.039/회로 표시, 콜드스타트 시 최대 ~10분). TRELLIS.2는 Replicate에 공식 배포가 없다(커뮤니티 `fishwowater/trellis2` 약 $0.82/회·설정 4–8분). 콜드스타트 없는 곳은 fal `fal-ai/trellis-2`(1024p $0.30, 새 벤더 계정 필요).
 - Upstash Redis(KV): ❌ 미연결 → 퍼널 숫자는 저장되지 않고 함수 로그에만 남는다. 연결하면 코드 수정 없이 통계·3D 일일 제한이 켜진다.
 
 ---
@@ -54,7 +60,8 @@ index.html          qr-studio.html의 복사본. 수정 후 항상 `cp qr-studio
 event.html          고객용 AR 런타임(단일 파일). QR 추적·장면·결과 시트·보상.
 api/ar-asset.js     이미지 AR 서버 함수(Blob 업로드·배경 제거·3D·짧은 링크·퍼널 이벤트·통계·삭제).
 api/art-qr.js       AI 아트 QR(Replicate) — AR과 무관.
-vendor/             jsQR.js(카메라 켤 때 지연 로딩), model-viewer.min.js(3.5.0, 지연 로딩), face-api, mindar-image.prod.js(이미지 타깃 AR, 지연 로딩)
+vendor/             jsQR.js(내장 인식기가 없을 때만, 카메라 켤 때 지연 로딩), model-viewer.min.js(4.4.0, 지연 로딩), face-api(2020년 이후 중단 — MediaPipe 교체 후보), mindar-image.prod.js(1.2.5, 스튜디오 실험실의 이미지 마커, 지연 로딩)
+tools/tests/fixtures/cube.glb   3D 시트 테스트용 작은 GLB
 assets/poster/      포스터 예시 이미지(+ t/ 썸네일)
 tools/tests/        헤드리스 브라우저 테스트(§9)
 docs/research/      기술 조사 보고서
@@ -161,16 +168,18 @@ docs/research/      기술 조사 보고서
 비용·난이도·가치 기준 우선순위. 각 항목은 **완료 조건**을 만족해야 한다. 가격은 조사 시점 검색 기반이라 구현 전 재확인.
 
 ### 2단계 — 부품 교체 (2–6주)
-1. **QR 검출기 교체**: Android Chrome은 `BarcodeDetector`(있으면), 그 외 `zxing-wasm`(MIT, 2026-10 릴리스). jsQR은 폴백으로 유지.
+1. **QR 검출기 교체**: ✅ Android 내장 `BarcodeDetector` 적용(2026-12-09). 남은 것: iPhone용 `zxing-wasm`(3.1.8, .wasm gzip ~411KB = jsQR의 7배, 기본이 CDN 로드라 `locateFile`로 자체 호스팅 필수) — **인식률 실측 후** 결정.
    - 완료 조건: 동일 테스트 영상에서 인식 지연·실패율이 jsQR 대비 같거나 개선, iOS Safari 동작, 번들은 지연 로딩.
 2. **원근 반영 포즈**: 4코너 → 호모그래피로 장면을 포스터 평면에 원근 투영(2D 캔버스는 `setTransform` 근사 또는 three.js 평면). 3D는 IPPE(solvePnP) 또는 호모그래피 분해로 카메라 포즈 → three.js.
    - 완료 조건: 45° 기울인 포스터에서 오버레이가 포스터 평면에 붙어 보임. `pg`가 있으면 포스터 전체 사각형 정합.
 3. **QR 사이 광학 흐름 추적**: QR 인식 프레임 사이를 Lucas-Kanade 등으로 보간해 흔들림·끊김 감소.
-4. **3D 엔진 업그레이드**: TRELLIS v1 → **TRELLIS.2**(MIT, 2025-12). 상시 가동 호스트(fal 등)로 콜드스타트 제거. `AR_3D_MODEL`/`AR_3D_INPUT`/폴링 출력 파싱만 바꾸면 된다(`findUrl`이 `.glb` 탐색).
+4. **3D 엔진 업그레이드**: TRELLIS v1 → **TRELLIS.2**(MIT, 2025-12). Replicate에는 커뮤니티 버전뿐이라 콜드스타트가 그대로이고, fal은 새 벤더(1024p $0.30 → 현재 대비 약 8배). **비용 결정 필요.** Replicate 안이라면 `AR_3D_MODEL`/`AR_3D_INPUT`/폴링 출력 파싱만 바꾸면 된다(`findUrl`이 `.glb` 탐색).
    - 완료 조건: 평균 생성 < 90초, 결과 GLB ≤ 5MB.
    - 금지: **Hunyuan3D 오픈 웨이트**(라이선스가 대한민국 제외).
 5. **GLB 경량화 + iOS용 USDZ 사전 생성**: 서버에서 `gltf-transform`(메시 단순화, meshopt *또는* Draco 하나만, 텍스처 ≤1024 KTX2/WebP) 후 USDZ를 만들어 `ios-src`로 지정(model-viewer 자동 변환은 방향 틀어짐·버전 오류 이슈).
-6. **3D 대기 UX**: 생성 중에도 배경 제거 카드로 이벤트를 먼저 게시하고, 3D 완성 시 같은 짧은 링크의 설정을 갱신(덮어쓰기 저장 op 추가 필요).
+6. **3D 대기 UX**: 생성 중에도 배경 제거 카드로 이벤트를 먼저 게시하고, 3D 완성 시 같은 짧은 링크의 설정을 갱신 — 주인 키 갱신(`save` + `id,key`)이 생겼으므로 빌더 쪽만 남음.
+7. **카메라 거부 복구**: Chrome 151+의 `<usermedia>` 요소로 거부했던 권한을 페이지에서 다시 허용(WebView=카카오 Android 미지원, 기능 감지 후 점진 적용).
+8. **iOS 27 `<model>` + USDZ**: §8-5의 USDZ 사전 생성과 같은 작업. model-viewer가 이미 동작하므로 후순위.
 
 ### 3단계 — 움직이는 사진/포스터 (1–3개월)
 1. **깊이 기반 2.5D 패럴랙스(무료 기본값)**: 업로드 이미지에서 Depth Anything V2 Small(Apache-2.0, Transformers.js, 브라우저 실행)로 깊이맵 → WebGL 셰이더로 기울기에 따른 입체감. 서버 비용 0, 루프 자동.
@@ -179,7 +188,7 @@ docs/research/      기술 조사 보고서
 4. **한국형 템플릿**: AR 명함, 메뉴판(3D 음식), 모바일 청첩장, 매장 POP.
 
 ### 4단계 — 프리미엄·실험
-캐릭터 자동 리깅(Meshy/Tripo API, 사람형만), 얼굴 포토부스(MediaPipe Face Landmarker, Apache-2.0), 말하는 사진(LivePortrait — 동봉 InsightFace는 비상업이므로 교체 필요), 가우시안 스플랫(웹 전용).
+캐릭터 자동 리깅(Meshy/Tripo API, 사람형만), 얼굴 포토부스(MediaPipe Face Landmarker 1.3.0, Apache-2.0 — 1.2.2부터 non-SIMD 빌드가 없어 아주 오래된 폰 제외), 배경 제거 교체(Bria 공식 또는 BiRefNet MIT. **RMBG-2.0 커뮤니티 래퍼는 CC BY-NC라 금지**), Android 평면 감지 직접 세션(Chrome 147+), 말하는 사진(LivePortrait — 동봉 InsightFace는 비상업이므로 교체 필요), 가우시안 스플랫(웹 전용).
 
 ### 운영 과제 (코드 외)
 - Upstash Redis 연결 → 통계·3D 일일 제한 활성화.
@@ -196,6 +205,8 @@ node tools/tests/ar-entry.test.mjs        # 인앱 탈출·카메라 실패·보
 node tools/tests/ar-image.test.mjs        # 이미지 AR 빌더→고객 흐름(서버 모킹)
 node tools/tests/api-guard.test.mjs       # API 남용 방지·이벤트 갱신/삭제·PIN 봉인·크론 보호·Pro 키 fail-closed
 node tools/tests/gallery-scan.test.mjs    # 갤러리 프리셋 전부 jsQR 디코드(규칙 4)
+node tools/tests/ar-3d.test.mjs           # model-viewer 4.4 시트(GLB 로드·AR 속성), 내장 BarcodeDetector 경로(가짜)·jsQR 폴백
+node tools/tests/box.test.mjs             # 정리 QR(액션 QR) — AR과 무관
 npm test --prefix tools/tests             # 전체(CI: .github/workflows/qr-studio-tests.yml, push마다 실행)
 ```
 - API 한도는 `api/_guard.js`(밑줄 파일은 엔드포인트로 배포되지 않음). KV가 있으면 공유 카운터, 없으면 서버 인스턴스별 임시 카운터. 기본값: 업로드 30·저장 60·배경 지우기 20·3D 5(하루, IP당), 액션 생성 20·보관함 60(하루), 비밀번호 시도 10(시간). 환경변수 `AR_*_DAILY_LIMIT`, `AQ_*_LIMIT`으로 조정.

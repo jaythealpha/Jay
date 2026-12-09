@@ -129,6 +129,10 @@ document.documentElement.style.setProperty("--acc",ACC);
   var lum=0.2126*L[0]+0.7152*L[1]+0.0722*L[2], cw=1.05/(lum+0.05), ci=(lum+0.05)/0.0597;
   document.documentElement.style.setProperty("--onacc",cw>=ci?"#fff":"#14161c"); })();
 // QR decoder (257KB) is only needed once the camera runs → load it then, not on the first screen
+// Native QR detector (Chrome/Samsung Internet/WebView on Android: no download, native speed). iPhone has it
+// switched off, so jsQR stays the fallback. Corner order is clockwise from the top-left, the same as jsQR's.
+var BD=null, bdBusy=false;
+try{ if("BarcodeDetector" in window && BarcodeDetector.getSupportedFormats) BarcodeDetector.getSupportedFormats().then(function(f){ if(f && f.indexOf("qr_code")>=0) BD=new BarcodeDetector({formats:["qr_code"]}); }).catch(function(){}); }catch(e){}
 function needJsQR(){ if(window.jsQR||document.getElementById("jsqrJs")) return; var sc=document.createElement("script"); sc.id="jsqrJs"; sc.src="vendor/jsQR.js"; sc.async=true; document.head.appendChild(sc); }
 var nav=(navigator.language||"ko").toLowerCase();
 var QL=(new URLSearchParams(location.search)).get("lang");
@@ -209,7 +213,7 @@ function show(id){ ["land","cam","res"].forEach(function(s){ $(s).classList.togg
 // and some give a stream that never delivers frames — so race it against a timeout and check frames.
 function withTimeout(p,ms){ return new Promise(function(res,rej){ var done=false, t=setTimeout(function(){ if(!done){ done=true; rej(new Error("timeout")); } },ms);
   p.then(function(v){ if(done){ if(v&&v.getTracks) v.getTracks().forEach(function(x){x.stop();}); return; } done=true; clearTimeout(t); res(v); },function(e){ if(!done){ done=true; clearTimeout(t); rej(e); } }); }); }
-async function startCam(){ needJsQR();
+async function startCam(){ if(!BD) needJsQR();
   stopCam(); track("cam_start");
   try{
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) throw new Error("nogum");
@@ -338,7 +342,14 @@ var qc=document.createElement("canvas"), qg=qc.getContext("2d",{willReadFrequent
 // Event QRs are dense (the event lives in the link), so decode at native resolution, alternating
 // with a centre crop (acts as a 1.8x zoom). Coordinates map back to the display canvas.
 var scanFlip=false;
+function setCorners(c4){ Q=Q?Q.map(function(p,i){ return {x:p.x*0.5+c4[i].x*0.5, y:p.y*0.5+c4[i].y*0.5}; }):c4; seen=performance.now(); }
 function scanQR(){ var src=demoImg||vid, vw=demoImg?demoImg.naturalWidth:vid.videoWidth, vh=demoImg?demoImg.naturalHeight:vid.videoHeight; if(!vw) return;
+  if(BD && !demoImg){ if(bdBusy) return; bdBusy=true;
+    BD.detect(vid).then(function(rs){ bdBusy=false; var r=rs&&rs[0], cp=r&&r.cornerPoints; if(!cp || cp.length!==4) return;
+      var W=cv.width, H=cv.height, cs=Math.max(W/vw,H/vh), ox=(W-vw*cs)/2, oy=(H-vh*cs)/2;
+      setCorners(cp.map(function(p){ return {x:ox+p.x*cs, y:oy+p.y*cs}; })); })
+      .catch(function(){ bdBusy=false; BD=null; needJsQR(); });   // any failure → jsQR from now on
+    return; }
   scanFlip=!scanFlip; var cx0=0, cy0=0, cw0=vw, ch0=vh;
   if(scanFlip){ cw0=vw*0.56; ch0=vh*0.56; cx0=(vw-cw0)/2; cy0=(vh-ch0)/2; }
   var s=Math.min(1,1400/Math.max(cw0,ch0)), w=Math.round(cw0*s), h=Math.round(ch0*s);
@@ -346,7 +357,7 @@ function scanQR(){ var src=demoImg||vid, vw=demoImg?demoImg.naturalWidth:vid.vid
   if(!r) return;
   var W=cv.width, H=cv.height, cs=Math.max(W/vw,H/vh), ox=(W-vw*cs)/2, oy=(H-vh*cs)/2, L2=r.location;
   var c4=[L2.topLeftCorner,L2.topRightCorner,L2.bottomRightCorner,L2.bottomLeftCorner].map(function(p){ return {x:ox+(cx0+p.x/s)*cs, y:oy+(cy0+p.y/s)*cs}; });
-  Q=Q?Q.map(function(p,i){ return {x:p.x*0.5+c4[i].x*0.5, y:p.y*0.5+c4[i].y*0.5}; }):c4; seen=performance.now(); }
+  setCorners(c4); }
 function pose(){ var c=Q, cx=(c[0].x+c[1].x+c[2].x+c[3].x)/4, cy=(c[0].y+c[1].y+c[2].y+c[3].y)/4;
   function d(a,b){ return Math.hypot(a.x-b.x,a.y-b.y); }
   return {cx:cx, cy:cy, s:(d(c[0],c[1])+d(c[1],c[2])+d(c[2],c[3])+d(c[3],c[0]))/4, a:Math.atan2(c[1].y-c[0].y,c[1].x-c[0].x)}; }
@@ -465,11 +476,12 @@ function sceneImage(P,el){ if(MV.on && MV.ready) return;          // the 3D mode
   }
   g.restore();
   if(el<900){ g.save(); g.globalAlpha*=1-el/900; rays(0,base-h*0.5,Math.max(w,h)*0.8,1,el/1500); g.restore(); } }
-// 3D model: <model-viewer> overlay that follows the QR (auto-rotating), plus "place in my space" (WebXR / Scene Viewer / Quick Look)
+// 3D model: <model-viewer> 4.4.0 overlay that follows the QR (auto-rotating), plus "place in my space" (WebXR / Scene Viewer /
+// Quick Look). AR-enabled viewers don't auto-rotate (iOS USDZ orientation bug) and use tone-mapping="aces" (the 3.x look).
 var MV={on:KIND==="image" && !!C.gl, el:null, ready:false, loading:false};
 function mvLoad(){ if(MV.loading||!MV.on) return; MV.loading=true;
   var sc=document.createElement("script"); sc.type="module"; sc.src="vendor/model-viewer.min.js"; document.head.appendChild(sc);
-  var m=document.createElement("model-viewer"); m.setAttribute("src",C.gl); m.setAttribute("auto-rotate",""); m.setAttribute("rotation-per-second","40deg"); m.setAttribute("auto-rotate-delay","0");
+  var m=document.createElement("model-viewer"); m.setAttribute("src",C.gl); m.setAttribute("auto-rotate",""); m.setAttribute("rotation-per-second","40deg"); m.setAttribute("auto-rotate-delay","0"); m.setAttribute("tone-mapping","aces");
   m.setAttribute("interaction-prompt","none"); m.setAttribute("disable-zoom",""); m.setAttribute("shadow-intensity","1"); m.setAttribute("exposure","1.05"); m.setAttribute("camera-orbit","0deg 75deg auto");
   m.setAttribute("ar",""); m.setAttribute("ar-modes","webxr scene-viewer quick-look"); m.setAttribute("ar-placement","floor"); if(C.t) m.setAttribute("alt",C.t);
   m.style.cssText="position:absolute;left:0;top:0;width:200px;height:200px;pointer-events:none;background:transparent;opacity:0;transition:opacity .25s;--poster-color:transparent;--progress-bar-height:0px";
@@ -482,7 +494,7 @@ function mvHide(){ if(MV.el) MV.el.style.opacity=0; }
 window.__placeAR=function(){ track("place"); mvLoad(); var go=function(){ if(MV.el && MV.el.canActivateAR){ MV.el.activateAR(); } else if(MV.el){ mvSheet(); } };
   if(MV.ready) go(); else { var t0=Date.now(), iv=setInterval(function(){ if(MV.ready||Date.now()-t0>15000){ clearInterval(iv); go(); } },200); } };
 // no AR support on this phone (or no camera): an interactive 3D viewer in the sheet
-function mvSheet(){ var p=$("panel"); p.innerHTML='<div class="sheetwrap"><div class="sheet"><button class="x" onclick="__closeSheet(this)">✕</button><model-viewer src="'+esc(C.gl)+'" camera-controls auto-rotate ar ar-modes="webxr scene-viewer quick-look" shadow-intensity="1" style="width:100%;height:300px;background:#f4f4f5;border-radius:14px"></model-viewer>'+(C.t?'<h2>'+esc(C.t)+'</h2>':'')+linkBtn()+'</div></div>'; p.style.display="flex"; }
+function mvSheet(){ var p=$("panel"); p.innerHTML='<div class="sheetwrap"><div class="sheet"><button class="x" onclick="__closeSheet(this)">✕</button><model-viewer src="'+esc(C.gl)+'" camera-controls ar ar-modes="webxr scene-viewer quick-look" ar-usdz-max-texture-size="1024" tone-mapping="aces" shadow-intensity="1" style="width:100%;height:300px;background:#f4f4f5;border-radius:14px"></model-viewer>'+(C.t?'<h2>'+esc(C.t)+'</h2>':'')+linkBtn()+'</div></div>'; p.style.display="flex"; }
 var SETTLE={coupon:1500,lucky:2500,confetti:1300,info:1400,scene:2600,image:2200};
 function sceneCoupon(P,el){ var s=P.s, W=cv.width, col=themeCols();
   var boxY=-s*0.15-s*1.0*eBack(el/550), bw=s*0.62, bh=bw*0.62;
@@ -625,7 +637,7 @@ function sheetHTML(again){
     return '<div class="sheet">'+(again?'<p>'+esc(T.already)+'</p>':'')+bigIc(null,"dice")+'<h2>'+esc(C.lx||T.lose)+'</h2>'+linkBtn()+'</div>'; }
   if(KIND==="info") return '<div class="sheet">'+bigIc(C.ic,"info")+'<h2>'+esc(C.it||C.t||T.infoTitle)+'</h2>'+String(C.i||"").split("|").filter(Boolean).map(function(l){return '<p>'+esc(l)+'</p>';}).join("")+linkBtn()+'</div>';
   if(KIND==="photo" && C.rm && C.rm!=="none") return rewardSheet("photo");
-  if(KIND==="image") return '<div class="sheet">'+(C.gl?'<model-viewer src="'+esc(C.gl)+'" camera-controls auto-rotate ar ar-modes="webxr scene-viewer quick-look" shadow-intensity="1" style="width:100%;height:300px;background:#f4f4f5;border-radius:14px"></model-viewer>':(C.im?'<img src="'+esc(C.im)+'" alt="" style="max-width:100%;max-height:300px;display:block;margin:0 auto">':''))+'<h2>'+esc(C.t||"")+'</h2>'+(C.s?'<p>'+esc(C.s)+'</p>':'')+linkBtn()+'</div>';
+  if(KIND==="image") return '<div class="sheet">'+(C.gl?'<model-viewer src="'+esc(C.gl)+'" camera-controls ar ar-modes="webxr scene-viewer quick-look" ar-usdz-max-texture-size="1024" tone-mapping="aces" shadow-intensity="1" style="width:100%;height:300px;background:#f4f4f5;border-radius:14px"></model-viewer>':(C.im?'<img src="'+esc(C.im)+'" alt="" style="max-width:100%;max-height:300px;display:block;margin:0 auto">':''))+'<h2>'+esc(C.t||"")+'</h2>'+(C.s?'<p>'+esc(C.s)+'</p>':'')+linkBtn()+'</div>';
   return '<div class="sheet">'+bigIc(null,"sparkle")+'<h2>'+esc(C.t||"")+'</h2>'+(C.s?'<p>'+esc(C.s)+'</p>':'')+linkBtn()+'</div>'; }
 function showPanel(again){ var p=$("panel"); track("sheet");
   if(KIND==="image" && stream){ var hb=(MV.on?'<button class="btn main" style="max-width:320px;margin:0 0 8px" onclick="__placeAR()">'+esc(T.place)+'</button>':'')+(C.l?'<a class="btn ghost" style="display:block;text-decoration:none;max-width:320px;margin:0;background:rgba(0,0,0,.5)" target="_blank" rel="noopener" href="'+esc(safeUrl(C.l))+'">'+esc(C.lt||T.open)+'</a>':'');

@@ -37,6 +37,7 @@ jobs:
         run: |
           node tools/tests/ar-entry.test.mjs
           node tools/tests/ar-image.test.mjs
+          node tools/tests/ar-3d.test.mjs
           node tools/tests/action-ui.test.mjs
           node tools/tests/box.test.mjs
           node tools/tests/gallery-scan.test.mjs
