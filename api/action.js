@@ -64,6 +64,7 @@ function clean(def, prevDef) {
   const s = (v, n) => String(v == null ? "" : v).slice(0, n);
   const out = { v: 1, t: s(def.t, 60), c: s(def.c, 6).replace(/[^0-9a-f]/gi, "") || "111111", tpl: s(def.tpl, 20), on: def.on !== false, rules: [] };
   if (def.box && typeof def.box === "object") out.box = { no: s(def.box.no, 12), loc: s(def.box.loc, 60) };   // storage box label
+  if (def.cyc != null && def.cyc !== "") out.cyc = Math.min(3650, Math.max(1, parseInt(def.cyc, 10) || 90));      // replacement cycle (days)
   const rules = Array.isArray(def.rules) ? def.rules.slice(0, 12) : [];
   rules.forEach((r, ri) => {
     const ifs = (Array.isArray(r.if) ? r.if : []).slice(0, 6).filter((c) => c && CONDS.includes(c.k)).map((c) => {
@@ -207,7 +208,7 @@ export default async function handler(req, res) {
     const dev = String(b.dev || ""); if (!DEV_RE.test(dev)) { res.status(400).json({ error: "bad_device" }); return; }
     const ctx = b.ctx && typeof b.ctx === "object" ? { seen: !!b.ctx.seen, pass: b.ctx.pass ? String(b.ctx.pass).slice(0, 64) : "", lat: b.ctx.lat, lng: b.ctx.lng, acc: b.ctx.acc } : {};
     const who = isOwner ? "owner" : "visitor";
-    const head = { who, t: def.t, c: def.c, kv: hasKV(), tpl: def.tpl || undefined, box: def.box || undefined };
+    const head = { who, t: def.t, c: def.c, kv: hasKV(), tpl: def.tpl || undefined, box: def.box || undefined, cyc: def.cyc || undefined };
 
     if (b.op === "scan") {
       if (def.on === false && !isOwner) { res.status(200).json({ ...head, off: true }); return; }

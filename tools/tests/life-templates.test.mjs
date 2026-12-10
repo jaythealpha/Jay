@@ -47,6 +47,33 @@ const sw = await gp.evaluate(() => document.documentElement.scrollWidth); check(
 await pg.click('[data-tpl="guest"]', { force: true }).catch(() => {}); await pg.waitForTimeout(200);
 await pg.goto(B + '/qr-studio.html?lang=ja#action'); await pg.waitForTimeout(800);
 check('template names translated (ja)', /家電の履歴カード/.test(await pg.textContent('#aqTpls')) && /ゲストWi-Fi/.test(await pg.textContent('#aqTpls')));
+// ---- lending log ----
+await pg.goto(B + '/qr-studio.html?lang=ko#action'); await pg.waitForTimeout(800);
+const ln = await save('lend');
+const b1 = await vis.newPage(); watch(b1); await b1.goto(B + '/action.html?i=' + ln.id + '&lang=ko'); await b1.waitForTimeout(900);
+check('lend: free at first', /제자리에 있어요/.test(await b1.textContent('#out')));
+await b1.click('[data-o]'); await b1.waitForTimeout(300);
+check('lend: name required', /이름을 적어/.test(await b1.textContent('[data-e]')));
+await b1.fill('[data-n]', '민수'); await b1.click('[data-o]'); await b1.waitForTimeout(900);
+check('lend: borrowing updates the status in place', /민수님이 빌려갔어요/.test(await b1.textContent('#out')) && /1일째/.test(await b1.textContent('#out')));
+const o2 = await ctx.newPage(); watch(o2); await o2.goto(B + '/action.html?i=' + ln.id + '&lang=en#k=' + ln.key); await o2.waitForTimeout(900);
+const ot = await o2.textContent('#out');
+check('lend: owner sees who has it + log with localized tag (en)', /민수 has it/.test(ot) && /Borrowed/.test(ot), ot.slice(0, 120));
+await b1.reload(); await b1.waitForTimeout(900);
+check('lend: remembers the borrower name', (await b1.inputValue('[data-n]')) === '민수');
+await b1.click('[data-i]'); await b1.waitForTimeout(900);
+check('lend: return → back in place', /제자리에 있어요/.test(await b1.textContent('#out')));
+
+// ---- replacement cycle ----
+await pg.$eval('[data-tpl="repl"]', (b) => b.click()); await pg.waitForTimeout(300);
+check('repl: cycle field shown with 90 days', await pg.isVisible('#aqCycF') && (await pg.inputValue('#aqCyc')) === '90');
+await pg.fill('#aqCyc', '30'); pg.once('dialog', (d) => d.accept()); await pg.click('#aqSave'); await pg.waitForTimeout(1500);
+const rp = await pg.evaluate(() => JSON.parse(localStorage.getItem('aq_mine'))[0].id);
+const r1 = await vis.newPage(); watch(r1); await r1.goto(B + '/action.html?i=' + rp + '&lang=ko'); await r1.waitForTimeout(900);
+check('repl: no record yet, cycle shown', /아직 교체 기록이 없어요/.test(await r1.textContent('#out')) && /30일/.test(await r1.textContent('#out')));
+await r1.click('[data-r]'); await r1.waitForTimeout(900);
+check('repl: "replaced today" → 30 days to go', /다음 교체까지 30일/.test(await r1.textContent('#out')) && /오늘 교체/.test(await r1.textContent('#out')));
+if (process.env.SHOT_DIR) { await b1.screenshot({ path: process.env.SHOT_DIR + '/lend.png' }); await r1.screenshot({ path: process.env.SHOT_DIR + '/repl.png' }); }
 if (process.env.SHOT_DIR) { await op.screenshot({ path: process.env.SHOT_DIR + '/appliance-owner.png' }); await gp.screenshot({ path: process.env.SHOT_DIR + '/guest.png', fullPage: true }); }
 check('no page errors', !errs.length, errs.join(' | '));
 await br.close(); srv.close(); done();
