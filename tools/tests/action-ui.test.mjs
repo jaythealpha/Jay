@@ -45,7 +45,7 @@ check('visitor sees the shared note', (await vp.textContent('#out')).includes('�
 if (process.env.SHOT_DIR) await vp.screenshot({ path: process.env.SHOT_DIR + '/aq-visitor.png' });
 
 // ---- secret message (password) ----
-await pg.bringToFront(); await pg.click('[data-tpl="secret"]', { force: true }); pg.once('dialog', (d) => d.accept()); await pg.waitForTimeout(300);
+await pg.bringToFront(); pg.once('dialog', (d) => d.accept()); await pg.$eval('[data-tpl="secret"]', (b) => b.click()); await pg.waitForTimeout(300);
 pg.once('dialog', (d) => d.accept());
 const pass = await pg.$('.aq-rule input[data-ty="pw"]'); await pass.fill('2580'); await pg.click('#aqSave'); await pg.waitForTimeout(1500);
 const id2 = await pg.evaluate(() => JSON.parse(localStorage.getItem('aq_mine'))[0].id);
@@ -62,18 +62,18 @@ await vp.goto(B + '/action.html?i=' + id2 + '&lang=ko'); await vp.waitForTimeout
 check('disabled QR → visitor sees resting', /쉬고 있어요/.test(await vp.textContent('#out')));
 
 // ---- gift box (future date) → countdown; detox → focus overlay ----
-await pg.click('[data-tpl="gift"]', { force: true }); await pg.waitForTimeout(300); await pg.click('#aqSave'); await pg.waitForTimeout(1500);
+await pg.$eval('[data-tpl="gift"]', (b) => b.click()); await pg.waitForTimeout(300); await pg.click('#aqSave'); await pg.waitForTimeout(1500);
 const id3 = await pg.evaluate(() => JSON.parse(localStorage.getItem('aq_mine'))[0].id);
 await vp.goto(B + '/action.html?i=' + id3 + '&lang=ko'); await vp.waitForTimeout(800);
 check('gift before date → countdown', /열리기까지/.test(await vp.textContent('#out')) && (await vp.$$('.units div')).length === 4);
-await pg.click('[data-tpl="detox"]', { force: true }); await pg.waitForTimeout(300); await pg.click('#aqSave'); await pg.waitForTimeout(1500);
+await pg.$eval('[data-tpl="detox"]', (b) => b.click()); await pg.waitForTimeout(300); await pg.click('#aqSave'); await pg.waitForTimeout(1500);
 const id4 = await pg.evaluate(() => JSON.parse(localStorage.getItem('aq_mine'))[0].id);
 await vp.goto(B + '/action.html?i=' + id4 + '&lang=en'); await vp.waitForTimeout(800);
 await vp.click('[data-g]'); await vp.waitForTimeout(700);
 check('detox starts the focus overlay (English UI)', await vp.isVisible('#focus') && /Focusing|min|:/.test(await vp.textContent('#focus')));
 
 // ---- first-come without KV → skipped with a note; with KV the first scans win ----
-await pg.click('[data-tpl="first"]', { force: true }); await pg.waitForTimeout(300); await pg.click('#aqSave'); await pg.waitForTimeout(1500);
+await pg.$eval('[data-tpl="first"]', (b) => b.click()); await pg.waitForTimeout(300); await pg.click('#aqSave'); await pg.waitForTimeout(1500);
 const id5 = await pg.evaluate(() => JSON.parse(localStorage.getItem('aq_mine'))[0].id);
 await vp.goto(B + '/action.html?i=' + id5 + '&lang=ko'); await vp.waitForTimeout(700);
 check('first-come (KV on) → winner', /당첨/.test(await vp.textContent('#out')));

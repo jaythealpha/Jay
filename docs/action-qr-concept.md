@@ -125,7 +125,7 @@ QR은 무작위·추측 불가능한 ID를 갖고, 인쇄한 뒤에도 동작을
 | 서버 | `api/action.js` | create / update / get / onoff / scan(규칙 평가) / vault.add / vault.list, `GET ?status`, `GET ?stats`. 정의는 Blob `aq/<id>/d-<time>.json`(저장마다 새 파일 + 이전 삭제 → CDN 캐시 문제 없음). 비밀번호·주인 키는 SHA-256 해시만 저장. 카운터(`count`, `once`)는 KV 없으면 해당 규칙을 건너뛰고 `nokv` 표시 |
 | 라우트 | `vercel.json` | `/a/:id` → `/action.html?i=:id` (QR에는 `/a/<id>`만) |
 | 런타임 | `action.html` | 스캔 → 서버 평가 → 행동 실행. 주인 바(방문자 화면 보기 / 편집하기), 비밀번호·위치 입력, 꺼짐·없음·오류 상태. 행동 10종: show, link, vault.add / vault.show(이 폰 IndexedDB 또는 공유 Blob), countdown, focus.start / focus.end(서약형 타이머, Wake Lock, 완료 횟수), wifi(복사), contact(.vcf), calendar(.ics + Google). 4개 언어 |
-| 빌더 | `qr-studio.html` "액션 QR" 탭 (`AQB` 모듈, `#view-action`) | 템플릿 9종(추억 상자·정리 박스·선물/타임캡슐·분실물 태그·디지털 디톡스·선착순 쿠폰·비밀 메시지·Wi-Fi+일정·직접 만들기), 규칙 카드 편집(조건 9종·행동 10종, 순서 이동), 저장 → QR·링크, 주인/방문자 미리보기 iframe, 켜기/끄기, 관리 링크 복사, 스캔 수(KV), 내 액션 QR 목록(`aq_mine`), `#action=<id>`로 바로 편집 |
+| 빌더 | `qr-studio.html` "액션 QR" 탭 (`AQB` 모듈, `#view-action`) | 템플릿 11종(추억 상자·정리 박스·가전 이력 카드·손님 Wi-Fi·선물/타임캡슐·분실물 태그·디지털 디톡스·선착순 쿠폰·비밀 메시지·Wi-Fi+일정·직접 만들기), 규칙 카드 편집(조건 9종·행동 10종, 순서 이동), 저장 → QR·링크, 주인/방문자 미리보기 iframe, 켜기/끄기, 관리 링크 복사, 스캔 수(KV), 내 액션 QR 목록(`aq_mine`), `#action=<id>`로 바로 편집 |
 | 테스트 | `tools/tests/action-api.test.mjs`, `action-ui.test.mjs` (+ `_fakes.mjs`) | API 25항목(해시 저장, 주인/방문자, 비밀번호, 보관함 권한, 끄기, 선착순·1회용, 타임캡슐, 위치, KV 없음), UI 19항목(빌더→저장→주인 기록→방문자 열람→비밀번호→끄기→카운트다운→집중→선착순→편집 링크, 390px) |
 
 **클라이언트 저장 키**: `aq_dev`(무작위 기기 ID), `aqk_<id>`(주인 키), `aq_mine`(내 QR 목록), `aq_seen_<id>`(첫 스캔), `aq_focus`·`aq_focus_n`(집중 상태·완료 수), IndexedDB `aq/vault`(이 폰 보관함).
@@ -149,7 +149,16 @@ QR은 무작위·추측 불가능한 ID를 갖고, 인쇄한 뒤에도 동작을
 | 빌더 | "내 정리 박스" 패널: 물건·박스 이름·위치 검색(일치 부분 강조), 열기/편집, 여러 개 한 번에 만들기(최대 12개, 번호 자동 이어짐), 라벨 인쇄(선택한 박스, A4 한 장에 8개, 40mm QR + 번호·이름·위치, `window.print`로 PDF 저장도 가능). `aq_mine` 항목에 `tpl` 저장 |
 | 테스트 | `tools/tests/box.test.mjs`: 템플릿 저장 → 주인 추가 → 즉시 갱신 → 방문자 열람 → 여러 개 만들기 → 검색(물건·위치) → 라벨 QR 3개 모두 jsQR 디코드 |
 
-다음 후보: 가전 이력 카드(보증·필터 교체), 손님 Wi-Fi·집 안내, 대여 기록(빌려간 사람·반납), 교체 주기(경과일 표시).
+### 생활 템플릿 (2026-12-10)
+| 템플릿 | 규칙 | 런타임 표시 |
+|---|---|---|
+| 가전 이력 카드 `appliance` | 주인 → 정보 카드(`show`: 모델·구입일·보증 만료·A/S·관리 주기) + 관리 기록(`vault.show`) + 기록 추가(`vault.add`) / 그 외 → 정보 카드 + 관리 기록 | "마지막 기록 후 N일"(가장 최근 기록 기준) |
+| 손님 Wi-Fi · 집 안내 `guest` | 모두 → `wifi`(이름·비밀번호 복사) + 집 안내(`show`) + 주변 지도(`link`, 행동이 여럿이라 자동 이동 없음) | — |
+
+- `show` 본문의 웹 주소와 전화번호(010-…, 1588-… 등)는 자동으로 눌러지는 링크가 된다(`linkify`, 이스케이프 후 변환).
+- 테스트: `tools/tests/life-templates.test.mjs`.
+
+다음 후보: 대여 기록(빌려간 사람·반납), 교체 주기(칫솔·필터 경과일 알림 — 알림은 앱/웹 푸시 단계).
 
 ## 6. 로드맵
 
