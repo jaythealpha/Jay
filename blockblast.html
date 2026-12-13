@@ -137,6 +137,11 @@
     transition:box-shadow .3s;
   }
   #board.danger{box-shadow:inset 0 0 30px rgba(255,77,109,.55), 0 0 24px rgba(255,77,109,.35);}
+  /* board flashes in the monster's type color on a clear */
+  #boardGlow{position:absolute; inset:-2px; border-radius:var(--r-lg); pointer-events:none; z-index:2; opacity:0;
+    box-shadow:inset 0 0 0 2px var(--gc,#fff), inset 0 0 26px var(--gc,#fff), 0 0 28px var(--gc,#fff);}
+  #boardGlow.go{animation:boardGlowA .5s ease-out;}
+  @keyframes boardGlowA{0%{opacity:.8}100%{opacity:0}}
   #board.shake{animation:shake .38s cubic-bezier(.36,.07,.19,.97);}
   #board.shake-hard{animation:shakeHard .5s cubic-bezier(.36,.07,.19,.97);}
   @keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
@@ -442,7 +447,7 @@
 
   <div id="ghostHud"></div>
 
-  <div id="boardWrap"><div id="board"></div><div id="boardFrame"></div></div>
+  <div id="boardWrap"><div id="board"></div><div id="boardGlow"></div><div id="boardFrame"></div></div>
 
   <div id="tray"></div>
 
@@ -828,12 +833,15 @@ function beep(freq,dur,type,vol){
   if(muted) return;
   try{
     if(!ensureCtx()) return;
-    const o=actx.createOscillator(), g=actx.createGain();
+    const t=actx.currentTime, d=dur||0.12, v=vol||0.06;
+    const o=actx.createOscillator(), g=actx.createGain(), lp=actx.createBiquadFilter();
     o.type=type||"square"; o.frequency.value=freq;
-    g.gain.setValueAtTime(vol||0.06, actx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime+(dur||0.12));
-    o.connect(g); g.connect(audioOut()||actx.destination);
-    o.start(); o.stop(actx.currentTime+(dur||0.12));
+    lp.type="lowpass"; lp.frequency.value=Math.min(13000, Math.max(1700, freq*5)); lp.Q.value=0.6;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(v, t+0.008);          // soft attack → no click/pop
+    g.gain.exponentialRampToValueAtTime(0.0007, t+d);    // smooth tail
+    o.connect(lp); lp.connect(g); g.connect(audioOut()||actx.destination);
+    o.start(t); o.stop(t+d+0.02);
   }catch(e){}
 }
 /* Background music stays as an mp3 (with graceful failure). All SFX are
@@ -851,15 +859,16 @@ function sndPlace(){ const d=Math.random()*40-20; beep(300+d,0.07,"triangle",0.1
 /* glassy shatter layer for line clears */
 function sndShatter(n){ if(muted)return; noiseBurst(2);
   for(let i=0;i<Math.min(3,Math.max(1,n));i++) setTimeout(()=>beep(1350-i*180+Math.random()*120,0.08,"triangle",0.07), i*45); }
-/* clear sound rises in pitch with the combo → the game literally sounds more exciting as you chain */
+/* clear sound rises in pitch with the combo → the game literally sounds more exciting as you chain.
+   warm triangle lead + sine sub-octave body = satisfying, not harsh */
 function sndClear(n){ n=Math.max(1,n); const base=523+Math.min(8,Math.max(0,(combo||0)-1))*42;
-  for(let i=0;i<n;i++) setTimeout(()=>{beep(base+i*170,0.15,"square",0.17); beep(base/2+i*85,0.15,"triangle",0.09);}, i*60); }
+  for(let i=0;i<n;i++) setTimeout(()=>{beep(base+i*170,0.16,"triangle",0.17); beep(base/2+i*85,0.17,"sine",0.11);}, i*58); }
 /* bright major-chord arpeggio for combo milestones */
 function sndChime(){ [0,4,7,12].forEach((s,i)=>setTimeout(()=>beep(523*Math.pow(2,s/12),0.45,"sine",0.13),i*70)); }
-function sndCombo(c){ beep(440+c*90,0.2,"sawtooth",0.16); setTimeout(()=>beep(660+c*90,0.2,"square",0.13),85); }
-function sndBad(){ beep(150,0.16,"sawtooth",0.13); }
+function sndCombo(c){ beep(440+c*90,0.2,"square",0.15); setTimeout(()=>beep(660+c*90,0.2,"triangle",0.13),85); }
+function sndBad(){ beep(170,0.18,"triangle",0.13); setTimeout(()=>beep(120,0.2,"sine",0.1),60); }
 function sndCoin(){ beep(988,0.06,"sine",0.16); setTimeout(()=>beep(1319,0.13,"sine",0.14),55); }
-function sndSkill(){ beep(700,0.06,"sawtooth",0.16); setTimeout(()=>beep(1050,0.16,"square",0.14),55); }
+function sndSkill(){ beep(700,0.06,"triangle",0.15); setTimeout(()=>beep(1050,0.16,"square",0.12),55); }
 function sndOver(){ bgmStop(); [523,392,330,262].forEach((f,i)=>setTimeout(()=>beep(f,0.3,"triangle",0.18),i*175)); }
 // deep bass thump — the "punch"
 function thump(power){
@@ -1424,6 +1433,7 @@ function resolveClears(char, placed, ar, ac, golden){
   const cx=nn?sx/nn:window.innerWidth/2, cy=nn?sy/nn:window.innerHeight*0.42;
   const power=lines + Math.max(0,combo-1) + (skillOnly>0?1:0) + (lines>=3?1:0) + (golden?2:0);
   impact(power, cx, cy, TYPES[char.type].color);
+  boardGlow(TYPES[char.type].color);              // board flashes in the monster's type color
   if(power>=2) explosionBurst(cx, cy, power);     // fireball blast on bigger clears
   sndClear(lines); sndShatter(lines); if(power>=2) sndExplode(power); sndSkill(); if(combo>1)sndCombo(combo); sndCoin();
   lineSweep(fullRows, fullCols);
@@ -1473,12 +1483,14 @@ function spawnParticles(keys,per){
       p.style.background=PARTICLE_COLORS[(r+c+i)%PARTICLE_COLORS.length];
       p.style.left=(rect.left+rect.width/2)+"px"; p.style.top=(rect.top+rect.height/2)+"px";
       document.body.appendChild(p);
-      const ang=Math.random()*6.28, dist=30+Math.random()*50;
-      const dx=Math.cos(ang)*dist, dy=Math.sin(ang)*dist-20;
+      // pop up-and-out, then fall with gravity → more natural, juicy debris
+      const ang=Math.random()*6.28, dist=34+Math.random()*54;
+      const dx=Math.cos(ang)*dist, up=-(42+Math.random()*52);
       p.animate([{transform:"translate(0,0) scale(1)",opacity:1},
-                 {transform:`translate(${dx}px,${dy}px) scale(0)`,opacity:0}],
-                 {duration:600+Math.random()*300,easing:"cubic-bezier(.2,.8,.3,1)"});
-      setTimeout(()=>p.remove(),950);
+                 {transform:`translate(${dx*0.6}px,${up}px) scale(1)`,opacity:1,offset:.42},
+                 {transform:`translate(${dx}px,${95+Math.random()*45}px) scale(.2)`,opacity:0}],
+                 {duration:720+Math.random()*320,easing:"cubic-bezier(.3,.55,.5,1)"});
+      setTimeout(()=>p.remove(),1100);
     }
   });
 }
@@ -1545,6 +1557,12 @@ function lineSweep(rows,cols){
   });
 }
 const flashEl=document.getElementById("flash");
+const boardGlowEl=document.getElementById("boardGlow");
+function boardGlow(color){
+  if(!boardGlowEl) return;
+  boardGlowEl.style.setProperty("--gc", color||"#fff");
+  boardGlowEl.classList.remove("go"); void boardGlowEl.offsetWidth; boardGlowEl.classList.add("go");
+}
 function shockwave(x,y,color){
   const s=document.createElement("div"); s.className="shockwave";
   const size=90; s.style.width=size+"px"; s.style.height=size+"px";
