@@ -1399,6 +1399,7 @@
     <div class="ev-why">
       <span data-i18n-html="ev.why1"></span><span data-i18n-html="ev.why2"></span><span data-i18n-html="ev.why3"></span>
     </div>
+    <div class="aq-mine" id="evMine" style="display:none"><div class="lbl" data-i18n="ev.mine">내 이벤트 · 인쇄한 뒤에도 고칠 수 있어요</div><div class="aq-chips" id="evMineList"></div></div>
     <div class="ev-types" id="evTypes">
       <button data-k="photo" class="on"><b><svg class="ic2"><use href="#i-camera"/></svg></b><span data-i18n="ev.k.photo">포토 필터</span><small data-i18n="ev.kd.photo"></small></button>
       <button data-k="coupon"><b><svg class="ic2"><use href="#i-ticket"/></svg></b><span data-i18n="ev.k.coupon">쿠폰 공개</span><small data-i18n="ev.kd.coupon"></small></button>
@@ -1413,7 +1414,7 @@
         <div class="seg mini" id="evPvSeg" style="max-width:300px;margin:0 auto 10px"><button data-v="fx" class="on"><span data-i18n="ev.pv.fx">효과 미리보기</span></button><button data-v="land"><span data-i18n="ev.pv.land">고객 첫 화면</span></button></div>
         <div class="ev-phone"><iframe id="evPrev" title="Preview" loading="lazy"></iframe></div>
         <a class="btn sec" id="evTry" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:10px;text-decoration:none" data-i18n="ev.try">내 휴대폰처럼 체험해 보기 ↗</a>
-        <button type="button" class="btn ghost" id="evDel" style="display:none;width:100%;margin-top:8px;font-size:13px" data-i18n="ev.del">이 이벤트 삭제 (링크·이미지 지우기)</button>
+        <button type="button" id="evDel" style="display:none;margin:8px auto 0;background:none;border:0;padding:6px;color:var(--mut);text-decoration:underline;text-underline-offset:2px;font:inherit;font-size:12px;cursor:pointer" data-i18n="ev.del">이 이벤트 삭제 (링크·이미지 지우기)</button>
         <div class="ev-out">
           <canvas id="evQr" width="480" height="480" aria-label="Event QR"></canvas>
           <div>
@@ -1873,7 +1874,7 @@
     <div class="foot-by"><span data-i18n="foot.by">만든 사람</span> <a href="https://jaythealpha.com" target="_blank" rel="noopener" translate="no">jaythealpha</a> · <span data-i18n="foot.collab">문의·협업</span> <a href="mailto:jay@jaythealpha.com" translate="no">jay@jaythealpha.com</a></div>
     <div style="margin-top:10px">Aesthetic QR Studio · <span data-i18n="foot.tag">아름답고 스캔되는 QR을 만드는 스튜디오 · QR 생성·디자인은 브라우저에서 처리 (AI 기능만 서버 전송·저장 안 함)</span></div>
     <div style="margin-top:6px" data-i18n="foot.tm">QR Code는 DENSO WAVE의 등록상표입니다 · 인코더: qrcode-generator (MIT, © Kazuhiko Arase)</div>
-    <div style="margin-top:6px">© 2026 Aesthetic QR Studio · <span data-i18n="foot.build">빌드</span> <b id="verTag">2026.12.10-b</b></div>
+    <div style="margin-top:6px">© 2026 Aesthetic QR Studio · <span data-i18n="foot.build">빌드</span> <b id="verTag">2026.12.15-a</b></div>
   </footer>
 </div>
 
@@ -8473,6 +8474,12 @@ var I18N = {
   "aq.bx.loading":{ko:"불러오는 중…",en:"Loading…",ja:"読み込み中…",zh:"加载中…"},
   "aq.bx.hint":{ko:"라벨을 박스에 붙이고, 짐을 넣을 때 찍어서 사진과 물건 이름을 남기세요. 나중에 여기서 검색하면 어느 박스에 있는지 바로 알 수 있어요.",en:"Stick the label on, then scan while packing to add photos and item names. Search here later to find which box it's in.",ja:"ラベルを箱に貼り、詰めるときにスキャンして写真と物の名前を残しましょう。あとでここで検索すれば、どの箱にあるかすぐ分かります。",zh:"把标签贴在箱子上，装箱时扫码留下照片和物品名称。之后在这里搜索，就能马上知道在哪个箱子里。"},
   "aq.cyc":{ko:"교체 주기 (일)",en:"Replace every (days)",ja:"交換周期（日）",zh:"更换周期（天）"},
+  "ev.mine":{ko:"내 이벤트 · 인쇄한 뒤에도 고칠 수 있어요",en:"My events · editable even after printing",ja:"マイイベント・印刷後も修正できます",zh:"我的活动 · 打印后仍可修改"},
+  "ev.new":{ko:"새 이벤트",en:"New event",ja:"新しいイベント",zh:"新活动"},
+  "ev.opened":{ko:"저장된 이벤트를 불러왔어요. 고치면 같은 QR에 바로 반영돼요",en:"Event opened. Changes update the same QR",ja:"保存したイベントを開きました。修正は同じQRにすぐ反映されます",zh:"已打开活动，修改会直接同步到同一个二维码"},
+  "ev.shortOk":{ko:"짧은 링크 · QR 버전 {v} (멀리서도 잘 찍혀요) · 인쇄한 뒤에도 내용을 고칠 수 있어요",en:"Short link · QR version {v} (scans from afar) · you can edit it after printing",ja:"短いリンク・QRバージョン{v}（遠くからも読み取りやすい）・印刷後も修正可",zh:"短链接 · 二维码版本 {v}（远距离也易扫）· 打印后仍可修改"},
+  "ev.pinKeep":{ko:"기존 PIN 유지 (바꾸려면 입력)",en:"Keeping the current PIN (type to change)",ja:"現在のPINを維持（変更する場合は入力）",zh:"保留现有 PIN（输入以更改）"},
+  "ev.st.auto":{ko:"카메라 자동 시작(재방문)",en:"Camera auto-started (return visit)",ja:"カメラ自動起動（再訪問）",zh:"相机自动启动（再次访问）"},
   "foot.contact":{ko:"문의",en:"Contact",zh:"联系",ja:"お問い合わせ"},
   "foot.motion":{ko:"모션 QR 실험실",en:"Motion QR Lab",zh:"动态二维码实验室",ja:"モーションQRラボ"},
   "foot.tag":{ko:"아름답고 스캔되는 QR을 만드는 스튜디오 · QR 생성·디자인은 브라우저에서 처리 (AI 기능만 서버 전송·저장 안 함)",en:"A studio for beautiful, scannable QR codes · QR building & design run in your browser (only AI features send to a server, and aren't stored)",zh:"打造美观且可扫描二维码的工作室 · 二维码生成与设计在浏览器中处理（仅 AI 功能会发送到服务器，且不存储）",ja:"美しくスキャン可能なQRを作るスタジオ · QR生成・デザインはブラウザで処理（AI機能のみサーバー送信・保存なし）"},
@@ -9712,6 +9719,7 @@ function pushArLinkToStudio(url){
 
 // ---------- AR EVENTS builder (AR tab) ----------
 var EVB=(function(){
+  var EV=null, touched=false, LOADED_PN="";   // EV = saved event {id,key}: every type gets a short link once saved
   var K="photo", F={f:"polaroid",e:"party",fs:"",rm:"capture",ft:"",pk:"",ct:"",pv:"fx",sc:"balloons",ms:"🐻",si:"2",ia:"rise"}, dirty={}, timer=null, inited=false;
   // ---- image AR: the image lives in Vercel Blob (api/ar-asset.js); the event is saved there too → short link ----
   var IM={local:"",orig:"",cut:"",gl:"",srv:null,short:null,st:null}, API=/^https?:/.test(location.protocol)?"/api/ar-asset":"";
@@ -9771,7 +9779,7 @@ var EVB=(function(){
   function evIdOf(u){ var m=/[?&]e=([a-z0-9]{6,16})/.exec(u||""); if(m) return m[1]; var h=/#c=([^&]+)/.exec(u||""); if(!h) return "";
     var x=2166136261, s2=h[1]; for(var i=0;i<s2.length;i++){ x^=s2.charCodeAt(i); x=Math.imul(x,16777619); } return ("00000000"+(x>>>0).toString(16)).slice(-8); }
   var ST_ROWS=[["land","ev.st.land"],["cam_start","ev.st.camStart"],["cam_ok","ev.st.camOk"],["found","ev.st.found"],["sheet","ev.st.sheet"],["redeem","ev.st.redeem"]],
-      ST_EXTRA=[["inapp","ev.st.inapp"],["escape","ev.st.escape"],["cam_fail","ev.st.camFail"],["nocam","ev.st.nocam"],["shot","ev.st.shot"],["share","ev.st.share"],["save","ev.st.save"],["place","ev.st.place"],["link","ev.st.link"]];
+      ST_EXTRA=[["inapp","ev.st.inapp"],["escape","ev.st.escape"],["cam_fail","ev.st.camFail"],["nocam","ev.st.nocam"],["shot","ev.st.shot"],["share","ev.st.share"],["save","ev.st.save"],["place","ev.st.place"],["link","ev.st.link"],["auto","ev.st.auto"]];
   function esc(x){ return escapeXml(String(x==null?"":x)); }
   function loadStats(){ var box=$("evStatsBody"), id=evIdOf(link());
     if(!id){ box.textContent=t("ev.st.noLink"); return; } if(!API){ box.textContent=t("ev.st.noKv"); return; }
@@ -9793,22 +9801,51 @@ var EVB=(function(){
     else if(K==="lucky"){ var pr=[]; [1,2,3].forEach(function(i){ var n=$("evPr"+i).value.trim(), pc=Math.max(0,Math.min(100,+$("evPp"+i).value||0)); if(n&&pc>0) pr.push([n,pc]); });
       c.pr=pr; c.lx=$("evLx").value.trim(); c.rd=$("evRd").value.trim(); c.ru=$("evRu").value.trim();
       var sum=pr.reduce(function(a,b){return a+b[1];},0); $("evPrSum").textContent=t("ev.prSum").replace("{w}",Math.min(100,sum)).replace("{l}",Math.max(0,100-sum)); }
-    if(K==="photo"||K==="coupon"||K==="lucky"){ c.sd=$("evSd").value; c.ed=$("evEd").value; var pin=$("evPin").value.trim(); if(pin) c.pn=/^\d{4,6}$/.test(pin)?pinVal(pin,c.t):pinHash(pin,c.t); }
+    if(K==="photo"||K==="coupon"||K==="lucky"){ c.sd=$("evSd").value; c.ed=$("evEd").value; var pin=$("evPin").value.trim(); if(pin) c.pn=/^\d{4,6}$/.test(pin)?pinVal(pin,c.t):pinHash(pin,c.t); else if(LOADED_PN) c.pn=LOADED_PN; }
     else if(K==="info"){ c.it=$("evIt").value.trim(); c.i=[$("evI1").value,$("evI2").value,$("evI3").value].map(function(x){return x.trim();}).filter(Boolean).join("|"); }
     return c; }
-  // customer link: image events use the saved short link (/event.html?e=id) once it is stored, else the full link
-  // image events live on the server as ev/<id>; the first save returns an owner key, later edits update the
-  // same id, so the printed QR and the stats stay the same while the organiser keeps editing
-  function link(c){ c=c||cfg(); if(K!=="image") return evLink(c); if(!c.im) return "";
-    var key=JSON.stringify(c), url=IM.ev?MAP_SITE+"/event.html?e="+IM.ev.id:""; if(IM.short && IM.short.key===key) return IM.short.url;
-    if(IM.srv && IM.srv.blob){ clearTimeout(IM.st); IM.st=setTimeout(function(){ var b={op:"save",cfg:c}; if(IM.ev){ b.id=IM.ev.id; b.key=IM.ev.key; }
-      api(b).then(function(r){ if(!r.id) return; var fresh=!IM.ev; IM.ev={id:r.id,key:r.key||(IM.ev&&IM.ev.key)}; IM.short={key:key,url:MAP_SITE+"/event.html?e="+r.id};
-        if(fresh) rememberEv(IM.ev,c.t); if(JSON.stringify(cfg())===key || fresh) update(); }).catch(function(){}); },1200); }
+  // customer link: once the organiser touches the builder, the event is saved on the server (ev/<id>) and the QR
+  // holds only /event.html?e=<id> — a small QR that scans fast from a distance and can be edited after printing.
+  // The first save returns an owner key; later edits update the same id. Without a server: the full #c= link.
+  function saveNow(c){ var key=JSON.stringify(c), b={op:"save",cfg:c}; if(EV){ b.id=EV.id; b.key=EV.key; }
+    return api(b).then(function(r){ if(!r.id) throw r; var fresh=!EV; EV={id:r.id,key:r.key||(EV&&EV.key)}; IM.short={key:key,url:MAP_SITE+"/event.html?e="+r.id};
+      rememberEv(EV,c.t,K,fresh); listMine(); return IM.short.url; }); }
+  function link(c){ c=c||cfg(); if(K==="image" && !c.im) return "";
+    var key=JSON.stringify(c), url=EV?MAP_SITE+"/event.html?e="+EV.id:""; if(IM.short && IM.short.key===key) return IM.short.url;
+    if(IM.srv && IM.srv.blob && (touched||EV)){ clearTimeout(IM.st); IM.st=setTimeout(function(){ saveNow(c).then(function(){ if(JSON.stringify(cfg())===key) update(); }).catch(function(){}); },1200); }
     return url||evLink(c); }
-  function rememberEv(ev,title){ try{ var a=JSON.parse(localStorage.getItem("ev_mine")||"[]").filter(function(x){ return x.id!==ev.id; }); a.unshift({id:ev.id,key:ev.key,t:String(title||"").slice(0,40),at:Date.now()}); localStorage.setItem("ev_mine",JSON.stringify(a.slice(0,30))); }catch(e){} }
-  function delEv(){ if(!IM.ev || !confirm(t("ev.delAsk"))) return; var ev=IM.ev;
+  // outputs (poster, studio, PNG) save first so they always carry the short link
+  function ensureLink(){ var c=cfg(); if(K==="image" && !c.im) return Promise.resolve("");
+    if(!(IM.srv && IM.srv.blob)) return Promise.resolve(link(c)); var key=JSON.stringify(c);
+    if(IM.short && IM.short.key===key) return Promise.resolve(IM.short.url);
+    clearTimeout(IM.st); return saveNow(c).then(function(u){ update(); return u; }).catch(function(){ return link(c); }); }
+  function mineList(){ try{ return JSON.parse(localStorage.getItem("ev_mine")||"[]"); }catch(e){ return []; } }
+  function listMine(){ var l=mineList(), box=$("evMine"); if(!box) return; box.style.display=l.length?"":"none";
+    $("evMineList").innerHTML='<button type="button" data-evnew="1">＋ '+esc(t("ev.new"))+'</button>'+l.slice(0,12).map(function(m){ return '<button type="button" data-evopen="'+esc(m.id)+'" class="'+(EV&&EV.id===m.id?'on':'')+'">'+esc(m.t||m.id)+'</button>'; }).join(""); }
+  function newEvent(){ clearTimeout(IM.st); EV=null; IM.short=null; touched=false; LOADED_PN=""; IM.orig=IM.cut=IM.gl=IM.local=""; $("evImThumb").style.display="none"; dirty={}; fillDefaults(); listMine(); vis(); update(); }
+  var SEGS={evFSeg:"f",evESeg:"e",evFsSeg:"fs",evRmSeg:"rm",evScSeg:"sc",evMsSeg:"ms",evSiSeg:"si",evIaSeg:"ia",evFtSeg:"ft",evFt2Seg:"ft",evPkSeg:"pk",evCtSeg:"ct"};
+  // reopen a saved event: server config → builder form
+  function applyCfg(c,ev){ K=c.k||"photo"; Array.prototype.forEach.call($("evTypes").children,function(x){ x.classList.toggle("on",x.dataset.k===K); });
+    var sv=function(id,v){ var e=$(id); if(e) e.value=v==null?"":v; };
+    sv("evB",c.b); sv("evT",c.t); sv("evS",c.s); sv("evC","#"+(c.c||"ff4d8d")); sv("evL",c.l); sv("evLt",c.lt); sv("evH",c.h); sv("evRx",c.rx); sv("evRd",c.rd); sv("evRu",c.ru);
+    sv("evLx",c.lx); sv("evIt",c.it); sv("evIc",c.ic); sv("evEs",c.es); sv("evSd",c.sd); sv("evEd",c.ed); sv("evPin","");
+    var lines=String(c.i||"").split("|"); sv("evI1",lines[0]); sv("evI2",lines[1]); sv("evI3",lines[2]);
+    var pr=Array.isArray(c.pr)?c.pr:[]; [1,2,3].forEach(function(i){ sv("evPr"+i,(pr[i-1]||[])[0]); sv("evPp"+i,pr[i-1]?pr[i-1][1]:0); });
+    $("evD").checked=!!c.d; sv("evSs",Math.round((+c.ss||1)*100)); $("evSsOut").textContent=$("evSs").value+"%"; sv("evIz",Math.round((+c.iz||1)*100)); $("evIzOut").textContent=$("evIz").value+"%";
+    Object.keys(SEGS).forEach(function(id){ var k=SEGS[id], v=c[k]; if(v==null) return; F[k]=String(v); var seg=$(id); if(seg) Array.prototype.forEach.call(seg.children,function(x){ x.classList.toggle("on",String(x.dataset.v)===String(v)); }); });
+    $("evMsWrap").style.display=F.sc==="mascot"?"":"none"; $("evEsWrap").style.display=F.e==="custom"?"":"none";
+    IM.orig=""; IM.cut=c.im||""; IM.local=c.im||""; IM.gl=c.gl||""; IM.del=true; $("evCut").checked=true; $("evUse3d").checked=!!c.gl;
+    if(c.im){ $("evImThumb").src=c.im; $("evImThumb").style.display=""; $("evDropT").textContent=t("ev.dropAgain"); } else $("evImThumb").style.display="none";
+    LOADED_PN=c.pn||""; $("evPin").placeholder=LOADED_PN?t("ev.pinKeep"):"1234";
+    Object.keys(IDS).forEach(function(f){ dirty[f]=true; }); dirty.lt=true;
+    EV=ev; touched=false; IM.short={key:JSON.stringify(cfg()),url:MAP_SITE+"/event.html?e="+ev.id}; listMine(); vis(); update(); }
+  function openEv(id){ var m=mineList().filter(function(x){ return x.id===id; })[0]; if(!m) return;
+    fetch(API+"?e="+encodeURIComponent(id)).then(function(r){ if(!r.ok) throw r; return r.json(); }).then(function(c){ applyCfg(c,{id:m.id,key:m.key}); toast(t("ev.opened")); })
+      .catch(function(e){ if(e && e.status===404){ try{ localStorage.setItem("ev_mine",JSON.stringify(mineList().filter(function(x){ return x.id!==id; }))); }catch(_){} listMine(); } toast(t("ev.st.err")); }); }
+  function rememberEv(ev,title,k){ try{ var a=mineList(), old=a.filter(function(x){ return x.id===ev.id; })[0]; a=a.filter(function(x){ return x.id!==ev.id; }); a.unshift({id:ev.id,key:ev.key,t:String(title||"").slice(0,40),k:k||"",at:old?old.at:Date.now()}); localStorage.setItem("ev_mine",JSON.stringify(a.slice(0,30))); }catch(e){} }
+  function delEv(){ if(!EV || !confirm(t("ev.delAsk"))) return; var ev=EV;
     api({op:"evdel",id:ev.id,key:ev.key}).then(function(){ try{ localStorage.setItem("ev_mine",JSON.stringify(JSON.parse(localStorage.getItem("ev_mine")||"[]").filter(function(x){ return x.id!==ev.id; }))); }catch(e){}
-      clearTimeout(IM.st); IM.ev=null; IM.short=null; IM.orig=IM.cut=IM.gl=""; IM.local=""; $("evImThumb").style.display="none"; imStat("ev.delDone"); update(); })
+      newEvent(); imStat("ev.delDone"); toast(t("ev.delDone")); })
       .catch(function(){ imStat("ev.im.err"); }); }
   // staff PIN: sealed by the server (cannot be guessed from the link); falls back to the in-link hash offline
   var PS={k:"",v:"",busy:""};
@@ -9820,14 +9857,14 @@ var EVB=(function(){
     if(!u){ $("evLen").textContent=t(K==="image"&&IM.local?"ev.qrLocal":"ev.qrWait"); return; }
     try{ var q=qrcode(0,"M"); q.addData(u); q.make(); var n=q.getModuleCount(), m=3, un=Z/(n+m*2); g.fillStyle="#111";
       for(var r=0;r<n;r++) for(var c=0;c<n;c++) if(q.isDark(r,c)) g.fillRect(Math.floor((c+m)*un),Math.floor((r+m)*un),Math.ceil(un),Math.ceil(un));
-      $("evLen").textContent=t("ev.len").replace("{n}",u.length).replace("{v}",(n-17)/4) + (u.length>650?" "+t("ev.lenWarn"):"");
+      $("evLen").textContent=/[?&]e=/.test(u)?t("ev.shortOk").replace("{v}",(n-17)/4):t("ev.len").replace("{n}",u.length).replace("{v}",(n-17)/4) + (u.length>650?" "+t("ev.lenWarn"):"");
     }catch(e){ $("evLen").textContent=t("ev.tooLong"); } }
   function vis(){ document.querySelectorAll("#view-ar [data-ev]").forEach(function(el){ el.style.display = el.getAttribute("data-ev").split(" ").indexOf(K)>=0 ? "" : "none"; });
     var rw=(K==="photo"&&F.rm==="none"); ["evRx","evRd","evRu"].forEach(function(id){ var l=$(id).closest("label"); if(l && K==="photo") l.style.display=rw?"none":""; });
     var row=$("evRd").closest(".row2"); if(row) row.style.display=(K==="photo"&&rw)||K==="confetti"||K==="info"||K==="image"?"none":"";
     if(K==="image") srvCheck().then(function(sv){ var m=!sv.blob?"ev.warn.blob":(!sv.ai?"ev.im.noAi":""); $("evImSrv").innerHTML=m?t(m):""; $("evImSrv").style.display=m?"":"none"; upd3d(); }); }
   function update(){ var c=cfg(), u=link(c), pc=c; if(K==="image" && !c.im && IM.local){ pc=Object.assign({},c,{im:IM.local}); }
-    drawQr(u); $("evTry").href=u||"#"; $("evDel").style.display=(K==="image"&&IM.ev)?"":"none";
+    drawQr(u); $("evTry").href=u||"#"; $("evDel").style.display=EV?"":"none";
     var pm=$("evPinMode"); if(pm){ var pv=c.pn||""; pm.textContent=pv?t(pv.indexOf("s:")===0?"ev.pin.server":"ev.pin.local"):""; } clearTimeout(timer); timer=setTimeout(function(){ var f=$("evPrev"); f.src="event.html?pv="+Date.now()+(F.pv==="fx"?"&demo=1":"")+"&lang="+((typeof LANG!=="undefined"&&LANG)||"ko")+"#"+evLink(pc).split("#")[1]; },350); }
   function segWire(id,key){ $(id).addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; Array.prototype.forEach.call(this.children,function(x){x.classList.toggle("on",x===b);}); F[key]=b.dataset.v; vis(); update(); }); }
   function init(){ if(inited) return; inited=true;
@@ -9856,9 +9893,13 @@ var EVB=(function(){
     ["evB","evS","evL","evLt","evRu","evC"].forEach(function(id){ $(id).addEventListener("input",function(){ if(id==="evLt") dirty.lt=true; update(); }); });
     ["evPp1","evPp2","evPp3","evSd","evEd","evPin"].forEach(function(id){ $(id).addEventListener("input",update); });
     function noLinkMsg(){ alert(t(IM.local && IM.srv && !IM.srv.blob ? "ev.alert.blob" : IM.local ? "ev.im.wait" : "ev.im.need")); }
-    $("evToStudio").addEventListener("click",function(){ var u=link(); if(!u){ noLinkMsg(); return; } pushArLinkToStudio(u); });
-    $("evToPoster").addEventListener("click",function(){ var c=cfg(); if(!link(c)){ noLinkMsg(); return; } POSTER.useLink(link(c),{title:c.t,sub:c.s,acc:"#"+c.c,cta:t(K==="photo"?"pst.ctaPhoto":"pst.ctaAR")},c); });
-    $("evQrPng").addEventListener("click",function(){ if(!link()){ noLinkMsg(); return; } download($("evQr").toDataURL("image/png"),"aesthetic-qr-event.png"); if(typeof track==="function") track("event_qr",{k:K}); });
+    $("evToStudio").addEventListener("click",function(){ touched=true; ensureLink().then(function(u){ if(!u){ noLinkMsg(); return; } pushArLinkToStudio(u); }); });
+    $("evToPoster").addEventListener("click",function(){ touched=true; var c=cfg(); ensureLink().then(function(u){ if(!u){ noLinkMsg(); return; } POSTER.useLink(u,{title:c.t,sub:c.s,acc:"#"+c.c,cta:t(K==="photo"?"pst.ctaPhoto":"pst.ctaAR")},c); }); });
+    $("evQrPng").addEventListener("click",function(){ touched=true; ensureLink().then(function(u){ if(!u){ noLinkMsg(); return; } drawQr(u); download($("evQr").toDataURL("image/png"),"aesthetic-qr-event.png"); if(typeof track==="function") track("event_qr",{k:K}); }); });
+    // any real edit in the builder means "this is my event" → it gets saved and a short link
+    ["input","change"].forEach(function(ev){ $("evBuilder").addEventListener(ev,function(){ touched=true; },true); });
+    $("evMine").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; if(b.hasAttribute("data-evnew")) newEvent(); else openEv(b.getAttribute("data-evopen")); });
+    srvCheck().then(function(){ listMine(); update(); });
     fillDefaults(); vis(); update();
   }
   return { onView:function(v){ if(v==="ar") init(); }, onLang:function(){ if(inited){ fillDefaults(); update(); if(IM.local) $("evDropT").textContent=t("ev.dropAgain"); upd3d(); } } };

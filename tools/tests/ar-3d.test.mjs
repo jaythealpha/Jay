@@ -42,5 +42,16 @@ const errs = [];
   check('no qr_code support → jsQR is loaded', await pg.evaluate(() => !!document.getElementById('jsqrJs')));
   await ctx.close(); }
 
+// ---- return visit: camera permission already granted → starts without the tap; builder preview never auto-starts ----
+{ const ctx = await br.newContext({ viewport: { width: 390, height: 844 } }); await ctx.grantPermissions(['camera'], { origin: B });
+  await ctx.route('**/api/ar-asset**', (r) => r.fulfill({ status: 204, body: '' }));
+  await ctx.addInitScript(() => { window.__gum = 0; navigator.mediaDevices.getUserMedia = () => { window.__gum++; const c = document.createElement('canvas'); c.width = 64; c.height = 48; c.getContext('2d').fillRect(0, 0, 64, 48); return Promise.resolve(c.captureStream(5)); }; });
+  const pg = await ctx.newPage(); pg.on('pageerror', (e) => errs.push(e.message));
+  await pg.goto(B + '/event.html?lang=ko#c=' + enc({ k: 'coupon', t: '쿠폰' })); await pg.waitForTimeout(2200);
+  check('granted camera → auto start (no tap)', await pg.evaluate(() => window.__gum > 0 && document.getElementById('cam').classList.contains('on')));
+  check('QR decoder warmed up on the landing', await pg.evaluate(() => !!document.getElementById('jsqrJs')));
+  const pv = await ctx.newPage(); await pv.goto(B + '/event.html?pv=1&lang=ko#c=' + enc({ k: 'coupon', t: '쿠폰' })); await pv.waitForTimeout(2000);
+  check('builder preview does not auto-start the camera', await pv.evaluate(() => window.__gum === 0));
+  await ctx.close(); }
 check('no page errors', !errs.length, errs.join(' | '));
 await br.close(); srv.close(); done();

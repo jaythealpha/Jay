@@ -574,7 +574,7 @@ var scanStart=0;
 function loopScan(tm){ var W=cv.width,H=cv.height, dt=lastTm?Math.min(50,tm-lastTm):16; lastTm=tm;
   if(demoImg) drawDemo(W,H); else drawVideo(W,H,false);
   if(!scanStart) scanStart=tm;
-  if(tm-lastScan>120){ lastScan=tm; scanQR(); }
+  if(tm-lastScan>(BD?60:120)){ lastScan=tm; scanQR(); }   // the native detector is cheap: check twice as often
   if(demoImg && Q){ var bx=Q[0].x, byy=Q[0].y, bw=Q[1].x-Q[0].x; g.fillStyle="#fff"; rr(bx,byy,bw,bw,bw*0.08); g.fill(); g.fillStyle="#141a2e"; for(var qi=0;qi<9;qi++) for(var qj=0;qj<9;qj++){ if(((qi*7+qj*5)%3===0)||(qi<3&&qj<3)||(qi<3&&qj>5)||(qi>5&&qj<3)) g.fillRect(bx+bw*(0.1+qi*0.09),byy+bw*(0.1+qj*0.09),bw*0.08,bw*0.08); } }
   var now=performance.now(), tracked=!!Q && (demoImg || (now-seen)<700);
   if(!tracked && !revealed) searching(tm);
@@ -694,6 +694,15 @@ $("share").addEventListener("click",async function(){ if(!lastBlob) return; trac
        else { $("save").click(); }
        if(C.rm==="share") $("reward").innerHTML=rewardSheet("photo"); }catch(e){} });
 $("again").addEventListener("click",function(){ $("go").click(); });
+// ---------- speed: warm up while the customer reads the landing, and skip the start tap on return visits ----------
+if(!DEMO && !QP.get("pv") && !MISSING){
+  setTimeout(function(){ if(!BD) needJsQR();   // QR decoder ready before the camera opens
+    if(MV.on && C.gl){ var l1=document.createElement("link"); l1.rel="modulepreload"; l1.href="vendor/model-viewer.min.js"; document.head.appendChild(l1);
+      var l2=document.createElement("link"); l2.rel="prefetch"; l2.href=C.gl; l2.as="fetch"; l2.crossOrigin="anonymous"; document.head.appendChild(l2); } },700);
+  // camera already allowed for this site (a second visit, or re-scanning) → start it without the extra tap
+  if(!INAPP && navigator.permissions && navigator.permissions.query) navigator.permissions.query({name:"camera"}).then(function(st){
+    if(st && st.state==="granted") setTimeout(function(){ if($("land").classList.contains("on") && !window.__noAuto){ track("auto"); $("go").click(); } },600); }).catch(function(){});
+}
 }
 </script>
 </body>

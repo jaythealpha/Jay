@@ -68,7 +68,7 @@ async function blobDel(url) {
   return r.ok;
 }
 // funnel events (see docs/ar-concept.md §5). Names are whitelisted so the KV keyspace stays bounded.
-const EV_NAMES = ["land", "inapp", "escape", "cam_start", "cam_ok", "cam_fail", "found", "sheet", "nocam", "shot", "share", "save", "redeem", "place", "link"];
+const EV_NAMES = ["land", "inapp", "escape", "cam_start", "cam_ok", "cam_fail", "found", "sheet", "nocam", "shot", "share", "save", "redeem", "place", "link", "auto"];
 const evDay = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);   // KST date
 async function blobFind(prefix) {
   const token = process.env.BLOB_READ_WRITE_TOKEN;
