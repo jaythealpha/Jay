@@ -410,6 +410,14 @@
   .aq-tpls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:1100px;margin:0 auto 18px}
   .aq-tpls button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;font-family:inherit;transition:.15s}
   .aq-tpls button:hover,.aq-tpls button.on{border-color:var(--txt)} .aq-tpls b{font-size:24px} .aq-tpls span{font-weight:700;font-size:14px} .aq-tpls small{font-size:12px;color:var(--mut);line-height:1.45}
+  .ev-quick{max-width:1100px;margin:0 auto 10px;display:flex;align-items:center;gap:18px;padding:18px 20px;border:1.5px solid var(--txt);border-radius:var(--r);background:var(--card)}
+  .ev-quick-tx{flex:1;min-width:0} .ev-quick-tx b{display:flex;align-items:center;gap:8px;font-size:17px} .ev-quick-tx p{margin:6px 0 8px;color:var(--mut);font-size:14px;line-height:1.55}
+  .ev-quick-c{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--mut);line-height:1.5;cursor:pointer} .ev-quick-c input{margin-top:2px;flex:none}
+  .ev-quick-b{flex:none;padding:14px 24px;font-size:15px;font-weight:700;cursor:pointer;background:var(--acc);color:var(--card);border:0;border-radius:999px} .ev-quick.need .ev-quick-c{color:var(--txt);font-weight:700}
+  .ev-or{max-width:1100px;margin:14px auto 8px;font-size:12px;color:var(--mut)}
+  .ev-more{margin:6px 0 2px;border-top:1px dashed var(--line);padding-top:8px} .ev-more>summary{cursor:pointer;font-size:13px;color:var(--mut);padding:4px 0;list-style:none} .ev-more>summary::-webkit-details-marker{display:none}
+  .ev-more>summary::before{content:"＋ ";} .ev-more[open]>summary::before{content:"－ ";} .ev-more[open]>summary{color:var(--txt);margin-bottom:6px}
+  @media (max-width:640px){ .ev-quick{flex-direction:column;align-items:stretch} .ev-quick-b{text-align:center} }
   .aq-boxes{max-width:1100px;margin:0 auto 18px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
   .aq-bx-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px} .aq-bx-h>b{display:flex;align-items:center;gap:6px;font-size:15px}
   .aq-bx-act{display:flex;gap:8px;flex-wrap:wrap} .aq-bx-act .btn{padding:8px 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
@@ -1399,6 +1407,14 @@
     <div class="ev-why">
       <span data-i18n-html="ev.why1"></span><span data-i18n-html="ev.why2"></span><span data-i18n-html="ev.why3"></span>
     </div>
+    <div class="ev-quick" id="evQuick">
+      <div class="ev-quick-tx"><b><svg class="ic2" aria-hidden="true"><use href="#i-image"/></svg> <span data-i18n="ev.q.t">사진 한 장으로 바로 만들기</span></b>
+        <p data-i18n="ev.q.p">캐릭터·제품 사진을 올리면 배경을 지우고, 고객이 포스터를 비추면 그 위로 튀어나오는 AR QR이 만들어져요.</p>
+        <label class="ev-quick-c"><input type="checkbox" id="evQConsent" /> <span data-i18n="ev.q.c">사람 얼굴이 없는 사진이고, 고객에게 보여주기 위해 공개 저장되는 데 동의해요</span></label>
+        <div class="hint" id="evQStat" aria-live="polite"></div></div>
+      <label class="btn ev-quick-b" id="evQBtn"><input type="file" id="evQFile" accept="image/png,image/jpeg,image/webp" hidden /><span data-i18n="ev.q.b">사진 올리기</span></label>
+    </div>
+    <div class="ev-or" data-i18n="ev.q.or">또는 이벤트 종류를 골라 만들기</div>
     <div class="aq-mine" id="evMine" style="display:none"><div class="lbl" data-i18n="ev.mine">내 이벤트 · 인쇄한 뒤에도 고칠 수 있어요</div><div class="aq-chips" id="evMineList"></div></div>
     <div class="ev-types" id="evTypes">
       <button data-k="photo" class="on"><b><svg class="ic2"><use href="#i-camera"/></svg></b><span data-i18n="ev.k.photo">포토 필터</span><small data-i18n="ev.kd.photo"></small></button>
@@ -1432,10 +1448,12 @@
           <div class="body">
             <label class="fld"><div class="lbl" data-i18n="ev.lbl.brand">매장·브랜드 이름</div><input type="text" id="evB" maxlength="30" /></label>
             <label class="fld"><div class="lbl" data-i18n="ev.lbl.title">이벤트 제목</div><input type="text" id="evT" maxlength="30" /></label>
+<details class="ev-more"><summary data-i18n="ev.more.basic">부제·강조 색·링크 버튼</summary>
             <label class="fld"><div class="lbl" data-i18n="ev.lbl.sub">부제·날짜 (선택)</div><input type="text" id="evS" maxlength="40" /></label>
             <label class="fld"><div class="lbl" data-i18n="ev.lbl.color">강조 색</div><input type="color" id="evC" value="#ff4d8d" /></label>
             <label class="fld"><div class="lbl" data-i18n="ev.lbl.link">연결할 링크 (선택)</div><input type="text" id="evL" maxlength="300" placeholder="https://" /></label>
             <label class="fld"><div class="lbl" data-i18n="ev.lbl.linkText">링크 버튼 문구</div><input type="text" id="evLt" maxlength="20" /></label>
+            </details>
           </div>
         </details>
         <details class="grp" open data-ev="photo">
@@ -1444,6 +1462,7 @@
             <label class="fld"><div class="lbl" data-i18n="ev.lbl.hashtag">해시태그</div><input type="text" id="evH" maxlength="30" /></label>
             <label class="fld"><div class="lbl" data-i18n="ev.lbl.frame">프레임</div>
               <div class="seg seg-wrap" id="evFSeg"><button data-v="polaroid" class="on"><span data-i18n="ev.f.polaroid">폴라로이드</span></button><button data-v="film"><span data-i18n="ev.f.film">필름</span></button><button data-v="neon"><span data-i18n="ev.f.neon">네온</span></button><button data-v="party"><span data-i18n="ev.f.party">파티</span></button><button data-v="wedding"><span data-i18n="ev.f.wedding">웨딩</span></button><button data-v="minimal"><span data-i18n="ev.f.minimal">미니멀</span></button><button data-v="magazine"><span data-i18n="ev.f.magazine">매거진</span></button><button data-v="ticket"><span data-i18n="ev.f.ticket">티켓</span></button><button data-v="christmas"><span data-i18n="ev.f.christmas">크리스마스</span></button><button data-v="retro"><span data-i18n="ev.f.retro">레트로</span></button></div></label>
+<details class="ev-more"><summary data-i18n="ev.more.photo">글꼴·날짜·스티커 꾸미기</summary>
             <label class="fld"><div class="lbl" data-i18n="ev.lbl.font">글꼴</div>
               <div class="seg" id="evFtSeg"><button data-v="" class="on"><span data-i18n="ev.ft.sans">고딕</span></button><button data-v="serif"><span data-i18n="ev.ft.serif">명조</span></button><button data-v="round"><span data-i18n="ev.ft.round">둥근</span></button></div></label>
             <div class="switch" style="margin-top:10px"><div class="lbl" data-i18n="ev.lbl.date" style="margin:0">찍은 날짜 자동 표시</div><label class="toggle"><input type="checkbox" id="evD" /><span></span></label></div>
@@ -1453,6 +1472,7 @@
             <label class="fld"><div class="lbl"><span data-i18n="ev.lbl.ss">스티커 크기</span> <b id="evSsOut">100%</b></div><input type="range" id="evSs" min="60" max="170" step="5" value="100" /></label>
             <label class="fld"><div class="lbl" data-i18n="ev.lbl.face">얼굴 따라다니는 스티커</div>
               <div class="seg seg-wrap" id="evFsSeg"><button data-v="" class="on"><span data-i18n="ev.none">없음</span></button><button data-v="👑">👑</button><button data-v="🐰">🐰</button><button data-v="😎">😎</button><button data-v="🎀">🎀</button><button data-v="🥳">🥳</button></div></label>
+            </details>
           </div>
         </details>
         <details class="grp" open data-ev="photo coupon lucky">
@@ -1472,6 +1492,7 @@
               <label class="fld"><div class="lbl" data-i18n="ev.lbl.until">유효기간 (선택)</div><input type="text" id="evRu" maxlength="16" placeholder="12.31" /></label>
             </div>
             <div class="hint" data-ev="lucky" data-i18n="ev.hint.lucky"></div>
+<details class="ev-more"><summary data-i18n="ev.more.reward">기간·직원 확인 PIN</summary>
             <div class="row2">
               <label class="fld"><div class="lbl" data-i18n="ev.lbl.sd">시작일 (선택)</div><input type="date" id="evSd" /></label>
               <label class="fld"><div class="lbl" data-i18n="ev.lbl.ed">종료일 (선택)</div><input type="date" id="evEd" /></label>
@@ -1480,6 +1501,7 @@
             <div class="hint" data-i18n="ev.hint.pin"></div>
             <div class="hint" id="evPinMode"></div>
             <div class="hint" data-ev="lucky" data-i18n="ev.hint.luckyFair"></div>
+            </details>
           </div>
         </details>
         <details class="grp" open data-ev="scene">
@@ -1507,7 +1529,9 @@
             <div class="switch sm" style="margin:0 0 4px"><div class="lbl" data-i18n="ev.lbl.cut" style="margin:0">배경 지우기 (자동)</div><label class="toggle"><input type="checkbox" id="evCut" checked /><span></span></label></div>
             <label class="fld"><div class="lbl" data-i18n="ev.lbl.ia">움직임</div>
               <div class="seg seg-wrap" id="evIaSeg"><button data-v="rise" class="on">⬆️ <span data-i18n="ev.ia.rise">솟아오르기</span></button><button data-v="float">☁️ <span data-i18n="ev.ia.float">둥실 떠 있기</span></button><button data-v="spin">🔄 <span data-i18n="ev.ia.spin">회전</span></button><button data-v="card">🃏 <span data-i18n="ev.ia.card">입체 카드</span></button></div></label>
+<details class="ev-more"><summary data-i18n="ev.more.image">크기 조절</summary>
             <label class="fld"><div class="lbl"><span data-i18n="ev.lbl.iz">크기</span> <b id="evIzOut">100%</b></div><input type="range" id="evIz" min="60" max="180" step="10" value="100" /></label>
+            </details>
             <div class="fld"><div class="lbl" data-i18n="ev.lbl.3d">3D 모델 (선택)</div>
               <button type="button" class="btn ghost" id="evMk3d" disabled>🧊 <span data-i18n="ev.mk3d">이미지로 3D 모델 만들기</span></button><div class="ev-why3d" id="evWhy3d"></div>
               <div class="switch sm" id="evUse3dWrap" style="display:none;margin-top:10px"><div class="lbl" data-i18n="ev.lbl.use3d" style="margin:0">3D 모델로 보여주기 + 내 공간에 놓기</div><label class="toggle"><input type="checkbox" id="evUse3d" checked /><span></span></label></div>
@@ -1515,7 +1539,7 @@
             <div class="hint" data-i18n="ev.hint.image"></div>
           </div>
         </details>
-        <details class="grp" open data-ev="coupon lucky confetti">
+        <details class="grp" data-ev="coupon lucky confetti">
           <summary><span data-i18n="ev.grp.fx">효과 꾸미기</span></summary>
           <div class="body">
             <label class="fld"><div class="lbl" data-i18n="ev.lbl.pk">터지는 모양</div>
@@ -1874,7 +1898,7 @@
     <div class="foot-by"><span data-i18n="foot.by">만든 사람</span> <a href="https://jaythealpha.com" target="_blank" rel="noopener" translate="no">jaythealpha</a> · <span data-i18n="foot.collab">문의·협업</span> <a href="mailto:jay@jaythealpha.com" translate="no">jay@jaythealpha.com</a></div>
     <div style="margin-top:10px">Aesthetic QR Studio · <span data-i18n="foot.tag">아름답고 스캔되는 QR을 만드는 스튜디오 · QR 생성·디자인은 브라우저에서 처리 (AI 기능만 서버 전송·저장 안 함)</span></div>
     <div style="margin-top:6px" data-i18n="foot.tm">QR Code는 DENSO WAVE의 등록상표입니다 · 인코더: qrcode-generator (MIT, © Kazuhiko Arase)</div>
-    <div style="margin-top:6px">© 2026 Aesthetic QR Studio · <span data-i18n="foot.build">빌드</span> <b id="verTag">2026.12.15-a</b></div>
+    <div style="margin-top:6px">© 2026 Aesthetic QR Studio · <span data-i18n="foot.build">빌드</span> <b id="verTag">2026.12.16-a</b></div>
   </footer>
 </div>
 
@@ -8198,7 +8222,7 @@ var I18N = {
   "ev.grp.info":{ko:"카드 내용",en:"Card content",ja:"カード内容",zh:"卡片内容"},
   "ev.lbl.cardTitle":{ko:"카드 제목",en:"Card title",ja:"カードのタイトル",zh:"卡片标题"},
   "ev.lbl.line":{ko:"내용 (최대 3줄)",en:"Lines (up to 3)",ja:"内容（最大3行）",zh:"内容（最多3行）"},
-  "ev.hint.privacy":{ko:"이벤트 설정은 QR 링크 안에 담겨요 — 회원가입·서버 없이 바로 쓸 수 있고, 고객 사진은 고객 휴대폰 밖으로 나가지 않아요.",en:"The event settings live inside the QR link — no sign-up or server, and customers' photos never leave their phones.",ja:"イベント設定はQRリンクの中に入っています。会員登録やサーバーは不要で、お客様の写真はスマホの外に出ません。",zh:"活动设置保存在二维码链接中——无需注册或服务器，顾客照片不会离开其手机。"},
+  "ev.hint.privacy":{ko:"이벤트 설정은 짧은 링크로 저장돼 인쇄한 뒤에도 고칠 수 있어요(서버를 못 쓰면 QR 링크 안에 담겨요). 회원가입은 필요 없고, 고객 사진은 고객 휴대폰 밖으로 나가지 않아요.",en:"Event settings are saved behind a short link, so you can edit them after printing (without a server they live inside the QR link). No sign-up, and customers' photos never leave their phones.",ja:"イベント設定は短いリンクで保存され、印刷後も修正できます（サーバーが使えない場合はQRリンク内に入ります）。会員登録は不要で、お客さまの写真はスマホの外に出ません。",zh:"活动设置以短链接保存，打印后仍可修改（无法使用服务器时会存放在二维码链接中）。无需注册，顾客的照片不会离开他们的手机。"},
   "ev.lab":{ko:"실험실 · 3D 큐브, 얼굴 스티커, 이미지 마커 (베타)",en:"Lab · 3D cube, face stickers, image markers (beta)",ja:"ラボ・3Dキューブ、顔スタンプ、画像マーカー（ベータ）",zh:"实验室 · 3D 立方体、人脸贴纸、图片标记（测试版）"},
   "ev.len":{ko:"링크 길이 {n}자 · QR 버전 {v}",en:"Link {n} chars · QR version {v}",ja:"リンク{n}文字・QRバージョン{v}",zh:"链接 {n} 字符 · 二维码版本 {v}"},
   "ev.lenWarn":{ko:"— 문구가 길어 QR이 촘촘해요. 인쇄 시 3cm 이상 권장.",en:"— long text makes a dense QR; print it at least 3 cm wide.",ja:"— 文言が長くQRが細かくなっています。印刷は3cm以上を推奨。",zh:"——文字较长，二维码较密，印刷建议至少 3 厘米。"},
@@ -8480,6 +8504,16 @@ var I18N = {
   "ev.shortOk":{ko:"짧은 링크 · QR 버전 {v} (멀리서도 잘 찍혀요) · 인쇄한 뒤에도 내용을 고칠 수 있어요",en:"Short link · QR version {v} (scans from afar) · you can edit it after printing",ja:"短いリンク・QRバージョン{v}（遠くからも読み取りやすい）・印刷後も修正可",zh:"短链接 · 二维码版本 {v}（远距离也易扫）· 打印后仍可修改"},
   "ev.pinKeep":{ko:"기존 PIN 유지 (바꾸려면 입력)",en:"Keeping the current PIN (type to change)",ja:"現在のPINを維持（変更する場合は入力）",zh:"保留现有 PIN（输入以更改）"},
   "ev.st.auto":{ko:"카메라 자동 시작(재방문)",en:"Camera auto-started (return visit)",ja:"カメラ自動起動（再訪問）",zh:"相机自动启动（再次访问）"},
+  "ev.q.t":{ko:"사진 한 장으로 바로 만들기",en:"Make it from one photo",ja:"写真1枚ですぐ作る",zh:"一张照片立即制作"},
+  "ev.q.p":{ko:"캐릭터·제품 사진을 올리면 배경을 지우고, 고객이 포스터를 비추면 그 위로 튀어나오는 AR QR이 만들어져요.",en:"Upload a character or product photo: we remove the background and make an AR QR that pops out of your poster when customers point their camera at it.",ja:"キャラクターや商品の写真をアップロードすると背景を消し、お客さまがポスターを映すと飛び出すAR QRができます。",zh:"上传角色或产品照片，自动去除背景，顾客对准海报时就会弹出 AR 效果的二维码。"},
+  "ev.q.c":{ko:"사람 얼굴이 없는 사진이고, 고객에게 보여주기 위해 공개 저장되는 데 동의해요",en:"This photo has no people's faces, and I agree it is stored publicly to show customers",ja:"人の顔が写っていない写真で、お客さまに見せるため公開保存されることに同意します",zh:"照片中没有人脸，并同意为展示给顾客而公开保存"},
+  "ev.q.b":{ko:"사진 올리기",en:"Upload a photo",ja:"写真をアップロード",zh:"上传照片"},
+  "ev.q.need":{ko:"먼저 위의 동의에 체크해 주세요",en:"Please tick the agreement first",ja:"先に同意にチェックしてください",zh:"请先勾选同意"},
+  "ev.q.or":{ko:"또는 이벤트 종류를 골라 만들기",en:"Or choose an event type",ja:"またはイベントの種類を選んで作る",zh:"或选择活动类型制作"},
+  "ev.more.basic":{ko:"부제·강조 색·링크 버튼",en:"Subtitle, accent colour, link button",ja:"サブタイトル・強調色・リンクボタン",zh:"副标题、强调色、链接按钮"},
+  "ev.more.photo":{ko:"글꼴·날짜·스티커 꾸미기",en:"Font, date and stickers",ja:"フォント・日付・ステッカー",zh:"字体、日期、贴纸"},
+  "ev.more.reward":{ko:"기간·직원 확인 PIN",en:"Dates and staff PIN",ja:"期間・スタッフ確認PIN",zh:"日期和店员 PIN"},
+  "ev.more.image":{ko:"크기 조절",en:"Size",ja:"サイズ調整",zh:"调整大小"},
   "foot.contact":{ko:"문의",en:"Contact",zh:"联系",ja:"お問い合わせ"},
   "foot.motion":{ko:"모션 QR 실험실",en:"Motion QR Lab",zh:"动态二维码实验室",ja:"モーションQRラボ"},
   "foot.tag":{ko:"아름답고 스캔되는 QR을 만드는 스튜디오 · QR 생성·디자인은 브라우저에서 처리 (AI 기능만 서버 전송·저장 안 함)",en:"A studio for beautiful, scannable QR codes · QR building & design run in your browser (only AI features send to a server, and aren't stored)",zh:"打造美观且可扫描二维码的工作室 · 二维码生成与设计在浏览器中处理（仅 AI 功能会发送到服务器，且不存储）",ja:"美しくスキャン可能なQRを作るスタジオ · QR生成・デザインはブラウザで処理（AI機能のみサーバー送信・保存なし）"},
@@ -9732,7 +9766,7 @@ var EVB=(function(){
     }).catch(function(e){ if(Date.now()-t0>maxMs) rej(e); else setTimeout(tick,3000); }); })(); }); }
   function srvCheck(){ if(IM.srv) return Promise.resolve(IM.srv); if(!API) return Promise.resolve(IM.srv={blob:false,ai:false});
     return fetch(API+"?status=1").then(function(r){ return r.json(); }).then(function(d){ return IM.srv={blob:!!d.blob,ai:!!d.ai}; }).catch(function(){ return IM.srv={blob:false,ai:false}; }); }
-  function imStat(k){ $("evImStat").textContent=k?t(k):""; }
+  function imStat(k){ $("evImStat").textContent=k?t(k):""; var q=$("evQStat"); if(q && K==="image") q.textContent=k?t(k):""; }
   function imUrl(){ return ($("evCut").checked && IM.cut) || IM.orig || ""; }
   function upd3d(){ $("evMk3d").disabled=!(IM.orig && IM.srv && IM.srv.ai) || !!IM.mk; $("evUse3dWrap").style.display=IM.gl?"":"none";
     var why=IM.mk?"":(!IM.srv||!IM.srv.blob)?"ev.why.blob":!IM.srv.ai?"ev.im.noAi":!IM.local?"ev.im.need":!IM.orig?"ev.im.up":""; $("evWhy3d").textContent=why?"ⓘ "+t(why):""; }
@@ -9838,7 +9872,21 @@ var EVB=(function(){
     if(c.im){ $("evImThumb").src=c.im; $("evImThumb").style.display=""; $("evDropT").textContent=t("ev.dropAgain"); } else $("evImThumb").style.display="none";
     LOADED_PN=c.pn||""; $("evPin").placeholder=LOADED_PN?t("ev.pinKeep"):"1234";
     Object.keys(IDS).forEach(function(f){ dirty[f]=true; }); dirty.lt=true;
+    openFilled();
     EV=ev; touched=false; IM.short={key:JSON.stringify(cfg()),url:MAP_SITE+"/event.html?e="+ev.id}; listMine(); vis(); update(); }
+  // folded "more" sections open by themselves when they hold something the organiser set
+  function openFilled(){ document.querySelectorAll("#evBuilder .ev-more").forEach(function(d){ var has=false;
+    d.querySelectorAll("input[type=text],input[type=date]").forEach(function(i){ if(i.value.trim()) has=true; });
+    if((d.querySelector("#evC") && $("evC").value.toLowerCase()!=="#ff4d8d") || (d.querySelector("#evD") && $("evD").checked) || (d.querySelector("#evSs") && +$("evSs").value!==100) || (d.querySelector("#evIz") && +$("evIz").value!==100) || (d.querySelector("#evPin") && LOADED_PN)) has=true;
+    if(has) d.open=true; }); }
+  // "one photo" quick start: consent → pick a photo → image AR with background removal, QR on the way
+  function quickWire(){ var qc=$("evQConsent"), c2=$("evConsent");
+    qc.addEventListener("change",function(){ c2.checked=qc.checked; $("evQuick").classList.remove("need"); if(qc.checked) c2.dispatchEvent(new Event("change")); });
+    c2.addEventListener("change",function(){ qc.checked=c2.checked; });
+    $("evQBtn").addEventListener("click",function(e){ if(e.target.id==="evQFile") return; if(!qc.checked){ e.preventDefault(); $("evQuick").classList.add("need"); $("evQStat").textContent=t("ev.q.need"); qc.focus(); } });
+    $("evQFile").addEventListener("change",function(){ var f=this.files&&this.files[0]; this.value=""; if(!f) return; touched=true;
+      if(K!=="image") $("evTypes").querySelector('[data-k="image"]').click();
+      onFile(f); setTimeout(function(){ $("evBuilder").scrollIntoView({behavior:"smooth",block:"start"}); },250); }); }
   function openEv(id){ var m=mineList().filter(function(x){ return x.id===id; })[0]; if(!m) return;
     fetch(API+"?e="+encodeURIComponent(id)).then(function(r){ if(!r.ok) throw r; return r.json(); }).then(function(c){ applyCfg(c,{id:m.id,key:m.key}); toast(t("ev.opened")); })
       .catch(function(e){ if(e && e.status===404){ try{ localStorage.setItem("ev_mine",JSON.stringify(mineList().filter(function(x){ return x.id!==id; }))); }catch(_){} listMine(); } toast(t("ev.st.err")); }); }
@@ -9899,7 +9947,7 @@ var EVB=(function(){
     // any real edit in the builder means "this is my event" → it gets saved and a short link
     ["input","change"].forEach(function(ev){ $("evBuilder").addEventListener(ev,function(){ touched=true; },true); });
     $("evMine").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; if(b.hasAttribute("data-evnew")) newEvent(); else openEv(b.getAttribute("data-evopen")); });
-    srvCheck().then(function(){ listMine(); update(); });
+    srvCheck().then(function(){ listMine(); update(); }); quickWire();
     fillDefaults(); vis(); update();
   }
   return { onView:function(v){ if(v==="ar") init(); }, onLang:function(){ if(inited){ fillDefaults(); update(); if(IM.local) $("evDropT").textContent=t("ev.dropAgain"); upd3d(); } } };

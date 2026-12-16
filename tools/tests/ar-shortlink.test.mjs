@@ -21,7 +21,9 @@ const pg = await ctx.newPage(); watch(pg);
 await pg.goto(B + '/qr-studio.html?lang=ko#ar'); await pg.waitForTimeout(1500);
 check('just looking does not save anything', saves === 0 && /#c=/.test(await pg.getAttribute('#evTry', 'href')));
 const fullLen = await pg.textContent('#evLen');
-await pg.click('#evTypes [data-k="coupon"]'); await pg.fill('#evT', '가을 쿠폰'); await pg.fill('#evPin', '2580'); await pg.waitForTimeout(2500);
+await pg.click('#evTypes [data-k="coupon"]'); await pg.fill('#evT', '가을 쿠폰');
+check('optional dates/PIN are folded at first', !(await pg.isVisible('#evPin')));
+await pg.click('#evPin >> xpath=ancestor::details[1]/summary'); await pg.fill('#evPin', '2580'); await pg.waitForTimeout(2500);
 const href = await pg.getAttribute('#evTry', 'href'); const id = (/[?&]e=([a-z0-9]+)/.exec(href) || [])[1];
 check('first edit → short link', !!id, href);
 const v = +((/QR 버전 (\d+)/.exec(await pg.textContent('#evLen')) || [])[1] || 99), v0 = +((/QR 버전 (\d+)/.exec(fullLen) || [])[1] || 0);
@@ -41,6 +43,7 @@ check('"my events" shows the saved event', await pg.isVisible('#evMine') && (awa
 await pg.click(`#evMineList [data-evopen="${id}"]`); await pg.waitForTimeout(1200);
 check('reopen restores type and fields', (await pg.inputValue('#evT')) === '가을 쿠폰' && (await pg.inputValue('#evRx')) === '아메리카노 1잔' && await pg.$eval('#evTypes [data-k="coupon"]', (b) => b.classList.contains('on')));
 check('reopened event keeps the short link, no new save yet', (await pg.getAttribute('#evTry', 'href')).endsWith('e=' + id));
+check('folded section with a kept PIN opens by itself', await pg.isVisible('#evPin'));
 check('PIN field says the current PIN is kept', /유지/.test(await pg.getAttribute('#evPin', 'placeholder')));
 await pg.fill('#evT', '겨울 쿠폰'); await pg.waitForTimeout(2200);
 await cp.goto(B + '/event.html?e=' + id + '&lang=ko&r=1'); await cp.waitForTimeout(900);

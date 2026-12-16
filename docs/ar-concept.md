@@ -36,6 +36,7 @@
 | 이미지 → 3D(GLB) → QR 위 회전 + "내 공간에 놓기"(WebXR / Scene Viewer / Quick Look). model-viewer **4.4.0**: iOS Chrome·Edge·Firefox·Google 앱에서도 Quick Look, `tone-mapping="aces"`(3.x 색감 유지), AR 시트는 `auto-rotate` 없음(iOS USDZ 방향 문제 회피)·`ar-usdz-max-texture-size="1024"` | ✅ 2026-12-09 | `MV`, `mvLoad()`, `mvSheet()`, `sheetHTML()`; `vendor/model-viewer.min.js` |
 | **모든 유형** 짧은 링크 `/event.html?e=<id>` — 빌더에서 처음 고치는 순간 저장(둘러보기만 하면 저장 안 함), 출력 버튼은 저장 후 생성, 주인 키로 같은 ID 갱신·삭제. QR 버전 11 → 4. 서버 없으면 `#c=` 전체 링크 | ✅ 2026-12-15 | 빌더 `saveNow()`, `link()`, `ensureLink()`; `api/ar-asset.js` `op:"save"` / `evdel` / `?e=` |
 | 내 이벤트 목록(`localStorage.ev_mine`) → 다시 열어 편집(`applyCfg()`, 봉인 PIN 유지), 새 이벤트 | ✅ 2026-12-15 | 빌더 `#evMine`, `openEv()` |
+| 빌더 진입·입력 정리: 맨 위 "사진 한 장으로 바로 만들기"(동의 → 사진 → 이미지 AR·배경 제거·짧은 링크), 선택 입력(부제·색·링크 / 글꼴·스티커 / 기간·PIN / 크기)은 "＋" 접기로, 값이 있으면 자동으로 펼침. 효과 꾸미기 그룹은 기본 접힘 | ✅ 2026-12-16 | `#evQuick`, `quickWire()`, `.ev-more`, `openFilled()` |
 | 고객 속도: 카메라 권한이 이미 있으면 자동 시작(인앱·미리보기 제외, 퍼널 `auto`), 첫 화면에서 인식기·3D 미리 받기, 내장 인식기 60ms 주기 | ✅ 2026-12-15 | `event.html` 하단 |
 | 직원 PIN 서버 봉인(HMAC), 남용 방지(IP별 한도·외부 Origin 차단), 원본 48시간 자동 삭제 | ✅ 2026-12-08 | `api/ar-asset.js`, `api/_guard.js` |
 | **1단계(진입 안정화)** — 인앱 브라우저 탈출, 카메라 타임아웃·검은 화면 감지, 실패 대체 경로, 보상 분리, 퍼널 계측, 업로드 동의, 원본 자동 삭제, 참여 통계 패널 | ✅ 2026-11-02 | §5, §6 |
