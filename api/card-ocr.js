@@ -135,6 +135,9 @@ async function readGemini(img) {
 }
 
 export default async function handler(req, res) {
+  if (req.method === "GET" && req.query && req.query.status) {   // lets the studio hide the button when no provider is set
+    res.status(200).json({ ok: !!(process.env.OPENAI_API_KEY || process.env.ANTHROPIC_API_KEY || process.env.GEMINI_API_KEY) }); return;
+  }
   if (req.method !== "POST") { res.status(405).json({ error: "method" }); return; }
 
   // pick a configured provider; none → graceful no-op so the app still ships

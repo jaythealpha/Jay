@@ -52,5 +52,12 @@
       "path": "/api/ar-asset?cron=clean",
       "schedule": "17 3 * * *"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/yogibo-:rest*",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }

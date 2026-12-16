@@ -947,7 +947,7 @@
           </div>
         </details>
 
-        <details class="grp" id="grpAI" open>
+        <details class="grp" id="grpAI" open style="display:none">
           <summary><svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 5.8L20 10l-5.6 2.2L12 18l-2.4-5.8L4 10l5.6-2.2L12 2z" fill="currentColor"/><circle cx="19" cy="17" r="2.4" fill="currentColor"/><circle cx="5.5" cy="18.5" r="1.6" fill="currentColor"/></svg><span data-i18n="grp.ai">AI 아트 QR</span><span style="margin-left:8px;font-size:10px;font-weight:600;color:var(--on-acc);background:var(--acc);padding:2px 8px;border-radius:9999px" data-i18n="badge.aiServer">서버 생성 · 최고 품질</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2"/></svg></summary>
           <div class="body">
             <label class="fld">
@@ -1306,7 +1306,7 @@
             <div id="cardPhotoThumbs" class="logo-examples" style="grid-template-columns:repeat(2,1fr);margin-top:10px"></div>
             <div class="row2" style="margin-top:10px">
               <button class="btn sec" id="cardOcr" type="button" style="flex:1" data-i18n="card.ocr">📷 자동 인식 (무료)</button>
-              <button class="btn sec" id="cardOcrAi" type="button" style="flex:1" data-i18n="card.ocrAi">✨ 고정밀 (AI)</button>
+              <button class="btn sec" id="cardOcrAi" type="button" style="flex:1;display:none" data-i18n="card.ocrAi">✨ 고정밀 (AI)</button>
             </div>
             <div class="hint" id="cardOcrStatus" data-i18n-html="card.ocrHint">사진을 올린 뒤 <b>자동 인식</b>을 누르면 브라우저에서 글자를 읽어 아래 항목을 채웁니다(무료·기기 내 처리). 정확도가 필요하면 <b>고정밀(AI)</b>을 쓰세요. 인식 후 언제든 직접 수정 가능합니다.</div>
           </div>
@@ -1549,13 +1549,6 @@
             <label class="fld" data-ev="coupon"><div class="lbl" data-i18n="ev.lbl.ic">카드 아이콘 (이모지)</div><input type="text" id="evIc" maxlength="4" placeholder="🎁" /></label>
             <label class="fld"><div class="lbl" data-i18n="ev.lbl.font">글꼴</div>
               <div class="seg" id="evFt2Seg"><button data-v="" class="on"><span data-i18n="ev.ft.sans">고딕</span></button><button data-v="serif"><span data-i18n="ev.ft.serif">명조</span></button><button data-v="round"><span data-i18n="ev.ft.round">둥근</span></button></div></label>
-          </div>
-        </details>
-        <details class="grp" open data-ev="info">
-          <summary><span data-i18n="ev.grp.info">카드 내용</span></summary>
-          <div class="body">
-            <label class="fld"><div class="lbl" data-i18n="ev.lbl.cardTitle">카드 제목</div><input type="text" id="evIt" maxlength="24" /></label>
-            <label class="fld"><div class="lbl" data-i18n="ev.lbl.line">내용 (최대 3줄)</div><input type="text" id="evI1" maxlength="34" /><input type="text" id="evI2" maxlength="34" style="margin-top:6px" /><input type="text" id="evI3" maxlength="34" style="margin-top:6px" /></label>
           </div>
         </details>
         <div class="hint" data-i18n="ev.hint.privacy"></div>
@@ -1898,7 +1891,7 @@
     <div class="foot-by"><span data-i18n="foot.by">만든 사람</span> <a href="https://jaythealpha.com" target="_blank" rel="noopener" translate="no">jaythealpha</a> · <span data-i18n="foot.collab">문의·협업</span> <a href="mailto:jay@jaythealpha.com" translate="no">jay@jaythealpha.com</a></div>
     <div style="margin-top:10px">Aesthetic QR Studio · <span data-i18n="foot.tag">아름답고 스캔되는 QR을 만드는 스튜디오 · QR 생성·디자인은 브라우저에서 처리 (AI 기능만 서버 전송·저장 안 함)</span></div>
     <div style="margin-top:6px" data-i18n="foot.tm">QR Code는 DENSO WAVE의 등록상표입니다 · 인코더: qrcode-generator (MIT, © Kazuhiko Arase)</div>
-    <div style="margin-top:6px">© 2026 Aesthetic QR Studio · <span data-i18n="foot.build">빌드</span> <b id="verTag">2026.12.16-a</b></div>
+    <div style="margin-top:6px">© 2026 Aesthetic QR Studio · <span data-i18n="foot.build">빌드</span> <b id="verTag">2026.12.16-b</b></div>
   </footer>
 </div>
 
@@ -6435,8 +6428,6 @@ function gotoView(v, opt){
   if(typeof POSTER!=="undefined") POSTER.onView(v);
   if(typeof EVB!=="undefined") EVB.onView(v);
   if(typeof AQB!=="undefined") AQB.onView(v);
-  if(v==="gallery"){ if(typeof curCat!=="undefined" && curCat==="animation" && typeof startGalAnim==="function") startGalAnim(); }
-  else if(typeof stopGalAnim==="function") stopGalAnim();
   if(!opt.noHistory && (prev!==v || (location.hash.slice(1)||"gallery")!==v)){
     try{ history.pushState({view:v},"",(v==="gallery"?location.pathname+location.search:"#"+v)); }catch(e){}
   }
@@ -6506,6 +6497,8 @@ try{ if(!localStorage.getItem(OBKEY)) setTimeout(showOnboard, 600); }catch(e){}
 //      already runs server-side and can require a valid license there for real enforcement.
 var PRO = {
   active:false,
+  sales:false,         // false until a payment provider is connected: Pro features are free for everyone and
+                       // the Pro / AI-credit purchase UI is hidden (nobody could buy, so nothing is held back)
   price:"₩9,900",      // one-time launch price — set to match your MoR product price
   priceAnchor:"₩14,900", // struck-through "정가" anchor (empty string hides it)
   checkoutUrl:"",      // MoR checkout link (empty → "구매 준비 중" toast) — paste your Polar/LS checkout URL
@@ -6519,8 +6512,8 @@ var PRO = {
 var PROKEY="aqr_pro_license_v1";
 var AICREDITKEY="aqr_ai_credits_v1";   // locally cached purchased-credit balance (server is source of truth)
 var AITRIALKEY="aqr_ai_trials_v1";
-function isPro(){ return !!PRO.active; }
-function proGated(f){ return !!PRO.gate[f] && !PRO.active; }
+function isPro(){ return !!PRO.active || !PRO.sales; }
+function proGated(f){ return !!PRO.gate[f] && !isPro(); }
 // ---- AI-art free-trial counter (per browser, localStorage) ----
 // ---- AI = separate credit model (free trials + purchased credit packs). Decoupled from Pro. ----
 function aiTrialsUsed(){ try{ return Math.max(0, parseInt(localStorage.getItem(AITRIALKEY)||"0",10)||0); }catch(e){ return 0; } }
@@ -6536,6 +6529,7 @@ function aiBumpTrial(){ // consume one credit: free first, then purchased
   refreshAiTrialUI();
 }
 function openAiPack(reason){ // AI credits exhausted → route to the credit-pack purchase
+  if(!PRO.sales){ toast(t("ai.creditsOut")||""); return; }
   if(PRO.aiPackUrl){ track("ai_pack_click",{}); window.open(PRO.aiPackUrl,"_blank","noopener"); }
   else { toast(t("ai.packSoon")||"AI 크레딧 팩 준비 중입니다"); }
 }
@@ -6548,9 +6542,13 @@ function refreshAiTrialUI(){
     el.innerHTML=msg; el.style.color=(free>0?"var(--mut)":"var(--txt)");
   } else { el.innerHTML = t("ai.creditsOut")||"AI 크레딧 소진 — 크레딧 팩을 구매하세요"; el.style.color="var(--txt)"; }
 }
+// AI art needs a usage store (KV) and card AI reading needs a vision key: show them only when the server has them
+(function srvFeatures(){ if(!/^https?:/.test(location.protocol)) return;
+  fetch("/api/ar-asset?status=1").then(function(r){ return r.json(); }).then(function(d){ var g=document.getElementById("grpAI"); if(g && d && d.kv && d.ai) g.style.display=""; }).catch(function(){});
+  fetch("/api/card-ocr?status=1").then(function(r){ return r.json(); }).then(function(d){ var b=document.getElementById("cardOcrAi"); if(b && d && d.ok) b.style.display=""; }).catch(function(){}); })();
 function refreshProUI(){
-  var eo=document.querySelector(".export-opts"); if(eo) eo.classList.toggle("free", !PRO.active);
-  var pb=$("proBtn"); if(pb){ pb.classList.toggle("on", PRO.active); pb.querySelector("span").textContent = PRO.active ? t("pro.badgeOn") : t("pro.badge"); }
+  var eo=document.querySelector(".export-opts"); if(eo) eo.classList.toggle("free", !isPro());
+  var pb=$("proBtn"); if(pb){ pb.style.display=PRO.sales?"":"none"; pb.classList.toggle("on", PRO.active); pb.querySelector("span").textContent = PRO.active ? t("pro.badgeOn") : t("pro.badge"); }
   var pp=$("proPrice"); if(pp) pp.textContent=PRO.price;
   var pa=$("proAnchor"); if(pa){ pa.textContent=PRO.priceAnchor||""; pa.style.display=PRO.priceAnchor?"":"none"; }
   refreshAiTrialUI();
@@ -6577,7 +6575,7 @@ function loadPro(){
   if(!k) return;
   validateLicense(k, function(ok){ if(ok){ PRO.active=true; refreshProUI(); } else { try{ localStorage.removeItem(PROKEY); }catch(e){} } });
 }
-function openPro(feature, reason){ var m=$("proMsg"); if(m){ m.textContent=reason||""; m.className="pro-msg"; } $("proMask").classList.add("show"); track("pro_view",{feature:feature||""}); }
+function openPro(feature, reason){ if(!PRO.sales) return; var m=$("proMsg"); if(m){ m.textContent=reason||""; m.className="pro-msg"; } $("proMask").classList.add("show"); track("pro_view",{feature:feature||""}); }
 function closePro(){ $("proMask").classList.remove("show"); }
 $("proBtn").addEventListener("click",function(){ if(PRO.active){ toast(t("pro.thanks")); } else openPro(); });
 $("proClose").addEventListener("click",closePro);
@@ -7281,21 +7279,8 @@ var GAL_TR = {
   '라임 네온':{en:'Lime Neon',zh:'青柠霓虹',ja:'ライムネオン'},
   '골드 럭스':{en:'Gold Lux',zh:'金色奢华',ja:'ゴールドラックス'},
   '모노 잉크':{en:'Mono Ink',zh:'单色墨',ja:'モノインク'},
-  '네온 시티':{en:'Neon City',zh:'霓虹城市',ja:'ネオンシティ'},
-  '우키요에':{en:'Ukiyo-e',zh:'浮世绘',ja:'浮世絵'},
-  '팝아트':{en:'Pop Art',zh:'波普艺术',ja:'ポップアート'},
-  '수묵화':{en:'Ink Wash',zh:'水墨画',ja:'水墨画'},
-  '고대 벽화':{en:'Ancient Mural',zh:'古代壁画',ja:'古代壁画'},
   '판타지 도어':{en:'Fantasy Door',zh:'奇幻之门',ja:'ファンタジードア'},
-  '아르누보':{en:'Art Nouveau',zh:'新艺术',ja:'アールヌーヴォー'},
-  '베이퍼웨이브':{en:'Vaporwave',zh:'蒸汽波',ja:'ヴェイパーウェイヴ'},
-  '바로크':{en:'Baroque',zh:'巴洛克',ja:'バロック'},
-  '목판화':{en:'Woodblock',zh:'木版画',ja:'木版画'},
   '티 레이크':{en:'Tea Lake',zh:'茶湖',ja:'ティーレイク'},
-  '퀼트 풍경':{en:'Quilt Scene',zh:'拼布风景',ja:'キルト風景'},
-  '우주 정원':{en:'Cosmic Garden',zh:'宇宙花园',ja:'宇宙庭園'},
-  '마법의 숲':{en:'Magic Forest',zh:'魔法森林',ja:'魔法の森'},
-  '크리스탈':{en:'Crystal',zh:'水晶',ja:'クリスタル'},
   '소화기':{en:'Fire Extinguisher',zh:'灭火器',ja:'消火器'},
   '응급·병원':{en:'ER / Hospital',zh:'急救/医院',ja:'救急・病院'},
   '와이파이':{en:'Wi-Fi',zh:'Wi-Fi',ja:'Wi-Fi'},
@@ -7700,25 +7685,7 @@ var CATS = {
     {name:"골드 럭스",tag:"프리미엄",s:{fill:"linear",fg1:"#b8860b",fg2:"#ffd76a",angle:60,dot:"classy",eye:"leaf",bg:"#0b0d12"}},
     {name:"모노 잉크",tag:"클래식",s:{fill:"solid",fg1:"#111111",bg:"#ffffff",dot:"square",eye:"square"}}
   ],
-  animation:[
-    // art-mode motion is the image's own slow zoom/pan (animKind only drives the solid/gradient sheen),
-    // so tags describe the artwork, not a motion type.
-    {name:"네온 시티",tag:"사이버펑크 · 네온 거리",s:{artUrl:"assets/anim-1.webp",anim:true,animKind:"sweep",fg1:"#0b1e3a",dot:"dots",eye:"rounded",artVisibility:62}},
-    {name:"우키요에",tag:"일본 판화 · 큰 파도",s:{artUrl:"assets/anim-2.webp",anim:true,animKind:"shine",fg1:"#1a2a52",dot:"dots",eye:"square",artVisibility:54}},
-    {name:"팝아트",tag:"코믹 · 하프톤",s:{artUrl:"assets/anim-3.webp",anim:true,animKind:"rotate",fg1:"#111318",dot:"dots",eye:"rounded",artVisibility:46}},
-    {name:"수묵화",tag:"동양화 · 산수",s:{artUrl:"assets/anim-4.webp",anim:true,animKind:"pulse",fg1:"#3a4653",dot:"dots",eye:"circle",artVisibility:66}},
-    {name:"고대 벽화",tag:"벽화 · 불사조",s:{artUrl:"assets/anim-5.webp",anim:true,animKind:"shine",fg1:"#6b3d12",dot:"dots",eye:"square",artVisibility:60}},
-    {name:"구름 위의 문",tag:"애니풍 · 판타지",s:{artUrl:"assets/anim-6.webp",anim:true,animKind:"sweep",fg1:"#3a2a6b",dot:"dots",eye:"rounded",artVisibility:54}},
-    {name:"아르누보",tag:"장식 미술 · 여신",s:{artUrl:"assets/anim-7.webp",anim:true,animKind:"pulse",fg1:"#1a3a2e",dot:"dots",eye:"leaf",artVisibility:52}},
-    {name:"베이퍼웨이브",tag:"신스웨이브 · 레트로",s:{artUrl:"assets/anim-8.webp",anim:true,animKind:"rotate",fg1:"#2a1050",dot:"dots",eye:"rounded",artVisibility:58}},
-    {name:"바로크",tag:"고전 회화 · 천사",s:{artUrl:"assets/anim-9.webp",anim:true,animKind:"shine",fg1:"#3a2410",dot:"dots",eye:"square",artVisibility:50}},
-    {name:"목판화",tag:"흑백 판화 · 고딕",s:{artUrl:"assets/anim-10.webp",anim:true,animKind:"pulse",fg1:"#111111",dot:"dots",eye:"square",artVisibility:40}},
-    {name:"디저트 시티",tag:"디저트 · 티타임",s:{artUrl:"assets/anim-13.webp",anim:true,animKind:"sweep",fg1:"#7a4a12",dot:"dots",eye:"circle",artVisibility:56}},
-    {name:"퀼트 풍경",tag:"자수 공예 · 패브릭",s:{artUrl:"assets/anim-14.webp",anim:true,animKind:"pulse",fg1:"#2a4a6b",dot:"dots",eye:"rounded",artVisibility:58}},
-    {name:"우주 정원",tag:"SF 판타지 · 온실",s:{artUrl:"assets/anim-15.webp",anim:true,animKind:"rotate",fg1:"#1a2a4a",dot:"dots",eye:"circle",artVisibility:52}},
-    {name:"마법의 숲",tag:"플로럴 · 향수 광고",s:{artUrl:"assets/anim-16.webp",anim:true,animKind:"shine",fg1:"#5b2a3a",dot:"dots",eye:"leaf",artVisibility:56}},
-    {name:"크리스탈",tag:"유리 판타지 · 빙결",s:{artUrl:"assets/anim-17.webp",anim:true,animKind:"pulse",fg1:"#2a3a6b",dot:"dots",eye:"circle",artVisibility:56}}
-  ],
+
   logo: LOGO_ATLAS.map(atlasPreset).concat([
     // Symbol Mark — every brand here is ORIGINAL (no real-company marks). Each mark sits on a
     // matching "brand world" background from one shared recipe (tinted glow + one quiet motif).
@@ -7819,13 +7786,11 @@ var curCat="standard";
   '코믹 · 하프톤':{en:'Comic · Halftone',zh:'漫画·网点',ja:'コミック・ハーフトーン'},
   '동양화 · 산수':{en:'Ink painting · Landscape',zh:'东方画·山水',ja:'東洋画・山水'},
   '벽화 · 불사조':{en:'Mural · Phoenix',zh:'壁画·凤凰',ja:'壁画・不死鳥'},
-  '구름 위의 문':{en:'Door Above the Clouds',zh:'云上之门',ja:'雲の上の扉'},
   '애니풍 · 판타지':{en:'Anime · Fantasy',zh:'动漫风·奇幻',ja:'アニメ風・ファンタジー'},
   '장식 미술 · 여신':{en:'Decorative art · Goddess',zh:'装饰艺术·女神',ja:'装飾美術・女神'},
   '신스웨이브 · 레트로':{en:'Synthwave · Retro',zh:'合成波·复古',ja:'シンセウェイブ・レトロ'},
   '고전 회화 · 천사':{en:'Old masters · Angels',zh:'古典绘画·天使',ja:'古典絵画・天使'},
   '흑백 판화 · 고딕':{en:'B&W print · Gothic',zh:'黑白版画·哥特',ja:'白黒版画・ゴシック'},
-  '디저트 시티':{en:'Dessert City',zh:'甜品之城',ja:'デザートシティ'},
   '디저트 · 티타임':{en:'Dessert · Tea time',zh:'甜品·下午茶',ja:'デザート・ティータイム'},
   '자수 공예 · 패브릭':{en:'Embroidery · Fabric',zh:'刺绣·布艺',ja:'刺繍・ファブリック'},
   'SF 판타지 · 온실':{en:'Sci-fi · Greenhouse',zh:'科幻·温室',ja:'SF・温室'},
@@ -7890,20 +7855,6 @@ function renderPreset(cv, ps, phase){
   S.margin=pm;
   DKEYS.forEach(function(k){S[k]=save[k];}); S.logo=sl; S.artImg=sa; S.artIsVideo=sav; S.artIsGif=sag; S.aiArt=sai; S.content=sc; _phase=sp;
 }
-// live-animate the Animation category thumbnails so customers see real motion
-var galItems=[], galRaf=null, galLast=0;
-// only thumbnails on screen are redrawn (41 canvases every frame was the main CPU cost of this tab)
-var galIO=("IntersectionObserver" in window)?new IntersectionObserver(function(es){ es.forEach(function(e){ e.target._vis=e.isIntersecting; }); },{rootMargin:"120px"}):null;
-function stopGalAnim(){ if(galRaf){ cancelAnimationFrame(galRaf); galRaf=null; } }
-function startGalAnim(){
-  stopGalAnim(); var t0=null;
-  function step(ts){
-    if(t0==null)t0=ts;
-    if(ts-galLast>=42){ galLast=ts; var ph=((ts-t0)%3200)/3200; if(!document.hidden) for(var i=0;i<galItems.length;i++){ if(galItems[i].cv._vis!==false) renderPreset(galItems[i].cv, galItems[i].ps, ph); } }
-    galRaf=requestAnimationFrame(step);
-  }
-  galRaf=requestAnimationFrame(step);
-}
 // Motion tab: the Motion QR Lab (motion.html) runs embedded in an iframe, in the current language.
 function showMotion(on){
   var w=$("motionWrap"), f=$("motionFrame"); if(!w) return;
@@ -7917,25 +7868,22 @@ window.addEventListener("message",function(e){
 function buildGallery(){
   var grid=$("galGrid"), empty=$("galEmpty");
   showMotion(curCat==="motion");
-  if(curCat==="motion"){ $("myqrBar").style.display="none"; empty.style.display="none"; if(typeof stopGalAnim==="function") stopGalAnim(); return; }
-  if(curCat==="poster"){ $("myqrBar").style.display="none"; empty.style.display="none"; grid.innerHTML=""; stopGalAnim(); galItems=[]; POSTER.buildGallery(grid); return; }
+  if(curCat==="motion"){ $("myqrBar").style.display="none"; empty.style.display="none"; return; }
+  if(curCat==="poster"){ $("myqrBar").style.display="none"; empty.style.display="none"; grid.innerHTML=""; POSTER.buildGallery(grid); return; }
   $("myqrBar").style.display = (curCat==="myqr") ? "flex" : "none";
-  grid.innerHTML=""; empty.style.display="none"; stopGalAnim(); galItems=[]; if(galIO) galIO.disconnect();
+  grid.innerHTML=""; empty.style.display="none";
   if(curCat==="myqr"){ renderMyQr(); return; }
   var list=CATS[curCat]||[];
-  var animate=(curCat==="animation");
   list.forEach(function(p){
     var card=document.createElement("div"); card.className="gal-card";
     card.innerHTML='<span class="use">'+t("gal.edit")+'</span><canvas width="300" height="300"></canvas><div class="name">'+gtr(p.name)+'</div><div class="tag">'+gtr(p.tag)+'</div>';
     grid.appendChild(card);
     var cv=card.querySelector("canvas");
     renderPreset(cv, p.s);
-    if(animate){ galItems.push({cv:cv, ps:p.s}); if(galIO){ cv._vis=false; galIO.observe(cv); } }
-    else if(p.s.frameImg){ (function(cvv,pss){ getArtImg(frameUrl(pss.frameImg,true), function(){ renderPreset(cvv,pss); }); })(cv,p.s); }
+    if(p.s.frameImg){ (function(cvv,pss){ getArtImg(frameUrl(pss.frameImg,true), function(){ renderPreset(cvv,pss); }); })(cv,p.s); }
     else if(p.s.artUrl || p.s.centerLogoUrl){ (function(cvv,pss){ function rr(){ renderPreset(cvv, pss); } if(pss.artUrl) getArtImg(pss.artUrl, rr); if(pss.centerLogoUrl) getArtImg(pss.centerLogoUrl, rr); })(cv,p.s); }
     card.addEventListener("click",function(){ applyPreset(p.s, p); });
   });
-  if(animate && galItems.length) startGalAnim();
 }
 function syncStudioUI(){
   $("fg1").value=S.fg1; $("fg2").value=S.fg2; $("bg").value=S.bg; $("angle").value=S.angle;
@@ -7957,7 +7905,6 @@ function syncStudioUI(){
   if(typeof syncFrameIconUI==="function") syncFrameIconUI();
 }
 function applyPreset(ps, meta){
-  stopGalAnim();
   resetDesign(true);
   for(var k in ps) S[k]=ps[k];
   if(ps.scene){ S.artImg=makeScene(ps.scene); S.artIsVideo=false; }
@@ -8219,9 +8166,6 @@ var I18N = {
   "ev.lbl.code":{ko:"쿠폰 코드 (선택)",en:"Coupon code (optional)",ja:"クーポンコード（任意）",zh:"优惠码（可选）"},
   "ev.lbl.until":{ko:"유효기간 (선택)",en:"Valid until (optional)",ja:"有効期限（任意）",zh:"有效期（可选）"},
   "ev.hint.lucky":{ko:"한 기기에서 한 번만 뽑을 수 있게 해 두었어요(간단한 제한). 고가 경품은 직원이 화면의 시간 표시를 확인하는 방식을 권장해요.",en:"Each device can play once (a simple limit). For valuable prizes, have staff check the time stamp on screen.",ja:"1台につき1回まで抽選できます（簡易制限）。高額景品はスタッフが画面の時刻表示を確認する運用がおすすめです。",zh:"每台设备只能抽一次（简单限制）。贵重奖品建议由店员核对屏幕上的时间。"},
-  "ev.grp.info":{ko:"카드 내용",en:"Card content",ja:"カード内容",zh:"卡片内容"},
-  "ev.lbl.cardTitle":{ko:"카드 제목",en:"Card title",ja:"カードのタイトル",zh:"卡片标题"},
-  "ev.lbl.line":{ko:"내용 (최대 3줄)",en:"Lines (up to 3)",ja:"内容（最大3行）",zh:"内容（最多3行）"},
   "ev.hint.privacy":{ko:"이벤트 설정은 짧은 링크로 저장돼 인쇄한 뒤에도 고칠 수 있어요(서버를 못 쓰면 QR 링크 안에 담겨요). 회원가입은 필요 없고, 고객 사진은 고객 휴대폰 밖으로 나가지 않아요.",en:"Event settings are saved behind a short link, so you can edit them after printing (without a server they live inside the QR link). No sign-up, and customers' photos never leave their phones.",ja:"イベント設定は短いリンクで保存され、印刷後も修正できます（サーバーが使えない場合はQRリンク内に入ります）。会員登録は不要で、お客さまの写真はスマホの外に出ません。",zh:"活动设置以短链接保存，打印后仍可修改（无法使用服务器时会存放在二维码链接中）。无需注册，顾客的照片不会离开他们的手机。"},
   "ev.lab":{ko:"실험실 · 3D 큐브, 얼굴 스티커, 이미지 마커 (베타)",en:"Lab · 3D cube, face stickers, image markers (beta)",ja:"ラボ・3Dキューブ、顔スタンプ、画像マーカー（ベータ）",zh:"实验室 · 3D 立方体、人脸贴纸、图片标记（测试版）"},
   "ev.len":{ko:"링크 길이 {n}자 · QR 버전 {v}",en:"Link {n} chars · QR version {v}",ja:"リンク{n}文字・QRバージョン{v}",zh:"链接 {n} 字符 · 二维码版本 {v}"},
@@ -9799,11 +9743,10 @@ var EVB=(function(){
     confetti:{t:["GRAND OPEN","GRAND OPEN","GRAND OPEN","GRAND OPEN"],s:["오픈을 축하해 주세요","Celebrate our opening","オープンを祝ってね","一起庆祝开业"]},
     scene:{t:["움직이는 포스터","Moving poster","動くポスター","动态海报"]},
     image:{t:["새 친구를 만나보세요","Meet our new friend","新しい仲間に会おう","来认识新朋友"]},
-    info:{t:["영업 안내","Store info","営業案内","营业信息"],it:["영업 시간","Opening hours","営業時間","营业时间"],i1:["평일 10:00–21:00","Weekdays 10:00–21:00","平日 10:00–21:00","工作日 10:00–21:00"],i2:["주말 11:00–20:00","Weekends 11:00–20:00","週末 11:00–20:00","周末 11:00–20:00"]}
   };
   var LI={ko:0,en:1,ja:2,zh:3};
   function li(){ return LI[(typeof LANG!=="undefined"&&LANG)||"ko"]||0; }
-  var IDS={t:"evT",s:"evS",h:"evH",rx:"evRx",rd:"evRd",pr1:"evPr1",pr2:"evPr2",pr3:"evPr3",lx:"evLx",it:"evIt",i1:"evI1",i2:"evI2",i3:"evI3"};
+  var IDS={t:"evT",s:"evS",h:"evH",rx:"evRx",rd:"evRd",pr1:"evPr1",pr2:"evPr2",pr3:"evPr3",lx:"evLx"};
   // same FNV-1a hash as event.html — the PIN itself never goes into the link
   function pinHash(pin,title){ var h=2166136261, x=String(pin).trim()+"|"+(title||""); for(var i=0;i<x.length;i++){ h^=x.charCodeAt(i); h=Math.imul(h,16777619); } return (h>>>0).toString(16); }
   function fillDefaults(){ var d=DEF[K]||{}, k=li();
@@ -9836,7 +9779,6 @@ var EVB=(function(){
       c.pr=pr; c.lx=$("evLx").value.trim(); c.rd=$("evRd").value.trim(); c.ru=$("evRu").value.trim();
       var sum=pr.reduce(function(a,b){return a+b[1];},0); $("evPrSum").textContent=t("ev.prSum").replace("{w}",Math.min(100,sum)).replace("{l}",Math.max(0,100-sum)); }
     if(K==="photo"||K==="coupon"||K==="lucky"){ c.sd=$("evSd").value; c.ed=$("evEd").value; var pin=$("evPin").value.trim(); if(pin) c.pn=/^\d{4,6}$/.test(pin)?pinVal(pin,c.t):pinHash(pin,c.t); else if(LOADED_PN) c.pn=LOADED_PN; }
-    else if(K==="info"){ c.it=$("evIt").value.trim(); c.i=[$("evI1").value,$("evI2").value,$("evI3").value].map(function(x){return x.trim();}).filter(Boolean).join("|"); }
     return c; }
   // customer link: once the organiser touches the builder, the event is saved on the server (ev/<id>) and the QR
   // holds only /event.html?e=<id> — a small QR that scans fast from a distance and can be edited after printing.
@@ -9862,8 +9804,7 @@ var EVB=(function(){
   function applyCfg(c,ev){ K=c.k||"photo"; Array.prototype.forEach.call($("evTypes").children,function(x){ x.classList.toggle("on",x.dataset.k===K); });
     var sv=function(id,v){ var e=$(id); if(e) e.value=v==null?"":v; };
     sv("evB",c.b); sv("evT",c.t); sv("evS",c.s); sv("evC","#"+(c.c||"ff4d8d")); sv("evL",c.l); sv("evLt",c.lt); sv("evH",c.h); sv("evRx",c.rx); sv("evRd",c.rd); sv("evRu",c.ru);
-    sv("evLx",c.lx); sv("evIt",c.it); sv("evIc",c.ic); sv("evEs",c.es); sv("evSd",c.sd); sv("evEd",c.ed); sv("evPin","");
-    var lines=String(c.i||"").split("|"); sv("evI1",lines[0]); sv("evI2",lines[1]); sv("evI3",lines[2]);
+    sv("evLx",c.lx); sv("evIc",c.ic); sv("evEs",c.es); sv("evSd",c.sd); sv("evEd",c.ed); sv("evPin","");
     var pr=Array.isArray(c.pr)?c.pr:[]; [1,2,3].forEach(function(i){ sv("evPr"+i,(pr[i-1]||[])[0]); sv("evPp"+i,pr[i-1]?pr[i-1][1]:0); });
     $("evD").checked=!!c.d; sv("evSs",Math.round((+c.ss||1)*100)); $("evSsOut").textContent=$("evSs").value+"%"; sv("evIz",Math.round((+c.iz||1)*100)); $("evIzOut").textContent=$("evIz").value+"%";
     Object.keys(SEGS).forEach(function(id){ var k=SEGS[id], v=c[k]; if(v==null) return; F[k]=String(v); var seg=$(id); if(seg) Array.prototype.forEach.call(seg.children,function(x){ x.classList.toggle("on",String(x.dataset.v)===String(v)); }); });

@@ -4157,8 +4157,10 @@ function runAC(){
 }
 
 /* ---------------- Pro (soft gate for video watermark) ---------------- */
-var pro = false;
+var PRO_SALES = false;   /* same switch as the main app: until payments are connected, videos have no watermark */
+var pro = !PRO_SALES;
 function readPro(){
+  if (!PRO_SALES){ pro = true; updateProNote(); return; }
   var k = null; try { k = localStorage.getItem(PROKEY); } catch(e){}
   k = (k || "").trim().toUpperCase();
   pro = !!k; updateProNote();
@@ -4173,6 +4175,7 @@ function readPro(){
 }
 function updateProNote(){
   var el = $("proNote"); if (!el) return;
+  if (!PRO_SALES){ el.style.display = "none"; return; }
   el.className = "pronote" + (pro ? " on" : "");
   el.textContent = "";
   if (pro){ el.textContent = tr("proOn"); return; }
