@@ -1891,7 +1891,7 @@
     <div class="foot-by"><span data-i18n="foot.by">만든 사람</span> <a href="https://jaythealpha.com" target="_blank" rel="noopener" translate="no">jaythealpha</a> · <span data-i18n="foot.collab">문의·협업</span> <a href="mailto:jay@jaythealpha.com" translate="no">jay@jaythealpha.com</a></div>
     <div style="margin-top:10px">Aesthetic QR Studio · <span data-i18n="foot.tag">아름답고 스캔되는 QR을 만드는 스튜디오 · QR 생성·디자인은 브라우저에서 처리 (AI 기능만 서버 전송·저장 안 함)</span></div>
     <div style="margin-top:6px" data-i18n="foot.tm">QR Code는 DENSO WAVE의 등록상표입니다 · 인코더: qrcode-generator (MIT, © Kazuhiko Arase)</div>
-    <div style="margin-top:6px">© 2026 Aesthetic QR Studio · <span data-i18n="foot.build">빌드</span> <b id="verTag">2026.12.16-b</b></div>
+    <div style="margin-top:6px">© 2026 Aesthetic QR Studio · <span data-i18n="foot.build">빌드</span> <b id="verTag">2026.12.17-a</b></div>
   </footer>
 </div>
 
@@ -6431,6 +6431,7 @@ function gotoView(v, opt){
   if(!opt.noHistory && (prev!==v || (location.hash.slice(1)||"gallery")!==v)){
     try{ history.pushState({view:v},"",(v==="gallery"?location.pathname+location.search:"#"+v)); }catch(e){}
   }
+  if(prev!==v && window.va){ var pv=v==="gallery"?"/":"/"+v; try{ window.va("pageview",{route:pv,path:pv}); }catch(e){} }
   if(!opt.keepScroll) window.scrollTo(0,0);
 }
 // Popups (info / Pro / onboarding) get their own history entry, so Back closes the popup first
@@ -10482,7 +10483,13 @@ if (typeof qrcode === "undefined"){
 </script>
 <!-- Vercel Web Analytics (cookieless, privacy-friendly). Activates only when Analytics is
      enabled in the Vercel project dashboard; otherwise this script 404s harmlessly. -->
-<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};
+/* Vercel Web Analytics: each studio tab counts as its own page (/#ar → /ar, gallery → /). Query strings and
+   hashes are never sent; the same page reported twice in a row (auto + manual) is dropped. */
+window.vaBeforeSend=function(ev){ try{ var u=new URL(ev.url), m=/^#([a-z]+)/.exec(u.hash||""), v=m?m[1]:"";
+  var VW=["gallery","studio","card","ar","action","poster","about"], path=(u.pathname==="/"||u.pathname==="/index.html"||u.pathname==="/qr-studio.html")?(VW.indexOf(v)>0?"/"+v:"/"):u.pathname;
+  ev.url=u.origin+path; if(ev.type==="pageview"){ if(window.__vaLast===ev.url) return null; window.__vaLast=ev.url; } return ev; }catch(e){ return ev; } };
+window.va("beforeSend",window.vaBeforeSend);</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <div id="labelSheet" aria-hidden="true"></div>
 </body>

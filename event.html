@@ -72,6 +72,10 @@
   .inapp b{color:#3d2700} .inapp .btn{width:100%;margin-top:10px;font-size:15px;padding:12px 14px;background:#111;color:#fff}
   .fallback{width:100%;max-width:340px;margin:12px auto 0;display:none;flex-direction:column;gap:8px} .fallback .btn{margin:0;width:100%}
 </style>
+<script>(function(){ var q=new URLSearchParams(location.search); if(q.get("demo")==="1"||q.get("pv")||q.get("preview")==="1") return;
+  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};
+  window.va("beforeSend",function(ev){ try{ var u=new URL(ev.url), e=u.searchParams.get("e"); ev.url=u.origin+u.pathname+(e&&/^[a-z0-9]{6,16}$/.test(e)?"?e="+e:""); }catch(x){} return ev; });
+  var s=document.createElement("script"); s.defer=true; s.src="/_vercel/insights/script.js"; document.head.appendChild(s); })();</script>
 </head>
 <body>
 <section class="screen on" id="land">
